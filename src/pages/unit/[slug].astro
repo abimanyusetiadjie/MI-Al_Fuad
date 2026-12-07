@@ -1,0 +1,295 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BookOpen,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Download,
+  FileCheck2,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PPDB_ACADEMIC_YEAR, PPDB_FEES_BY_UNIT } from '@/data/ppdbData';
+import { SITE_CONFIG, type UnitId } from '@/data/siteConfig';
+import { formatRupiah } from '@/utils/currency';
+import heroMiImg from '@/assets/hero-mi-alfuad.webp';
+import wisudaImg from '@/assets/galeri/wisuda-tahfidz.webp';
+import kelasImg from '@/assets/galeri/ruang-kelas-mi.webp';
+import labImg from '@/assets/galeri/lab-komputer-smkit.webp';
+import masjidImg from '@/assets/galeri/masjid-at-taqwa.webp';
+
+export async function getStaticPaths() {
+  const units = await getCollection('units');
+  return units.map((entry) => ({
+    params: { slug: entry.data.unitId },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'units'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const UNIT_IMAGES: Record<UnitId, ImageMetadata> = {
+  ra: kelasImg,
+  mit: heroMiImg,
+  smpit: wisudaImg,
+  smkit: labImg,
+  pesantren: masjidImg,
+};
+
+const unitMeta = SITE_CONFIG.units.find((u) => u.id === entry.data.unitId);
+const feeInfo = PPDB_FEES_BY_UNIT.find((f) => f.unitId === entry.data.unitId);
+const unitPhoto = UNIT_IMAGES[entry.data.unitId];
+const otherUnits = SITE_CONFIG.units.filter((u) => u.id !== entry.data.unitId);
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Profil, Kurikulum & Biaya | YPI Al-Fuad Poris Gaga`}
+  description={`Profil lengkap ${entry.data.title} (${entry.data.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Kemenag' : `NPSN ${entry.data.npsn}`}) di Poris Gaga, Batuceper, Kota Tangerang. Kurikulum tahfidz, fasilitas, ekstrakurikuler, syarat masuk & estimasi biaya PPDB TA ${PPDB_ACADEMIC_YEAR}.`}
+>
+  <!-- Warm Heritage Unit Banner -->
+  <section class="bg-primary-dark bg-islamic-pattern-light text-white py-10 md:py-14 border-b-4 border-gold">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-6">
+      <a
+        href="/#jenjang"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-light hover:text-white transition-colors"
+      >
+        <ArrowLeft class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span>Kembali ke Daftar 5 Unit</span>
+      </a>
+
+      <div class="grid grid-cols-12 gap-8 items-center">
+        <div class="col-span-12 lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1 rounded-full bg-white/10 border border-gold/40 px-3 py-1 font-mono font-bold text-gold-light">
+              <ShieldCheck class="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
+              {entry.data.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Resmi Kemenag' : `NPSN ${entry.data.npsn}`}
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 font-semibold text-emerald-100">
+              <Award class="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
+              {entry.data.accreditation}
+            </span>
+          </div>
+
+          <h1 class="font-editorial text-2xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-tight">
+            {entry.data.title}
+          </h1>
+
+          <p class="text-sm sm:text-base font-medium text-gold-light">
+            {unitMeta?.levelLabel} &bull; {entry.data.tahfidzTarget}
+          </p>
+
+          <p class="flex items-center gap-2 text-xs sm:text-sm text-emerald-100/90">
+            <Clock class="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
+            <span>Jam Belajar: {entry.data.studyHours}</span>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={`/ppdb?unit=${entry.data.unitId}#daftar-ppdb`}
+              class="inline-flex items-center gap-2 min-h-[46px] rounded-xl bg-gold hover:bg-gold-hover px-5 py-2.5 text-sm font-bold text-ink-heading shadow-sm transition-colors"
+            >
+              <span>Daftar {feeInfo?.shortLabel ?? entry.data.title} Sekarang</span>
+              <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf"
+              download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf"
+              class="inline-flex items-center gap-2 min-h-[46px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
+            >
+              <Download class="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
+              <span>Unduh Brosur PDF</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-gold/30 bg-white/5 p-1.5 shadow-xl">
+            <Image
+              src={unitPhoto}
+              alt={`${entry.data.title} YPI Tahfidz Qur'an Al-Fuad Poris Gaga`}
+              class="w-full h-auto aspect-[16/10] rounded-xl object-cover"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konten Detail Unit (Kurikulum, Fasilitas, Ekstrakurikuler, Syarat & Ringkasan Biaya) -->
+  <section class="py-12 md:py-16 bg-surface-alabaster border-b border-line-subtle">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 grid grid-cols-12 gap-8 items-start">
+      <!-- Kiri (8 Kolom): Profil, Kurikulum, Fasilitas & Ekskul -->
+      <div class="col-span-12 lg:col-span-8 space-y-6">
+        <div class="rounded-2xl bg-white border border-line-subtle p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold text-primary-dark">
+            Tentang {entry.data.title}
+          </h2>
+          <div class="article-prose">
+            <Content />
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-line-subtle p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 class="font-editorial text-xl font-bold text-primary-dark flex items-center gap-2">
+            <BookOpen class="h-5 w-5 text-gold-text shrink-0" aria-hidden="true" />
+            <span>Program Unggulan &amp; Kurikulum</span>
+          </h2>
+          <ul class="space-y-2.5 text-sm text-ink-subheading">
+            {
+              entry.data.curriculumHighlights.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <CheckCircle2 class="h-4 w-4 text-accent shrink-0 mt-1" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-white border border-line-subtle p-6 shadow-sm space-y-3.5">
+            <h3 class="font-editorial text-lg font-bold text-primary-dark flex items-center gap-2">
+              <Building2 class="h-5 w-5 text-gold-text shrink-0" aria-hidden="true" />
+              <span>Fasilitas Belajar</span>
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-ink-body">
+              {
+                entry.data.facilities.map((fac) => (
+                  <li class="flex items-start gap-2">
+                    <CheckCircle2 class="h-4 w-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{fac}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-line-subtle p-6 shadow-sm space-y-3.5">
+            <h3 class="font-editorial text-lg font-bold text-primary-dark flex items-center gap-2">
+              <Sparkles class="h-5 w-5 text-gold-text shrink-0" aria-hidden="true" />
+              <span>Ekstrakurikuler &amp; Bakat</span>
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-ink-body">
+              {
+                entry.data.extracurriculars.map((extra) => (
+                  <li class="flex items-start gap-2">
+                    <CheckCircle2 class="h-4 w-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{extra}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-line-subtle p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 class="font-editorial text-xl font-bold text-primary-dark flex items-center gap-2">
+            <FileCheck2 class="h-5 w-5 text-gold-text shrink-0" aria-hidden="true" />
+            <span>Persyaratan Pendaftaran Unit Ini</span>
+          </h2>
+          <ul class="space-y-2 text-xs sm:text-sm text-ink-body">
+            {
+              entry.data.admissionRequirements.map((req) => (
+                <li class="flex items-start gap-2">
+                  <CheckCircle2 class="h-4 w-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{req}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kanan (4 Kolom): Ringkasan Biaya & Navigasi Unit Lain -->
+      <aside class="col-span-12 lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        {
+          feeInfo && (
+            <div class="rounded-2xl bg-white border border-line-subtle border-t-4 border-t-gold p-6 shadow-sm space-y-4">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-gold-text">
+                  Estimasi Biaya TA {PPDB_ACADEMIC_YEAR}
+                </p>
+                <h3 class="font-editorial text-lg font-bold text-primary-dark mt-0.5">
+                  Rincian {feeInfo.shortLabel}
+                </h3>
+              </div>
+
+              <dl class="divide-y divide-line-subtle text-xs sm:text-sm">
+                <div class="py-2 flex items-baseline justify-between gap-2">
+                  <dt class="text-ink-body">Formulir</dt>
+                  <dd class="font-semibold text-ink-heading tabular-nums">{formatRupiah(feeInfo.registrationFormFee)}</dd>
+                </div>
+                <div class="py-2 flex items-baseline justify-between gap-2">
+                  <dt class="text-ink-body">DSP / Uang Pangkal</dt>
+                  <dd class="font-semibold text-ink-heading tabular-nums">{formatRupiah(feeInfo.entranceFee)}</dd>
+                </div>
+                <div class="py-2 flex items-baseline justify-between gap-2">
+                  <dt class="text-ink-body">Seragam &amp; Buku/Keg.</dt>
+                  <dd class="font-semibold text-ink-heading tabular-nums">
+                    {formatRupiah(feeInfo.uniformFee + feeInfo.activityFee)}
+                  </dd>
+                </div>
+                <div class="py-2 flex items-baseline justify-between gap-2">
+                  <dt class="text-ink-body">SPP Bulanan</dt>
+                  <dd class="font-semibold text-accent tabular-nums">{formatRupiah(feeInfo.monthlyTuition)}/bln</dd>
+                </div>
+                <div class="pt-2.5 flex items-baseline justify-between gap-2">
+                  <dt class="font-heading font-bold text-primary-dark">Total Estimasi Awal</dt>
+                  <dd class="font-heading text-base font-extrabold text-primary-dark tabular-nums">
+                    {formatRupiah(feeInfo.totalEstimatedInitial)}
+                  </dd>
+                </div>
+              </dl>
+
+              <p class="text-xs text-ink-body leading-relaxed bg-surface-alabaster rounded-xl p-3 border border-line-subtle">
+                {feeInfo.installmentNote}
+              </p>
+
+              <a
+                href={`/ppdb?unit=${entry.data.unitId}#daftar-ppdb`}
+                class="inline-flex w-full items-center justify-center gap-2 min-h-[48px] rounded-xl bg-gold hover:bg-gold-hover px-4 py-3 text-sm font-bold text-ink-heading shadow-sm transition-colors"
+              >
+                <span>Daftar {feeInfo.shortLabel} Online</span>
+                <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          )
+        }
+
+        <div class="rounded-2xl bg-white border border-line-subtle p-5 shadow-sm space-y-3">
+          <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-primary-dark">
+            Lihat Unit Pendidikan Lainnya
+          </h3>
+          <ul class="divide-y divide-line-subtle text-xs sm:text-sm">
+            {
+              otherUnits.map((u) => (
+                <li class="py-2 first:pt-0 last:pb-0">
+                  <a
+                    href={`/unit/${u.slug}`}
+                    class="group flex items-center justify-between gap-2 text-ink-subheading hover:text-primary-dark font-medium"
+                  >
+                    <span>{u.name}</span>
+                    <ArrowRight class="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5 shrink-0" aria-hidden="true" />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

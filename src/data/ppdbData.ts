@@ -1,11 +1,14 @@
 import type { UnitId } from './siteConfig';
 
+export const PPDB_ACADEMIC_YEAR = '2027 / 2028';
+
 export type QuotaStatus = 'Kuota Tersedia' | 'Segera Penuh' | 'Penuh';
 export type WaveStatus = 'Kuota Tersedia' | 'Segera Penuh' | 'Ditutup';
 
 export interface PpdbWave {
   id: string;
   name: string;
+  shortPeriod: string;
   period: string;
   benefit: string;
   status: WaveStatus;
@@ -39,22 +42,25 @@ export const PPDB_WAVES: readonly PpdbWave[] = [
   {
     id: 'gelombang-inden',
     name: 'Gelombang Inden / Dini',
-    period: 'Oktober - Desember 2026',
-    benefit: 'Potongan DSP/Uang Pangkal hingga Rp 500.000 & Prioritas Pemilihan Kelas',
+    shortPeriod: 'OKT–DES 2026',
+    period: 'Oktober – Desember 2026',
+    benefit: 'Potongan DSP hingga Rp 500.000 & prioritas pemilihan kelas',
     status: 'Segera Penuh',
   },
   {
     id: 'gelombang-1',
     name: 'Gelombang 1',
-    period: 'Januari - Maret 2027',
-    benefit: 'Potongan DSP/Uang Pangkal Rp 250.000 & Opsi Angsuran hingga 3x',
+    shortPeriod: 'JAN–MAR 2027',
+    period: 'Januari – Maret 2027',
+    benefit: 'Potongan DSP Rp 250.000 & opsi angsuran hingga 3x',
     status: 'Kuota Tersedia',
   },
   {
     id: 'gelombang-2',
     name: 'Gelombang 2',
-    period: 'April - Juli 2027 (Selama Kuota Ada)',
-    benefit: 'Tarif Reguler dengan Program Keringanan Saudara Kandung & Yatim',
+    shortPeriod: 'APR–JUL 2027',
+    period: 'April – Juli 2027 (Selama Kuota Ada)',
+    benefit: 'Tarif reguler dengan keringanan saudara kandung & yatim',
     status: 'Kuota Tersedia',
   },
 ] as const;
@@ -112,7 +118,7 @@ export const PPDB_FEES_BY_UNIT: readonly UnitFeeAndQuota[] = [
     quotaRemaining: 32,
     quotaStatus: 'Kuota Tersedia',
     installmentNote:
-      'Potongan khusus alumni MIT Al-Fuad, cicilan uang pangkal 3x, serta beasiswa prestasi tahfidz & keluarga kurang mampu.',
+      'Potongan khusus alumni MI TPI Al-Fuad, cicilan uang pangkal 3x, serta beasiswa prestasi tahfidz & keluarga kurang mampu.',
   },
   {
     unitId: 'smkit',
@@ -157,7 +163,7 @@ export const PPDB_STEPS: readonly PpdbStep[] = [
     stepNumber: 1,
     title: 'Isi Data Singkat',
     description:
-      'Lengkapi formulir pendaftaran PPDB instan di samping dengan data calon siswa, pilihan jenjang, domisili, dan nomor WhatsApp aktif.',
+      'Lengkapi formulir pendaftaran PPDB instan di halaman ini dengan data calon siswa, pilihan jenjang, domisili, dan nomor WhatsApp aktif.',
   },
   {
     stepNumber: 2,
@@ -167,7 +173,7 @@ export const PPDB_STEPS: readonly PpdbStep[] = [
   },
   {
     stepNumber: 3,
-    title: "Observasi / Tes Baca Qur'an & Wawancara",
+    title: "Observasi / Pemetaan Baca Qur'an & Wawancara",
     description:
       "Ananda mengikuti pemetaan bacaan Iqra/Al-Qur'an (tidak wajib sudah bisa membaca; dibimbing dari nol) serta silaturahmi orang tua bersama panitia.",
   },
@@ -183,7 +189,7 @@ export const PPDB_GENERAL_REQUIREMENTS: readonly string[] = [
   'Fotokopi Kartu Keluarga (KK) terbaru (2 lembar)',
   'Fotokopi Akta Kelahiran calon peserta didik (2 lembar)',
   'Fotokopi KTP Ayah dan Ibu / Wali Murid (masing-masing 2 lembar)',
-  'Pas foto berwarna ukuran 3x4 berlatar belakang merah/biru (4 lembar)',
+  'Pas foto berwarna ukuran 3×4 berlatar belakang merah/biru (4 lembar)',
   'Fotokopi Ijazah / SKL / NISN (khusus pendaftar SMP-IT, SMK-IT, atau siswa pindahan)',
   'Fotokopi KIA / Kartu Indonesia Pintar (KIP/PKH) apabila memiliki',
 ] as const;

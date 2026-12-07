@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { ChevronLeft, ChevronRight } from 'lucide-astro';
 import wisudaImg from '@/assets/galeri/wisuda-tahfidz.webp';
-import heroMiImg from '@/assets/hero-mi-alfuad.webp';
 import masjidImg from '@/assets/galeri/masjid-at-taqwa.webp';
 import kelasImg from '@/assets/galeri/ruang-kelas-mi.webp';
 import labImg from '@/assets/galeri/lab-komputer-smkit.webp';
@@ -11,6 +10,7 @@ interface SpotlightItem {
   image: ImageMetadata;
   alt: string;
   caption: string;
+  subcaption: string;
 }
 
 const spotlightItems: readonly SpotlightItem[] = [
@@ -18,54 +18,58 @@ const spotlightItems: readonly SpotlightItem[] = [
     image: wisudaImg,
     alt: 'Wisuda Tahfidz Akbar siswa-siswi MI TPI & YPI Al-Fuad Poris Gaga',
     caption: 'Wisuda Tahfidz Juz 30 Akbar',
-  },
-  {
-    image: heroMiImg,
-    alt: 'Pembelajaran Al-Qur’an interaktif bersama Ustadzah di MI TPI Al-Fuad',
-    caption: 'Bimbingan Tahsin Dari Nol',
+    subcaption: 'Uji publik & apresiasi hafalan tahunan',
   },
   {
     image: masjidImg,
     alt: "Masjid Jami' At-Taqwa tempat sholat berjamaah dan setoran hafalan",
     caption: "Halaqah Masjid Jami' At-Taqwa",
+    subcaption: 'Sholat Dhuha, Dzuhur & setoran ziyadah',
   },
   {
     image: kelasImg,
     alt: 'Ruang kelas kondusif dan terang di MI TPI Al-Fuad Poris Gaga',
     caption: 'Ruang Belajar Ramah Anak',
+    subcaption: 'Suasana kelas kondusif untuk RA & MI TPI',
   },
   {
     image: labImg,
     alt: 'Praktikum komputer siswa SMK-IT dan SMP-IT Al-Fuad',
     caption: 'Praktikum IT & Kejuruan',
+    subcaption: 'Literasi digital SMP-IT & vokasi SMK-IT',
   },
 ] as const;
 ---
 
-<section class="py-12 md:py-16 bg-white">
+<!-- Galeri Lingkungan Kampus (4 Foto Berbeda — Tanpa Pengulangan Hero & Tanpa Tabrakan FAB) -->
+<section class="py-12 md:py-16 bg-white border-b border-line-subtle">
   <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-6">
-    <div class="relative flex flex-col items-center text-center space-y-1.5" data-reveal>
-      <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-accent">
-        IN THE SPOTLIGHT
-      </p>
-      <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-primary-dark tracking-tight">
-        Sorotan Kegiatan Sekolah
-      </h2>
+    <div class="flex items-end justify-between gap-4" data-reveal>
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
+          <span class="h-px w-5 bg-gold shrink-0" aria-hidden="true"></span>
+          <span>Suasana Kampus</span>
+        </div>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-primary-dark tracking-tight">
+          Sorotan Kegiatan &amp; Fasilitas Sekolah
+        </h2>
+      </div>
 
-      <div class="hidden md:flex items-center gap-2 md:absolute md:right-0 md:bottom-0">
+      <!-- Tombol Geser Mobile (Di Header Baris Atas agar Bebas Tabrakan FAB) -->
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
         <button
           type="button"
           id="spotlight-prev"
-          aria-label="Geser galeri sorotan ke kiri"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-subtle bg-white text-primary-dark hover:bg-accent-surface transition-colors"
+          aria-label="Geser galeri ke kiri"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-subtle bg-surface-alabaster text-primary-dark hover:bg-surface-sage transition-colors"
         >
           <ChevronLeft class="h-5 w-5" aria-hidden="true" />
         </button>
         <button
           type="button"
           id="spotlight-next"
-          aria-label="Geser galeri sorotan ke kanan"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-subtle bg-white text-primary-dark hover:bg-accent-surface transition-colors"
+          aria-label="Geser galeri ke kanan"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-subtle bg-surface-alabaster text-primary-dark hover:bg-surface-sage transition-colors"
         >
           <ChevronRight class="h-5 w-5" aria-hidden="true" />
         </button>
@@ -74,11 +78,11 @@ const spotlightItems: readonly SpotlightItem[] = [
 
     <div
       id="spotlight-track"
-      class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 scroll-smooth"
+      class="no-scrollbar flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 pb-1 lg:pb-0 scroll-smooth"
     >
       {
         spotlightItems.map((item) => (
-          <figure class="group shrink-0 w-[82%] sm:w-[46%] lg:w-[23.8%] snap-start overflow-hidden rounded-2xl border border-line-subtle bg-surface-sage relative aspect-[4/3]">
+          <figure class="group shrink-0 w-[82%] sm:w-[46%] lg:w-auto snap-start overflow-hidden rounded-2xl border border-line-subtle bg-surface-sage relative aspect-[4/3]">
             <Image
               src={item.image}
               alt={item.alt}
@@ -86,9 +90,12 @@ const spotlightItems: readonly SpotlightItem[] = [
               loading="lazy"
               decoding="async"
             />
-            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-3.5">
-              <span class="text-xs font-semibold text-white">
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-4">
+              <span class="block font-heading text-xs sm:text-sm font-bold text-white leading-snug">
                 {item.caption}
+              </span>
+              <span class="block text-[11px] text-emerald-100/85 mt-0.5">
+                {item.subcaption}
               </span>
             </figcaption>
           </figure>
@@ -107,12 +114,12 @@ const spotlightItems: readonly SpotlightItem[] = [
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        track.scrollBy({ left: -Math.max(300, track.clientWidth * 0.6), behavior: 'smooth' });
+        track.scrollBy({ left: -Math.max(260, track.clientWidth * 0.75), behavior: 'smooth' });
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        track.scrollBy({ left: Math.max(300, track.clientWidth * 0.6), behavior: 'smooth' });
+        track.scrollBy({ left: Math.max(260, track.clientWidth * 0.75), behavior: 'smooth' });
       });
     }
   })();

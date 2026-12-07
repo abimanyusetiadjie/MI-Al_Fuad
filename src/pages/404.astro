@@ -1,0 +1,48 @@
+---
+import { ArrowLeft, ArrowRight } from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandMark from '@/components/ui/BrandMark.astro';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan (404) | MI TPI & YPI Al-Fuad"
+  description="Maaf, halaman yang Anda cari tidak ditemukan di portal resmi MI TPI & YPI Tahfidz Qur'an Al-Fuad Poris Gaga."
+  noindex={true}
+>
+  <section class="py-20 md:py-28 bg-surface-alabaster bg-islamic-pattern">
+    <div class="mx-auto max-w-xl px-4 sm:px-6 text-center space-y-6">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-dark shadow-md ring-2 ring-gold/40">
+        <BrandMark class="h-9 w-9" />
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+          Error 404
+        </p>
+        <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-primary-dark">
+          Halaman Tidak Ditemukan
+        </h1>
+        <p class="text-sm text-ink-body leading-relaxed">
+          Tautan yang Anda buka mungkin telah berpindah atau tidak tersedia. Silakan kembali ke Beranda atau langsung menuju informasi PPDB.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 min-h-[46px] rounded-xl bg-primary-dark hover:bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors"
+        >
+          <ArrowLeft class="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Kembali ke Beranda</span>
+        </a>
+        <a
+          href="/ppdb"
+          class="inline-flex items-center gap-2 min-h-[46px] rounded-xl bg-gold hover:bg-gold-hover px-5 py-2.5 text-sm font-bold text-ink-heading shadow-sm transition-colors"
+        >
+          <span>Info Biaya &amp; PPDB</span>
+          <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

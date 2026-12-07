@@ -22,41 +22,41 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#065F46', // Al-Fuad Emerald Brand (7.68:1 white text AAA)
-          dark: '#064E3B',    // Deep Forest / Hero, Visi-Misi & FAQ Open (9.72:1)
-          medium: '#047857',  // Emerald Medium / WhatsApp FAB (5.48:1 white text)
+          DEFAULT: '#0F5C45', // Heritage Emerald Brand (7.9:1 white text AAA)
+          dark: '#0B4635',    // Deep Heritage Pine (10.7:1 white text AAA)
+          medium: '#146C51',  // Warm Emerald Medium (6.2:1 white text AA+)
           light: '#10B981',   // Emerald Glow
-          surface: '#ECFDF5', // Soft Mint Surface
+          surface: '#EDF5F1', // Soft Heritage Mint Surface
         },
         accent: {
-          DEFAULT: '#0F766E', // Islamic Jade Teal (5.47:1 white, 5.16:1 alabaster)
-          bright: '#0D9488',  // Bright Jade (progress highlights)
-          surface: '#E6F7F4', // Soft Jade Tint
+          DEFAULT: '#0F766E', // Islamic Jade Teal (5.47:1 white, 5.10:1 ivory)
+          bright: '#0D9488',  // Bright Jade
+          surface: '#E9F5F2', // Soft Jade Tint
         },
         gold: {
-          DEFAULT: '#F59E0B', // Luminous Gold CTA / Pill (8.31:1 dark text AAA)
-          hover: '#D97706',   // Rich Gold Hover (5.60:1 dark text AA)
-          medium: '#F59E0B',  // Alias Luminous Gold
-          text: '#B45309',    // High-contrast Gold Text on light (4.74:1–5.02:1 AA)
-          light: '#FEF3C7',   // Soft Gold Tint
+          DEFAULT: '#E5A93B', // Warm Antique Ochre Gold (8.50:1 dark text AAA, 5.18:1 on Pine)
+          hover: '#D19224',   // Deep Ochre Hover (6.64:1 dark text AA+)
+          medium: '#E5A93B',  // Alias Antique Gold
+          text: '#9A6314',    // High-contrast Ochre Text on light (5.04:1 AA)
+          light: '#FDF4DF',   // Warm Cream Gold Tint
         },
         surface: {
-          DEFAULT: '#FAF8F5',   // Warm Alabaster
-          alabaster: '#FAF8F5', // Primary Page Alternation
-          sage: '#F2F6F4',      // Soft Sage Mist (replaces cool #F4F7F6)
-          sand: '#EFECE6',      // Warm Sand (replaces cool #EAECEF FAQ closed)
-          cream: '#F3EFEA',
+          DEFAULT: '#FAF7F2',   // Warm Ivory / Limestone
+          alabaster: '#FAF7F2', // Warm Ivory Page Alternation
+          sage: '#EDF3F0',      // Soft Sage Mist
+          sand: '#F2ECE1',      // Warm Sand (FAQ closed / subtle cards)
+          cream: '#F6F1E7',     // Warm Parchment Cream
           white: '#FFFFFF',
         },
         line: {
-          subtle: '#E6E2DA', // Unified Warm Hairline Border
-          muted: '#D6D1C7',  // Inactive Dot / Muted Border
+          subtle: '#E5DFD3', // Warm Hairline Border
+          muted: '#D4CCC0',  // Inactive Dot / Muted Border
         },
         status: {
-          successBg: '#E6F7F4',
+          successBg: '#E9F5F2',
           successText: '#0F766E',
-          warningBg: '#FEF3C7',
-          warningText: '#92400E',
+          warningBg: '#FDF4DF',
+          warningText: '#8A520B',
         },
         ink: {
           heading: '#0F172A',    // Deep Charcoal
@@ -72,9 +72,11 @@ export default {
         12: 'repeat(12, minmax(0, 1fr))',
       },
       fontFamily: {
-        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-        sans: ['"Inter"', 'sans-serif'],
-        body: ['"Inter"', 'sans-serif'],
+        editorial: ['"Lora"', 'Georgia', 'serif'],
+        serif: ['"Lora"', 'Georgia', 'serif'],
+        heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        body: ['"Inter"', 'system-ui', 'sans-serif'],
         arabic: ['"Amiri"', 'serif'],
       },
     },

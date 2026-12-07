@@ -6,41 +6,22 @@ import { buildQuickWhatsAppUrl } from '@/utils/whatsapp';
 const quickWaUrl = buildQuickWhatsAppUrl();
 ---
 
-<!-- Tombol WhatsApp Mengambang Kanan Bawah (Emerald Cerah + Ring Gold — Zero Collision dengan Tombol Form Gold) -->
-<div class="pointer-events-none fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5">
+<!-- Compact Collision-Free Floating WhatsApp Button (48x48px + Tooltip Hover di Atas) -->
+<div class="pointer-events-none fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
   <a
     href={quickWaUrl}
     target="_blank"
     rel="noopener noreferrer"
-    tabindex="-1"
-    aria-hidden="true"
-    class="pointer-events-auto hidden md:inline-flex items-center rounded-full bg-white px-3.5 py-2 text-xs font-bold text-primary-dark shadow-lg border border-line-subtle transition-transform hover:-translate-x-0.5"
+    title={`Tanya PPDB ${SITE_CONFIG.academicYear} via WhatsApp`}
+    aria-label={`Chat Panitia PPDB ${SITE_CONFIG.shortName} via WhatsApp (${SITE_CONFIG.contact.whatsappDisplay})`}
+    class="pointer-events-auto group relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-medium hover:bg-primary-dark text-white shadow-xl ring-2 ring-gold transition-all hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
   >
-    Tanya Kuota &amp; Biaya PPDB
-  </a>
-
-  <a
-    href={quickWaUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    title="Tanya Kuota & Biaya PPDB via WhatsApp"
-    aria-label={`Tanya Kuota & Biaya PPDB ${SITE_CONFIG.shortName} via WhatsApp`}
-    class="pointer-events-auto group relative inline-flex h-12 w-12 md:h-12 md:w-auto md:px-4 items-center justify-center gap-2 rounded-full bg-primary-medium hover:bg-primary-dark text-white shadow-xl ring-2 ring-gold transition-all hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-  >
-    <span
-      class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-dark text-gold-light shrink-0 transition-transform group-hover:scale-105"
-      aria-hidden="true"
-    >
-      <MessageCircle class="h-4 w-4" />
-    </span>
-    <span class="hidden md:inline text-sm font-bold whitespace-nowrap">
-      Chat Panitia WA
-    </span>
+    <MessageCircle class="h-5 w-5 text-gold-light transition-transform group-hover:scale-110" aria-hidden="true" />
 
     <span
-      class="pointer-events-none absolute bottom-full right-0 mb-2 hidden whitespace-nowrap rounded-lg bg-ink-heading px-3 py-1.5 text-xs font-semibold text-white shadow-md sm:group-hover:block md:hidden"
+      class="pointer-events-none absolute bottom-full right-0 mb-2.5 hidden whitespace-nowrap rounded-xl bg-primary-dark border border-gold/40 px-3.5 py-2 text-xs font-semibold text-white shadow-lg group-hover:block group-focus-visible:block"
     >
-      Tanya Kuota &amp; Biaya PPDB
+      Chat Panitia PPDB ({SITE_CONFIG.contact.whatsappDisplay})
     </span>
   </a>
 </div>

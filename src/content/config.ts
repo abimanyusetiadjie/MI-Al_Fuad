@@ -8,9 +8,9 @@ const unitsCollection = defineCollection({
       unitId: z.enum(['ra', 'mit', 'smpit', 'smkit', 'pesantren']),
       title: z.string(),
       npsn: z.string(),
-      accreditation: z.string().default('Terakreditasi'),
+      accreditation: z.string().default('Terakreditasi Resmi'),
       heroImage: image().optional(),
-      studyHours: z.string(), // Contoh: "Senin - Sabtu, 06.30 - 14.00 WIB"
+      studyHours: z.string(),
       tahfidzTarget: z.string(),
       curriculumHighlights: z.array(z.string()).min(3),
       facilities: z.array(z.string()),
@@ -25,8 +25,8 @@ const newsCollection = defineCollection({
   type: 'content',
   schema: ({ image }) =>
     z.object({
-      title: z.string().max(100),
-      excerpt: z.string().max(200),
+      title: z.string().max(110),
+      excerpt: z.string().max(220),
       publishDate: z.coerce.date(),
       category: z.enum(['Wisuda Tahfidz', 'Prestasi Siswa', 'Kegiatan Sekolah', 'Info PPDB']),
       coverImage: image().optional(),
@@ -40,9 +40,9 @@ const testimonialsCollection = defineCollection({
   type: 'data',
   schema: z.object({
     authorName: z.string(),
-    authorRole: z.string(), // Contoh: "Wali Murid MIT Al-Fuad (Domisili Kalideres)"
+    authorRole: z.string(),
     quote: z.string(),
-    unitRelated: z.enum(['RA', 'MIT', 'SMP-IT', 'SMK-IT', 'Yayasan']),
+    unitRelated: z.enum(['RA', 'MI TPI', 'SMP-IT', 'SMK-IT', 'Yayasan']),
     isVerified: z.boolean().default(true),
   }),
 });

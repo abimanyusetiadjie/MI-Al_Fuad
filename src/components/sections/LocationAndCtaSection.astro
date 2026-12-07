@@ -1,0 +1,150 @@
+---
+import { ArrowRight, Clock, Download, MapPin, Navigation } from 'lucide-astro';
+import { SITE_CONFIG } from '@/data/siteConfig';
+import { PPDB_ACADEMIC_YEAR } from '@/data/ppdbData';
+---
+
+<!-- Lokasi Kampus Interaktif (Lazy-Loaded Maps Facade) + Ajakan PPDB Ringkas -->
+<section
+  id="lokasi"
+  class="scroll-mt-24 py-14 md:py-20 bg-surface-alabaster bg-islamic-pattern"
+>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="grid grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <!-- Kiri (7 Kolom): Peta Interaktif Lazy-Load + Patokan Akses -->
+      <div class="col-span-12 lg:col-span-7 rounded-3xl bg-white border border-line-subtle p-5 sm:p-7 shadow-sm flex flex-col justify-between gap-5" data-reveal>
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
+            <span class="h-px w-5 bg-gold shrink-0" aria-hidden="true"></span>
+            <span>Lokasi &amp; Akses Kampus</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-primary-dark">
+            Kunjungi Kawasan YPI Al-Fuad Poris Gaga
+          </h2>
+          <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
+            {SITE_CONFIG.address.fullAddress}
+          </p>
+        </div>
+
+        <!-- Lazy-Loaded Interactive Map Container (0 KB overhead sampai diklik) -->
+        <div
+          id="campus-map-container"
+          data-embed-url={SITE_CONFIG.address.googleMapsEmbedUrl}
+          class="relative overflow-hidden rounded-2xl border border-line-subtle bg-surface-sage min-h-[220px] sm:min-h-[240px] flex flex-col items-center justify-center p-6 text-center gap-3"
+        >
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-dark text-gold shadow-sm" aria-hidden="true">
+            <MapPin class="h-6 w-6" />
+          </span>
+          <div class="space-y-1 max-w-md">
+            <p class="font-heading text-sm font-bold text-primary-dark">
+              Peta Interaktif Google Maps — Poris Gaga, Batuceper
+            </p>
+            <p class="text-xs text-ink-body">
+              Klik tombol di bawah untuk memuat peta interaktif atau buka langsung petunjuk arah di aplikasi Google Maps.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button
+              type="button"
+              id="load-campus-map-btn"
+              class="inline-flex items-center gap-2 min-h-[44px] rounded-xl bg-primary-dark hover:bg-primary px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors"
+            >
+              <MapPin class="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
+              <span>Tampilkan Peta Interaktif</span>
+            </button>
+            <a
+              href={SITE_CONFIG.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 min-h-[44px] rounded-xl bg-white hover:bg-surface-alabaster border border-line-subtle px-4 py-2 text-xs sm:text-sm font-semibold text-primary-dark transition-colors"
+            >
+              <Navigation class="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
+              <span>Buka Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-ink-subheading">
+          {
+            SITE_CONFIG.address.landmarks.map((landmark) => (
+              <li class="rounded-xl bg-surface-alabaster border border-line-subtle px-3.5 py-2.5 leading-snug">
+                {landmark}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Kanan (5 Kolom): Kartu Pendaftaran PPDB & Unduh Brosur Resmi -->
+      <div
+        class="col-span-12 lg:col-span-5 rounded-3xl bg-white border border-line-subtle border-t-4 border-t-primary-dark p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6"
+        data-reveal
+        data-reveal-delay="80"
+      >
+        <div class="space-y-3">
+          <span class="inline-block rounded-full bg-gold-light px-3 py-1 text-[11px] font-bold text-gold-text border border-gold/30">
+            PPDB Tahun Ajaran {PPDB_ACADEMIC_YEAR}
+          </span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-primary-dark leading-tight">
+            Siap Menjadwalkan Survei &amp; Pendaftaran Ananda?
+          </h3>
+          <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
+            Lihat rincian transparan biaya masuk seluruh 5 unit, potongan Gelombang Inden hingga Rp 500.000, opsi angsuran 3x, serta isi formulir pendaftaran instan ke WhatsApp Panitia.
+          </p>
+
+          <div class="rounded-2xl bg-surface-alabaster border border-line-subtle p-4 space-y-1.5 text-xs text-ink-subheading">
+            <p class="font-heading font-bold text-primary-dark flex items-center gap-2">
+              <Clock class="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
+              <span>Jam Layanan Sekretariat</span>
+            </p>
+            <p>{SITE_CONFIG.contact.operatingHours}</p>
+            <p class="font-semibold text-primary-dark">
+              WA Panitia: {SITE_CONFIG.contact.whatsappDisplay} &bull; Telp: {SITE_CONFIG.contact.phoneOffice1}
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <a
+            href="/ppdb#daftar-ppdb"
+            class="inline-flex w-full items-center justify-center gap-2 min-h-[48px] rounded-xl bg-gold hover:bg-gold-hover px-5 py-3 text-sm font-bold text-ink-heading shadow-sm transition-colors"
+          >
+            <span>Buka Portal Biaya &amp; Formulir PPDB</span>
+            <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+
+          <a
+            href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf"
+            download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf"
+            class="inline-flex w-full items-center justify-center gap-2 min-h-[46px] rounded-xl bg-surface-alabaster hover:bg-surface-sage border border-line-subtle px-5 py-2.5 text-xs sm:text-sm font-semibold text-primary-dark transition-colors"
+          >
+            <Download class="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
+            <span>Unduh Brosur Resmi TA {PPDB_ACADEMIC_YEAR} (PDF)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('load-campus-map-btn');
+    const container = document.getElementById('campus-map-container');
+    if (!btn || !container) return;
+
+    btn.addEventListener('click', () => {
+      const embedUrl = container.getAttribute('data-embed-url');
+      if (!embedUrl) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = embedUrl;
+      iframe.title = 'Peta Lokasi MI TPI & YPI Tahfidz Qur’an Al-Fuad Poris Gaga';
+      iframe.className = 'w-full h-[260px] sm:h-[280px] border-0';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      container.className = 'relative overflow-hidden rounded-2xl border border-line-subtle bg-surface-sage';
+      container.innerHTML = '';
+      container.appendChild(iframe);
+    });
+  })();
+</script>

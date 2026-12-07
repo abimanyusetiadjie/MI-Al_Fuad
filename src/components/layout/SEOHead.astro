@@ -11,8 +11,8 @@ export interface Props {
 }
 
 const {
-  title = 'MI TPI Al-Fuad Poris Tangerang | Madrasah Ibtidaiyah & SD Islam Tahfidz',
-  description = "MI TPI Al-Fuad (Madrasah Ibtidaiyah setara SD Islam) di bawah naungan YPI Tahfidz Qur'an Al-Fuad Poris Gaga, Batuceper, Kota Tangerang sejak 1990. Membuka PPDB RA/TK Islam, MI TPI Al-Fuad, SMP-IT, SMK-IT & Pondok Pesantren. Bimbingan mengaji dari nol, wajib hafal & paham arti Juz 30.",
+  title = 'MI TPI Al-Fuad Poris Tangerang | Madrasah Ibtidaiyah & Sekolah Islam Tahfidz',
+  description = "MI TPI Al-Fuad (Madrasah Ibtidaiyah setara SD Islam) di bawah naungan YPI Tahfidz Qur'an Al-Fuad Poris Gaga, Batuceper, Kota Tangerang sejak 1990. Membuka PPDB TA 2027/2028 untuk RA/TK Islam, MI TPI Al-Fuad, SMP-IT, SMK-IT & Pondok Pesantren. Bimbingan mengaji dari nol, wajib hafal & paham arti Juz 30.",
   canonicalUrl,
   ogImage = '/images/og-cover-alfuad.jpg',
   ogType = 'website',
@@ -44,26 +44,31 @@ const subOrganizations = [
     '@type': 'Preschool',
     name: 'RA / TK Islam Al-Fuad Poris Gaga',
     identifier: '69887983',
+    url: `${SITE_CONFIG.siteUrl}/unit/ra`,
   },
   {
     '@type': 'ElementarySchool',
     name: 'MI TPI Al-Fuad Poris Gaga (Madrasah Ibtidaiyah / Setara SD Islam)',
     identifier: '69727517',
+    url: `${SITE_CONFIG.siteUrl}/unit/mit`,
   },
   {
     '@type': 'MiddleSchool',
     name: 'SMP-IT Al-Fuad Poris Gaga',
     identifier: '20606776',
+    url: `${SITE_CONFIG.siteUrl}/unit/smpit`,
   },
   {
     '@type': 'HighSchool',
     name: 'SMK-IT Al-Fuad Poris Gaga',
     identifier: '20613691',
+    url: `${SITE_CONFIG.siteUrl}/unit/smkit`,
   },
   {
     '@type': 'EducationalOrganization',
     name: "Pondok Pesantren & Majlis Ta'lim YPI Al-Fuad",
     identifier: 'Terdaftar Kemenag',
+    url: `${SITE_CONFIG.siteUrl}/unit/pesantren`,
   },
 ];
 
@@ -80,8 +85,6 @@ const jsonLdSchema = {
     'MI Tahfidz Al-Fuad',
     SITE_CONFIG.shortName,
     'RA Al-Fuad',
-    'MIS Al-Fuad',
-    'MIT Al-Fuad',
     'SMP IT Al-Fuad',
     'SMK IT Al-Fuad',
     'Pondok Pesantren Al-Fuad',
@@ -142,6 +145,7 @@ const jsonLdSchema = {
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0B4635" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords} />
@@ -149,6 +153,14 @@ const jsonLdSchema = {
 <meta
   name="robots"
   content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+/>
+
+<!-- Optimasi Preconnect & Font Loading (Non-Blocking CSS Chain) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
 />
 
 <!-- Geo & Local SEO Tags -->
@@ -180,7 +192,7 @@ const jsonLdSchema = {
 <meta property="og:image:height" content="630" />
 <meta
   property="og:image:alt"
-  content={`${SITE_CONFIG.foundationName} — Berdiri Sejak ${SITE_CONFIG.foundedYear}`}
+  content={`MI TPI & ${SITE_CONFIG.foundationName} — Berdiri Sejak ${SITE_CONFIG.foundedYear}`}
 />
 
 <!-- Twitter Card -->

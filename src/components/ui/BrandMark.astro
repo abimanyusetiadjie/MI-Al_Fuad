@@ -1,0 +1,54 @@
+---
+export interface Props {
+  class?: string;
+}
+
+const { class: className = 'h-6 w-6' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 40 40"
+  class={className}
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <!-- Lengkungan Kubah / Mihrab Islami (Antique Gold) -->
+  <path
+    d="M7.5 31.5V19C7.5 12.6 13.1 7.6 20 5.5C26.9 7.6 32.5 12.6 32.5 19V31.5"
+    stroke="#E5A93B"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Bulan Sabit Halus di Puncak Mihrab -->
+  <path
+    d="M22.2 10.7A3.4 3.4 0 1 0 22.2 16.3A2.7 2.7 0 1 1 22.2 10.7Z"
+    fill="#E5A93B"
+  />
+  <!-- Mushaf Al-Qur'an Terbuka (Halaman Kiri & Kanan Tanpa Garis Bersilang) -->
+  <path
+    d="M11 21.8C14.1 20.6 17.3 21.4 20 23.6V32C17.3 30.1 14.1 29.5 11 30.5V21.8Z"
+    fill="#FDF4DF"
+    fill-opacity="0.16"
+    stroke="#FDF4DF"
+    stroke-width="1.9"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M29 21.8C25.9 20.6 22.7 21.4 20 23.6V32C22.7 30.1 25.9 29.5 29 30.5V21.8Z"
+    fill="#FDF4DF"
+    fill-opacity="0.16"
+    stroke="#FDF4DF"
+    stroke-width="1.9"
+    stroke-linejoin="round"
+  />
+  <!-- Garis Rehal Penyangga Bawah -->
+  <path
+    d="M14.5 34.5L20 32L25.5 34.5"
+    stroke="#E5A93B"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,4 +1,3 @@
-import { z } from 'zod';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 export const TARGET_UNIT_OPTIONS = [
@@ -21,63 +20,122 @@ export const QURAN_READING_LEVEL_OPTIONS = [
   'Sudah Memiliki Hafalan Juz 30',
 ] as const;
 
+export type TargetUnitOption = (typeof TARGET_UNIT_OPTIONS)[number];
+export type GenderOption = (typeof GENDER_OPTIONS)[number];
+export type QuranReadingLevelOption = (typeof QURAN_READING_LEVEL_OPTIONS)[number];
+
+export interface PpdbInquiryInput {
+  studentName: string;
+  targetUnit: TargetUnitOption;
+  gender?: GenderOption;
+  previousSchoolOrAge?: string;
+  parentName: string;
+  domicileArea: string;
+  whatsappNumber: string;
+  quranReadingLevel?: QuranReadingLevelOption;
+  additionalNotes?: string;
+}
+
+export interface ValidationIssue {
+  path: [keyof PpdbInquiryInput];
+  message: string;
+}
+
+export type PpdbValidationResult =
+  | { success: true; data: PpdbInquiryInput }
+  | { success: false; issues: ValidationIssue[] };
+
 const WA_PHONE_REGEX = /^(\+62|62|0)8[1-9][0-9]{6,11}$/;
 
-export const ppdbInquirySchema = z
-  .object({
-    studentName: z
-      .string()
-      .trim()
-      .min(3, 'Nama lengkap calon siswa minimal 3 karakter')
-      .max(80, 'Nama terlalu panjang'),
-    targetUnit: z.enum(TARGET_UNIT_OPTIONS, {
-      errorMap: () => ({ message: 'Mohon pilih jenjang pendidikan tujuan' }),
-    }),
-    gender: z.enum(GENDER_OPTIONS).optional(),
-    previousSchoolOrAge: z
-      .string()
-      .trim()
-      .max(100, 'Asal sekolah / usia maksimal 100 karakter')
-      .optional(),
-    parentName: z
-      .string()
-      .trim()
-      .min(3, 'Nama Ayah/Bunda atau Wali minimal 3 karakter')
-      .max(80, 'Nama terlalu panjang'),
-    domicileArea: z
-      .string()
-      .trim()
-      .min(3, 'Mohon isi kelurahan/perumahan domisili (contoh: Poris Gaga / Poris Indah)')
-      .max(100, 'Domisili terlalu panjang'),
-    whatsappNumber: z
-      .string()
-      .trim()
-      .transform((val) => val.replace(/[\s-]/g, ''))
-      .refine((val) => WA_PHONE_REGEX.test(val), {
-        message: 'Nomor WhatsApp tidak valid (contoh: 081234567890)',
-      }),
-    quranReadingLevel: z.enum(QURAN_READING_LEVEL_OPTIONS).optional(),
-    additionalNotes: z
-      .string()
-      .trim()
-      .max(500, 'Pertanyaan tambahan maksimal 500 karakter')
-      .optional(),
-  })
-  .superRefine((data, ctx) => {
-    if (
-      data.targetUnit !== 'RA Al-Fuad' &&
-      (!data.previousSchoolOrAge || data.previousSchoolOrAge.trim().length < 2)
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['previousSchoolOrAge'],
-        message:
-          'Mohon isi asal sekolah sebelumnya atau usia anak (opsional khusus jenjang RA)',
-      });
-    }
-  });
+/**
+ * Validator TypeScript murni tanpa dependensi eksternal (menghemat ~54 KB client JS).
+ */
+export function validatePpdbInquiry(raw: Record<string, string>): PpdbValidationResult {
+  const issues: ValidationIssue[] = [];
 
-export type PpdbInquiryInput = z.infer<typeof ppdbInquirySchema>;
+  const studentName = (raw.studentName ?? '').trim();
+  const targetUnit = (raw.targetUnit ?? '').trim();
+  const gender = (raw.gender ?? '').trim();
+  const previousSchoolOrAge = (raw.previousSchoolOrAge ?? '').trim();
+  const parentName = (raw.parentName ?? '').trim();
+  const domicileArea = (raw.domicileArea ?? '').trim();
+  const whatsappNumber = (raw.whatsappNumber ?? '').trim().replace(/[\s-]/g, '');
+  const quranReadingLevel = (raw.quranReadingLevel ?? '').trim();
+  const additionalNotes = (raw.additionalNotes ?? '').trim();
+
+  if (studentName.length < 3) {
+    issues.push({ path: ['studentName'], message: 'Nama lengkap calon siswa minimal 3 karakter' });
+  } else if (studentName.length > 80) {
+    issues.push({ path: ['studentName'], message: 'Nama terlalu panjang (maksimal 80 karakter)' });
+  }
+
+  const isTargetUnitValid = (TARGET_UNIT_OPTIONS as readonly string[]).includes(targetUnit);
+  if (!isTargetUnitValid) {
+    issues.push({ path: ['targetUnit'], message: 'Mohon pilih jenjang pendidikan tujuan' });
+  }
+
+  if (gender && !(GENDER_OPTIONS as readonly string[]).includes(gender)) {
+    issues.push({ path: ['gender'], message: 'Pilihan jenis kelamin tidak valid' });
+  }
+
+  if (previousSchoolOrAge.length > 100) {
+    issues.push({ path: ['previousSchoolOrAge'], message: 'Asal sekolah / usia maksimal 100 karakter' });
+  } else if (targetUnit !== 'RA Al-Fuad' && previousSchoolOrAge.length < 2) {
+    issues.push({
+      path: ['previousSchoolOrAge'],
+      message: 'Mohon isi asal sekolah sebelumnya atau usia anak (opsional khusus jenjang RA)',
+    });
+  }
+
+  if (parentName.length < 3) {
+    issues.push({ path: ['parentName'], message: 'Nama Ayah/Bunda atau Wali minimal 3 karakter' });
+  } else if (parentName.length > 80) {
+    issues.push({ path: ['parentName'], message: 'Nama orang tua terlalu panjang' });
+  }
+
+  if (domicileArea.length < 3) {
+    issues.push({
+      path: ['domicileArea'],
+      message: 'Mohon isi kelurahan/perumahan domisili (contoh: Poris Gaga / Poris Indah)',
+    });
+  } else if (domicileArea.length > 100) {
+    issues.push({ path: ['domicileArea'], message: 'Domisili terlalu panjang' });
+  }
+
+  if (!WA_PHONE_REGEX.test(whatsappNumber)) {
+    issues.push({
+      path: ['whatsappNumber'],
+      message: 'Nomor WhatsApp tidak valid (contoh: 081234567890)',
+    });
+  }
+
+  if (quranReadingLevel && !(QURAN_READING_LEVEL_OPTIONS as readonly string[]).includes(quranReadingLevel)) {
+    issues.push({ path: ['quranReadingLevel'], message: 'Pilihan kemampuan mengaji tidak valid' });
+  }
+
+  if (additionalNotes.length > 500) {
+    issues.push({ path: ['additionalNotes'], message: 'Pertanyaan tambahan maksimal 500 karakter' });
+  }
+
+  if (issues.length > 0) {
+    return { success: false, issues };
+  }
+
+  return {
+    success: true,
+    data: {
+      studentName,
+      targetUnit: targetUnit as TargetUnitOption,
+      gender: gender ? (gender as GenderOption) : undefined,
+      previousSchoolOrAge: previousSchoolOrAge || undefined,
+      parentName,
+      domicileArea,
+      whatsappNumber,
+      quranReadingLevel: quranReadingLevel ? (quranReadingLevel as QuranReadingLevelOption) : undefined,
+      additionalNotes: additionalNotes || undefined,
+    },
+  };
+}
 
 export interface QuickWhatsAppOptions {
   unitName?: string;
@@ -91,7 +149,7 @@ export interface QuickWhatsAppOptions {
 export function formatWhatsAppPpdbMessage(data: PpdbInquiryInput): string {
   const lines: string[] = [
     "Assalamu'alaikum Warahmatullahi Wabarakatuh,",
-    `Panitia PPDB *${SITE_CONFIG.shortName}*,`,
+    `Panitia PPDB *${SITE_CONFIG.shortName}* (TA ${SITE_CONFIG.academicYear}),`,
     '',
     'Saya Ayah/Bunda/Wali Murid bermaksud mendaftarkan/mengajukan konsultasi PPDB dengan data berikut:',
     `• *Nama Lengkap Calon Siswa:* ${data.studentName}`,
@@ -163,13 +221,13 @@ export function buildQuickWhatsAppUrl(options: QuickWhatsAppOptions = {}): strin
     ? [
         `Assalamu'alaikum Admin PPDB *${SITE_CONFIG.shortName}*,`,
         '',
-        `Saya Ayah/Bunda calon wali murid ingin berkonsultasi mengenai pendaftaran dan rincian biaya untuk jenjang *${unitName}*.`,
+        `Saya Ayah/Bunda calon wali murid ingin berkonsultasi mengenai pendaftaran TA ${SITE_CONFIG.academicYear} dan rincian biaya untuk jenjang *${unitName}*.`,
         'Mohon informasinya. Terima kasih.',
       ].join('\n')
     : [
         `Assalamu'alaikum Admin PPDB *${SITE_CONFIG.shortName}*,`,
         '',
-        'Saya ingin berkonsultasi mengenai pendaftaran peserta didik baru (PPDB) dan jadwal survei lokasi sekolah di Poris Gaga.',
+        `Saya ingin berkonsultasi mengenai pendaftaran peserta didik baru (PPDB) TA ${SITE_CONFIG.academicYear} dan jadwal survei lokasi sekolah di Poris Gaga.`,
         'Mohon informasinya. Terima kasih.',
       ].join('\n');
 
