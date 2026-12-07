@@ -68,7 +68,7 @@ const defaultActiveUnitId: UnitId = 'mit';
         <div
           role="tablist"
           aria-label="Pilih Jenjang untuk Melihat Rincian Biaya"
-          class="flex flex-wrap items-center justify-center md:justify-end gap-2"
+          class="no-scrollbar flex md:flex-wrap items-center md:justify-end gap-2 overflow-x-auto md:overflow-visible -mx-4 px-4 md:mx-0 md:px-0 pb-1"
         >
           {
             PPDB_FEES_BY_UNIT.map((unit) => {
@@ -81,7 +81,7 @@ const defaultActiveUnitId: UnitId = 'mit';
                   aria-selected={isActive ? 'true' : 'false'}
                   aria-controls={`panel-fee-${unit.unitId}`}
                   data-fee-tab={unit.unitId}
-                  class={`min-h-[44px] rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ${
+                  class={`tap-press shrink-0 min-h-[42px] md:min-h-[44px] rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ${
                     isActive
                       ? 'bg-primary-dark text-white border-primary-dark shadow-sm'
                       : 'bg-surface-alabaster text-ink-subheading border-line-subtle hover:border-primary'

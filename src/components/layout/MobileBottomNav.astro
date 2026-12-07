@@ -1,0 +1,222 @@
+---
+import {
+  ArrowRight,
+  ClipboardList,
+  GraduationCap,
+  Home,
+  MessageCircle,
+  Newspaper,
+  ShieldCheck,
+  X,
+} from 'lucide-astro';
+import { SITE_CONFIG } from '@/data/siteConfig';
+import { buildQuickWhatsAppUrl } from '@/utils/whatsapp';
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+const isUnits = pathname.startsWith('/unit');
+const isPpdb = pathname.startsWith('/ppdb');
+const isNews = pathname.startsWith('/kabar');
+const quickWaUrl = buildQuickWhatsAppUrl();
+---
+
+<!-- Native iOS Frosted-Glass Bottom Tab Bar (Mobile & Tablet < lg) -->
+<nav
+  aria-label="Navigasi Aplikasi Mobile"
+  class="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-white/92 backdrop-blur-xl border-t border-line-subtle shadow-[0_-6px_24px_rgba(11,70,53,0.08)] safe-bottom"
+>
+  <div class="mx-auto max-w-lg grid grid-cols-5 h-[62px] items-center px-1">
+    <a
+      href="/"
+      aria-current={isHome ? 'page' : undefined}
+      class={`tap-press flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors ${
+        isHome ? 'text-primary-dark font-bold' : 'text-ink-caption hover:text-primary-dark font-medium'
+      }`}
+    >
+      <span class={`inline-flex items-center justify-center rounded-full px-3 py-0.5 transition-colors ${isHome ? 'bg-surface-sage' : ''}`}>
+        <Home class="h-[19px] w-[19px]" aria-hidden="true" />
+      </span>
+      <span class="text-[10px] leading-none">Beranda</span>
+    </a>
+
+    <button
+      type="button"
+      data-open-units-sheet
+      aria-haspopup="dialog"
+      aria-controls="mobile-units-sheet"
+      aria-expanded="false"
+      class={`tap-press flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors ${
+        isUnits ? 'text-primary-dark font-bold' : 'text-ink-caption hover:text-primary-dark font-medium'
+      }`}
+    >
+      <span class={`inline-flex items-center justify-center rounded-full px-3 py-0.5 transition-colors ${isUnits ? 'bg-surface-sage' : ''}`}>
+        <GraduationCap class="h-[19px] w-[19px]" aria-hidden="true" />
+      </span>
+      <span class="text-[10px] leading-none">5 Unit</span>
+    </button>
+
+    <a
+      href="/ppdb"
+      aria-current={isPpdb ? 'page' : undefined}
+      class={`tap-press relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors ${
+        isPpdb ? 'text-primary-dark font-bold' : 'text-ink-subheading hover:text-primary-dark font-semibold'
+      }`}
+    >
+      <span
+        class={`inline-flex items-center justify-center rounded-full px-3.5 py-1 shadow-sm transition-colors ${
+          isPpdb ? 'bg-primary-dark text-gold' : 'bg-gold text-ink-heading'
+        }`}
+      >
+        <ClipboardList class="h-[18px] w-[18px]" aria-hidden="true" />
+      </span>
+      <span class="text-[10px] leading-none">PPDB</span>
+    </a>
+
+    <a
+      href="/kabar"
+      aria-current={isNews ? 'page' : undefined}
+      class={`tap-press flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors ${
+        isNews ? 'text-primary-dark font-bold' : 'text-ink-caption hover:text-primary-dark font-medium'
+      }`}
+    >
+      <span class={`inline-flex items-center justify-center rounded-full px-3 py-0.5 transition-colors ${isNews ? 'bg-surface-sage' : ''}`}>
+        <Newspaper class="h-[19px] w-[19px]" aria-hidden="true" />
+      </span>
+      <span class="text-[10px] leading-none">Kabar</span>
+    </a>
+
+    <a
+      href={quickWaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Chat Panitia PPDB via WhatsApp (${SITE_CONFIG.contact.whatsappDisplay})`}
+      class="tap-press flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-primary-medium hover:text-primary-dark font-semibold transition-colors"
+    >
+      <span class="inline-flex items-center justify-center rounded-full bg-accent-surface px-3 py-0.5">
+        <MessageCircle class="h-[19px] w-[19px]" aria-hidden="true" />
+      </span>
+      <span class="text-[10px] leading-none">Chat WA</span>
+    </a>
+  </div>
+</nav>
+
+<!-- Slide-Up Native Bottom Sheet: Pemilih Cepat 5 Unit Pendidikan -->
+<div
+  id="mobile-units-sheet"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="units-sheet-title"
+  class="fixed inset-0 z-[60] lg:hidden hidden"
+>
+  <div
+    data-close-units-sheet
+    class="absolute inset-0 bg-ink-heading/45 backdrop-blur-[2px] opacity-0 transition-opacity duration-200"
+    data-sheet-backdrop
+  ></div>
+
+  <div
+    data-sheet-panel
+    class="absolute inset-x-0 bottom-0 translate-y-full transition-transform duration-300 ease-out rounded-t-3xl bg-white border-t border-line-subtle shadow-2xl max-h-[82vh] flex flex-col safe-bottom"
+  >
+    <!-- Grab Handle iOS -->
+    <div class="pt-3 pb-1 flex justify-center" aria-hidden="true">
+      <span class="h-1.5 w-11 rounded-full bg-line-muted"></span>
+    </div>
+
+    <div class="px-5 py-3 flex items-center justify-between border-b border-line-subtle">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-text">
+          Satu Kawasan Poris Gaga
+        </p>
+        <h2 id="units-sheet-title" class="font-editorial text-lg font-bold text-primary-dark">
+          5 Unit Pendidikan Terpadu
+        </h2>
+      </div>
+      <button
+        type="button"
+        data-close-units-sheet
+        aria-label="Tutup daftar unit"
+        class="tap-press inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-alabaster text-ink-subheading hover:bg-surface-sage"
+      >
+        <X class="h-5 w-5" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="overflow-y-auto px-4 py-3 space-y-2">
+      {
+        SITE_CONFIG.units.map((unit) => {
+          const isCurrent = pathname === `/unit/${unit.slug}`;
+          return (
+            <a
+              href={`/unit/${unit.slug}`}
+              class={`tap-press flex items-center justify-between gap-3 rounded-2xl border p-3.5 transition-colors ${
+                isCurrent
+                  ? 'bg-surface-sage border-primary-dark'
+                  : 'bg-surface-alabaster border-line-subtle hover:bg-surface-sage/70'
+              }`}
+            >
+              <div class="min-w-0">
+                <p class="font-heading text-sm font-bold text-primary-dark leading-snug">
+                  {unit.name}
+                </p>
+                <p class="text-[11px] text-ink-body mt-0.5 truncate">
+                  {unit.levelLabel}
+                </p>
+                <span class="mt-1 inline-flex items-center gap-1 font-mono text-[10.5px] font-semibold text-accent">
+                  <ShieldCheck class="h-3 w-3 shrink-0" aria-hidden="true" />
+                  {unit.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Kemenag' : `NPSN ${unit.npsn}`}
+                </span>
+              </div>
+              <ArrowRight class="h-4 w-4 text-primary-dark shrink-0" aria-hidden="true" />
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <div class="px-4 pt-2 pb-3 border-t border-line-subtle">
+      <a
+        href="/ppdb"
+        class="tap-press inline-flex w-full items-center justify-center gap-2 min-h-[46px] rounded-xl bg-gold hover:bg-gold-hover px-4 py-2.5 text-sm font-bold text-ink-heading shadow-sm"
+      >
+        <span>Bandingkan Biaya &amp; Daftar PPDB</span>
+        <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const sheet = document.getElementById('mobile-units-sheet');
+    if (!sheet) return;
+    const backdrop = sheet.querySelector('[data-sheet-backdrop]');
+    const panel = sheet.querySelector('[data-sheet-panel]');
+    const openBtns = document.querySelectorAll('[data-open-units-sheet]');
+    const closeBtns = sheet.querySelectorAll('[data-close-units-sheet]');
+
+    const openSheet = () => {
+      sheet.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      openBtns.forEach((b) => b.setAttribute('aria-expanded', 'true'));
+      requestAnimationFrame(() => {
+        if (backdrop) backdrop.classList.remove('opacity-0');
+        if (panel) panel.classList.remove('translate-y-full');
+      });
+    };
+
+    const closeSheet = () => {
+      if (backdrop) backdrop.classList.add('opacity-0');
+      if (panel) panel.classList.add('translate-y-full');
+      document.body.style.overflow = '';
+      openBtns.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      setTimeout(() => sheet.classList.add('hidden'), 260);
+    };
+
+    openBtns.forEach((btn) => btn.addEventListener('click', openSheet));
+    closeBtns.forEach((btn) => btn.addEventListener('click', closeSheet));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !sheet.classList.contains('hidden')) closeSheet();
+    });
+  })();
+</script>

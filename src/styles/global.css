@@ -16,12 +16,20 @@
     color: #475569;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
     line-height: 1.65;
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
   }
 
   h1,
@@ -57,7 +65,17 @@
     display: none;
   }
 
-  /* Pola geometris Islami tipis (~3% opacity) untuk nuansa Warm Islamic Heritage */
+  /* Tactile press feedback ala iOS / Android native app */
+  .tap-press {
+    @apply active:scale-[0.97] transition-transform duration-150;
+  }
+
+  /* Safe area inset bawah untuk layar iPhone/Android gesture bar */
+  .safe-bottom {
+    padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+  }
+
+  /* Pola geometris Islami tipis (~4% opacity) untuk nuansa Warm Islamic Heritage */
   .bg-islamic-pattern {
     background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B4635' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M32 6L40 24L58 32L40 40L32 58L24 40L6 32L24 24Z'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E");
   }
@@ -83,7 +101,7 @@
   }
 }
 
-/* GPU-Composited Scroll Reveal & Micro-Animations */
+/* GPU-Composited Scroll Reveal & Native Sheet Transitions */
 @keyframes fadeUpHero {
   from {
     opacity: 0;
@@ -130,7 +148,8 @@ html.js-reveal [data-reveal].is-visible {
     transform: none !important;
     transition: none !important;
   }
-  .card-elevate {
-    @apply transition-none hover:translate-y-0;
+  .card-elevate,
+  .tap-press {
+    @apply transition-none hover:translate-y-0 active:scale-100;
   }
 }

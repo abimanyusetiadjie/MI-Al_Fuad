@@ -3,115 +3,291 @@ import { Clock, Compass, Quote, Target } from 'lucide-astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
 ---
 
-<!-- Warm Islamic Heritage: Profil Yayasan, Visi-Misi Ringkas & Rutinitas Harian (Tanpa Blok Gelap Berat) -->
+<!-- Warm Islamic Heritage: iOS 3-Tab Segmented Control (Mobile) + Full Editorial Layout (Desktop) -->
 <section
   id="visi-misi"
-  class="scroll-mt-24 py-14 md:py-20 bg-surface-alabaster bg-islamic-pattern border-b border-line-subtle"
+  class="scroll-mt-20 py-8 lg:py-20 bg-surface-alabaster bg-islamic-pattern border-b border-line-subtle"
 >
-  <span id="sambutan" class="scroll-mt-24 sr-only" aria-hidden="true"></span>
+  <span id="sambutan" class="scroll-mt-20 sr-only" aria-hidden="true"></span>
+  <span id="rutinitas" class="scroll-mt-20 sr-only" aria-hidden="true"></span>
 
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-12">
-    <!-- Editorial Heading & Sambutan Singkat Pengasuh -->
-    <div class="grid grid-cols-12 gap-6 lg:gap-10 items-end" data-reveal>
-      <div class="col-span-12 lg:col-span-7 space-y-3">
-        <div class="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
-          <span class="h-px w-6 bg-gold shrink-0" aria-hidden="true"></span>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <!-- ==================== MOBILE APP VIEW (< lg): iOS 3-Tab Segmented Control ==================== -->
+    <div class="lg:hidden space-y-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-gold-text">
+          <span class="h-px w-4 bg-gold shrink-0" aria-hidden="true"></span>
           <span>Tradisi Pendidikan Sejak {SITE_CONFIG.foundedYear}</span>
         </div>
-        <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-dark leading-tight tracking-tight">
-          Setiap Ananda Dibina dengan Sabar Menemukan Cahaya <span class="whitespace-nowrap">Al-Qur'an</span>
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-primary-dark leading-snug">
+          Profil, Visi &amp; Keseharian <span class="whitespace-nowrap">Al-Fuad</span>
         </h2>
       </div>
 
-      <div class="col-span-12 lg:col-span-5">
-        <blockquote class="rounded-2xl bg-white border border-line-subtle p-5 shadow-sm space-y-2.5">
-          <Quote class="h-5 w-5 text-gold shrink-0" aria-hidden="true" />
-          <p class="text-xs sm:text-sm text-ink-subheading italic leading-relaxed">
-            “Mendidik dengan hati, membiasakan adab kepada orang tua dan guru, serta menjaga Al-Qur'an bersama keluarga sejak usia dini.”
-          </p>
-          <footer class="text-xs font-bold text-primary-dark pt-1 border-t border-line-subtle/70">
-            {SITE_CONFIG.chairman} &bull; <span class="font-medium text-accent">Pengasuh &amp; Ketua YPI Al-Fuad</span>
-          </footer>
-        </blockquote>
+      <!-- Segmented Tab Control ala iOS -->
+      <div
+        role="tablist"
+        aria-label="Pilih Informasi Profil Yayasan"
+        class="grid grid-cols-3 gap-1 rounded-2xl bg-surface-sand p-1 border border-line-subtle"
+      >
+        <button
+          type="button"
+          role="tab"
+          data-profile-tab="visi"
+          aria-selected="true"
+          class="tap-press min-h-[40px] rounded-xl px-2 py-1.5 text-xs font-bold bg-white text-primary-dark shadow-sm transition-all"
+        >
+          Visi &amp; Misi
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-profile-tab="rutinitas"
+          aria-selected="false"
+          class="tap-press min-h-[40px] rounded-xl px-2 py-1.5 text-xs font-semibold text-ink-subheading hover:text-primary-dark transition-all"
+        >
+          Rutinitas
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-profile-tab="pengasuh"
+          aria-selected="false"
+          class="tap-press min-h-[40px] rounded-xl px-2 py-1.5 text-xs font-semibold text-ink-subheading hover:text-primary-dark transition-all"
+        >
+          Pengasuh
+        </button>
       </div>
-    </div>
 
-    <!-- 2-Kolom Architectural Visi & Misi (Clean Hairline Card) -->
-    <div
-      class="rounded-3xl bg-white border border-line-subtle border-t-4 border-t-gold shadow-sm overflow-hidden"
-      data-reveal
-    >
-      <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-line-subtle">
-        <div class="p-6 sm:p-8 lg:p-10 space-y-3">
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
-            <Compass class="h-4 w-4 text-gold-text shrink-0" aria-hidden="true" />
+      <!-- Mobile Panel 1: Visi & Misi -->
+      <div
+        data-profile-panel="visi"
+        class="rounded-2xl bg-white border border-line-subtle border-t-4 border-t-gold p-4 shadow-sm divide-y divide-line-subtle"
+      >
+        <div class="pb-3.5 space-y-1.5">
+          <p class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">
+            <Compass class="h-3.5 w-3.5 text-gold-text shrink-0" aria-hidden="true" />
             <span>Visi Yayasan</span>
-          </div>
-          <h3 class="font-editorial text-xl sm:text-2xl font-bold text-primary-dark">
-            Generasi Qur'ani, Beradab &amp; Unggul
-          </h3>
-          <p class="text-sm text-ink-body leading-relaxed">
+          </p>
+          <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
             Mencetak generasi Qur'ani yang hafal serta memahami makna Al-Qur'an, beradab mulia kepada orang tua dan guru, serta unggul secara akademik sejak jenjang dasar hingga menengah.
           </p>
         </div>
 
-        <div class="p-6 sm:p-8 lg:p-10 space-y-3">
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
-            <Target class="h-4 w-4 text-gold-text shrink-0" aria-hidden="true" />
+        <div class="pt-3.5 space-y-1.5">
+          <p class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">
+            <Target class="h-3.5 w-3.5 text-gold-text shrink-0" aria-hidden="true" />
             <span>Misi Pendidikan</span>
-          </div>
-          <h3 class="font-editorial text-xl sm:text-2xl font-bold text-primary-dark">
-            Bimbingan Mengaji Dari Nol &amp; Terpadu
-          </h3>
-          <p class="text-sm text-ink-body leading-relaxed">
-            Membimbing setiap siswa mengaji dari dasar bersama 52+ asatidz hafidz, mewajibkan hafalan serta terjemah Juz 30, dan menjaga satu kawasan sekolah yang aman, sejuk, dan Islami.
           </p>
+          <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
+            Membimbing setiap siswa mengaji dari nol bersama 52+ asatidz hafidz, mewajibkan hafalan serta terjemah Juz 30, dan menjaga satu kawasan sekolah yang aman dan Islami.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mobile Panel 2: Rutinitas Harian (06.45 - 14.00) -->
+      <div
+        data-profile-panel="rutinitas"
+        class="hidden rounded-2xl bg-white border border-line-subtle border-t-4 border-t-gold p-4 shadow-sm space-y-3"
+      >
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-line-subtle">
+          <p class="inline-flex items-center gap-1.5 text-xs font-bold text-primary-dark">
+            <Clock class="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
+            <span>Keseharian MI TPI (06.45 – 14.00)</span>
+          </p>
+          <a href="/unit/mit" class="text-[11px] font-bold text-gold-text">Detail &rarr;</a>
+        </div>
+
+        <ol class="divide-y divide-line-subtle">
+          {
+            SITE_CONFIG.dailyRoutine.map((slot) => (
+              <li class="py-2.5 first:pt-0 last:pb-0 flex items-start gap-3">
+                <span class="shrink-0 rounded-lg bg-surface-sage px-2 py-1 font-mono text-[10px] font-bold text-primary-dark">
+                  {slot.time}
+                </span>
+                <div class="min-w-0">
+                  <p class="font-heading text-xs font-bold text-primary-dark leading-snug">
+                    {slot.activity}
+                  </p>
+                  <p class="text-[11px] text-ink-body leading-snug mt-0.5">
+                    {slot.detail}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <!-- Mobile Panel 3: Sambutan Pengasuh -->
+      <div
+        data-profile-panel="pengasuh"
+        class="hidden rounded-2xl bg-white border border-line-subtle border-t-4 border-t-gold p-5 shadow-sm space-y-3"
+      >
+        <Quote class="h-5 w-5 text-gold shrink-0" aria-hidden="true" />
+        <p class="font-editorial text-sm italic text-ink-subheading leading-relaxed">
+          “Mendidik dengan hati, membiasakan adab kepada orang tua dan guru, serta menjaga Al-Qur'an bersama keluarga sejak usia dini.”
+        </p>
+        <div class="pt-2.5 border-t border-line-subtle flex items-center justify-between gap-2 text-xs">
+          <div>
+            <p class="font-bold text-primary-dark">{SITE_CONFIG.chairman}</p>
+            <p class="text-[11px] text-accent">Pengasuh &amp; Ketua YPI Al-Fuad</p>
+          </div>
+          <span class="rounded-full bg-gold-light px-2.5 py-0.5 text-[10px] font-bold text-gold-text">
+            Sejak {SITE_CONFIG.foundedYear}
+          </span>
         </div>
       </div>
     </div>
 
-    <!-- Rutinitas Harian Siswa MI TPI (Menjawab Pertanyaan Utama Orang Tua SD/MI) -->
-    <div id="rutinitas" class="scroll-mt-24 space-y-5" data-reveal>
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div class="space-y-1">
-          <p class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-            <Clock class="h-3.5 w-3.5 text-gold-text shrink-0" aria-hidden="true" />
-            <span>Keseharian di MI TPI Al-Fuad</span>
-          </p>
-          <h3 class="font-editorial text-xl sm:text-2xl font-bold text-primary-dark">
-            Rutinitas Belajar Terarah (06.45 – 14.00 WIB)
-          </h3>
+    <!-- ==================== DESKTOP VIEW (>= lg): Full Warm Editorial Layout ==================== -->
+    <div class="hidden lg:block space-y-12">
+      <!-- Editorial Heading & Sambutan Singkat Pengasuh -->
+      <div class="grid grid-cols-12 gap-10 items-end" data-reveal>
+        <div class="col-span-7 space-y-3">
+          <div class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
+            <span class="h-px w-6 bg-gold shrink-0" aria-hidden="true"></span>
+            <span>Tradisi Pendidikan Sejak {SITE_CONFIG.foundedYear}</span>
+          </div>
+          <h2 class="font-editorial text-4xl font-bold text-primary-dark leading-tight tracking-tight">
+            Setiap Ananda Dibina dengan Sabar Menemukan Cahaya <span class="whitespace-nowrap">Al-Qur'an</span>
+          </h2>
         </div>
-        <a
-          href="/unit/mit"
-          class="text-xs sm:text-sm font-semibold text-primary-dark hover:text-gold-text transition-colors"
-        >
-          Lihat Kurikulum &amp; Ekskul MI TPI &rarr;
-        </a>
+
+        <div class="col-span-5">
+          <blockquote class="rounded-2xl bg-white border border-line-subtle p-5 shadow-sm space-y-2.5">
+            <Quote class="h-5 w-5 text-gold shrink-0" aria-hidden="true" />
+            <p class="text-sm text-ink-subheading italic leading-relaxed">
+              “Mendidik dengan hati, membiasakan adab kepada orang tua dan guru, serta menjaga Al-Qur'an bersama keluarga sejak usia dini.”
+            </p>
+            <footer class="text-xs font-bold text-primary-dark pt-1 border-t border-line-subtle/70">
+              {SITE_CONFIG.chairman} &bull; <span class="font-medium text-accent">Pengasuh &amp; Ketua YPI Al-Fuad</span>
+            </footer>
+          </blockquote>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {
-          SITE_CONFIG.dailyRoutine.map((slot, idx) => (
-            <div class="rounded-2xl bg-white border border-line-subtle p-5 space-y-2.5 shadow-sm">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-lg bg-surface-sage px-2.5 py-1 font-mono text-[11px] font-bold text-primary-dark">
-                  {slot.time}
-                </span>
-                <span class="font-editorial text-sm font-bold text-gold-text">
-                  0{idx + 1}
-                </span>
-              </div>
-              <h4 class="font-heading text-sm sm:text-base font-bold text-primary-dark">
-                {slot.activity}
-              </h4>
-              <p class="text-xs text-ink-body leading-relaxed">
-                {slot.detail}
-              </p>
+      <!-- 2-Kolom Architectural Visi & Misi -->
+      <div
+        class="rounded-3xl bg-white border border-line-subtle border-t-4 border-t-gold shadow-sm overflow-hidden"
+        data-reveal
+      >
+        <div class="grid grid-cols-2 divide-x divide-line-subtle">
+          <div class="p-10 space-y-3">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
+              <Compass class="h-4 w-4 text-gold-text shrink-0" aria-hidden="true" />
+              <span>Visi Yayasan</span>
             </div>
-          ))
-        }
+            <h3 class="font-editorial text-2xl font-bold text-primary-dark">
+              Generasi Qur'ani, Beradab &amp; Unggul
+            </h3>
+            <p class="text-sm text-ink-body leading-relaxed">
+              Mencetak generasi Qur'ani yang hafal serta memahami makna Al-Qur'an, beradab mulia kepada orang tua dan guru, serta unggul secara akademik sejak jenjang dasar hingga menengah.
+            </p>
+          </div>
+
+          <div class="p-10 space-y-3">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
+              <Target class="h-4 w-4 text-gold-text shrink-0" aria-hidden="true" />
+              <span>Misi Pendidikan</span>
+            </div>
+            <h3 class="font-editorial text-2xl font-bold text-primary-dark">
+              Bimbingan Mengaji Dari Nol &amp; Terpadu
+            </h3>
+            <p class="text-sm text-ink-body leading-relaxed">
+              Membimbing setiap siswa mengaji dari dasar bersama 52+ asatidz hafidz, mewajibkan hafalan serta terjemah Juz 30, dan menjaga satu kawasan sekolah yang aman, sejuk, dan Islami.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rutinitas Harian Siswa MI TPI (4 Kolom Desktop) -->
+      <div class="space-y-5" data-reveal>
+        <div class="flex items-end justify-between gap-2">
+          <div class="space-y-1">
+            <p class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+              <Clock class="h-3.5 w-3.5 text-gold-text shrink-0" aria-hidden="true" />
+              <span>Keseharian di MI TPI Al-Fuad</span>
+            </p>
+            <h3 class="font-editorial text-2xl font-bold text-primary-dark">
+              Rutinitas Belajar Terarah (06.45 – 14.00 WIB)
+            </h3>
+          </div>
+          <a
+            href="/unit/mit"
+            class="text-sm font-semibold text-primary-dark hover:text-gold-text transition-colors"
+          >
+            Lihat Kurikulum &amp; Ekskul MI TPI &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          {
+            SITE_CONFIG.dailyRoutine.map((slot, idx) => (
+              <div class="rounded-2xl bg-white border border-line-subtle p-5 space-y-2.5 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-lg bg-surface-sage px-2.5 py-1 font-mono text-[11px] font-bold text-primary-dark">
+                    {slot.time}
+                  </span>
+                  <span class="font-editorial text-sm font-bold text-gold-text">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h4 class="font-heading text-base font-bold text-primary-dark">
+                  {slot.activity}
+                </h4>
+                <p class="text-xs text-ink-body leading-relaxed">
+                  {slot.detail}
+                </p>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll('[data-profile-tab]');
+    const panels = document.querySelectorAll('[data-profile-panel]');
+    if (!tabs.length) return;
+
+    const activateProfileTab = (key) => {
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-profile-tab') === key;
+        tab.setAttribute('aria-selected', String(active));
+        tab.classList.toggle('bg-white', active);
+        tab.classList.toggle('text-primary-dark', active);
+        tab.classList.toggle('font-bold', active);
+        tab.classList.toggle('shadow-sm', active);
+        tab.classList.toggle('text-ink-subheading', !active);
+        tab.classList.toggle('font-semibold', !active);
+      });
+      panels.forEach((panel) => {
+        const match = panel.getAttribute('data-profile-panel') === key;
+        panel.classList.toggle('hidden', !match);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-profile-tab');
+        if (key) activateProfileTab(key);
+      });
+    });
+
+    // Terhubung dengan tombol Quick Launcher "Rutinitas" di layar pertama
+    document.querySelectorAll('[data-open-profile-tab]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const targetKey = trigger.getAttribute('data-open-profile-tab');
+        if (targetKey) activateProfileTab(targetKey);
+      });
+    });
+
+    if (window.location.hash === '#rutinitas') {
+      activateProfileTab('rutinitas');
+    }
+  })();
+</script>

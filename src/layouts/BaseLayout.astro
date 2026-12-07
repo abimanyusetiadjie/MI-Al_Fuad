@@ -4,6 +4,7 @@ import SEOHead, { type Props as SEOHeadProps } from '@/components/layout/SEOHead
 import Navbar from '@/components/layout/Navbar.astro';
 import Footer from '@/components/layout/Footer.astro';
 import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp.astro';
+import MobileBottomNav from '@/components/layout/MobileBottomNav.astro';
 
 export interface Props extends SEOHeadProps {}
 
@@ -26,7 +27,7 @@ const seoProps = Astro.props;
   >
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-primary-dark focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-primary-dark focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
     >
       Lewati ke konten utama
     </a>
@@ -39,6 +40,7 @@ const seoProps = Astro.props;
 
     <Footer />
     <FloatingWhatsApp />
+    <MobileBottomNav />
 
     <script is:inline>
       (function () {
@@ -81,7 +83,6 @@ const seoProps = Astro.props;
             { threshold: 0.01, rootMargin: '120px 0px 120px 0px' },
           );
 
-          // Segera tampilkan blok di viewport awal atau di atas posisi scroll saat ini
           revealInOrAboveViewport();
           revealEls.forEach((el) => {
             if (!el.classList.contains('is-visible')) {
@@ -122,7 +123,7 @@ const seoProps = Astro.props;
             return;
           }
 
-          const duration = 1200;
+          const duration = 1100;
           let start = null;
           const step = (ts) => {
             if (!start) start = ts;

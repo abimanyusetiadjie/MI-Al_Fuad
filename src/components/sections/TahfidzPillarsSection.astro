@@ -42,35 +42,40 @@ const cards: readonly PillarCard[] = [
 ] as const;
 ---
 
-<!-- Warm Soft-Sage Editorial Bento (Mengurangi Dominasi Blok Gelap + Bar Hadits 1-Baris Lapang) -->
+<!-- Warm Soft-Sage Editorial Bento (Horizontal Snap Rail di Mobile + 4-Kolom Desktop) -->
 <section
   id="program-tahfidz"
-  class="scroll-mt-24 py-14 md:py-20 bg-surface-sage border-b border-line-subtle"
+  class="scroll-mt-20 py-9 lg:py-20 bg-surface-sage border-b border-line-subtle"
 >
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10">
-    <div class="text-center space-y-2" data-reveal>
-      <div class="inline-flex items-center justify-center gap-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
-        <span class="h-px w-5 bg-gold shrink-0" aria-hidden="true"></span>
-        <span>Keunggulan &amp; Capaian Santri</span>
-        <span class="h-px w-5 bg-gold shrink-0" aria-hidden="true"></span>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-5 lg:space-y-10">
+    <div class="flex items-end justify-between gap-3 lg:block lg:text-center" data-reveal>
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center lg:justify-center gap-2 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
+          <span class="h-px w-4 sm:w-5 bg-gold shrink-0" aria-hidden="true"></span>
+          <span>Keunggulan Santri</span>
+          <span class="hidden lg:block h-px w-5 bg-gold shrink-0" aria-hidden="true"></span>
+        </div>
+        <h2 class="font-editorial text-xl sm:text-3xl lg:text-4xl font-bold text-primary-dark tracking-tight">
+          Membina Adab &amp; Tahfidz <span class="whitespace-nowrap">Al-Qur'an</span>
+        </h2>
       </div>
-      <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-dark tracking-tight">
-        Membina Adab &amp; Prestasi Tahfidz <span class="whitespace-nowrap">Al-Qur'an</span>
-      </h2>
+      <span class="lg:hidden shrink-0 text-[11px] font-bold text-accent pb-0.5">
+        Geser &rarr;
+      </span>
     </div>
 
-    <!-- 4-Card Editorial Bento Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <!-- Horizontal App Snap Carousel (Mobile) -> 4-Card Bento Grid (Desktop) -->
+    <div class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3 -mx-4 px-4 pb-1 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
       {
         cards.map((card, idx) => (
           <article
             data-reveal
             data-reveal-delay={idx * 60}
-            class="rounded-2xl bg-white border border-line-subtle p-6 flex flex-col justify-between gap-4 shadow-sm card-elevate"
+            class="shrink-0 w-[80%] sm:w-[46%] lg:w-auto snap-start rounded-2xl bg-white border border-line-subtle p-5 lg:p-6 flex flex-col justify-between gap-3.5 shadow-sm card-elevate"
           >
-            <div class="space-y-3.5">
+            <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-dark text-gold shadow-sm">
+                <span class="inline-flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-xl bg-primary-dark text-gold shadow-sm">
                   {card.icon === 'book' && <BookOpen class="h-5 w-5" aria-hidden="true" />}
                   {card.icon === 'heart' && <HeartHandshake class="h-5 w-5" aria-hidden="true" />}
                   {card.icon === 'grad' && <GraduationCap class="h-5 w-5" aria-hidden="true" />}
@@ -81,11 +86,11 @@ const cards: readonly PillarCard[] = [
                 </span>
               </div>
 
-              <div class="space-y-1.5">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-accent">
+              <div class="space-y-1">
+                <p class="text-[10.5px] lg:text-[11px] font-bold uppercase tracking-wider text-accent">
                   {card.badge}
                 </p>
-                <h3 class="font-heading text-base sm:text-lg font-bold text-primary-dark leading-snug">
+                <h3 class="font-heading text-sm sm:text-base lg:text-lg font-bold text-primary-dark leading-snug">
                   {card.title}
                 </h3>
                 <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
@@ -98,15 +103,15 @@ const cards: readonly PillarCard[] = [
       }
     </div>
 
-    <!-- Bar Kutipan Hadits (Amiri) Lapang — 1 Baris Utuh di Desktop Tanpa Terjepit -->
+    <!-- Bar Kutipan Hadits (Amiri) Ringkas di Mobile & 1 Baris Lapang di Desktop -->
     <div
-      class="mx-auto max-w-4xl rounded-2xl bg-white border border-line-subtle border-l-4 border-l-gold px-6 py-5 sm:px-8 sm:py-6 text-center space-y-2.5 shadow-sm"
+      class="mx-auto max-w-4xl rounded-2xl bg-white border border-line-subtle border-l-4 border-l-gold px-4 py-4 sm:px-8 sm:py-6 text-center space-y-1.5 sm:space-y-2.5 shadow-sm"
       data-reveal
     >
-      <p lang="ar" dir="rtl" class="font-arabic text-2xl sm:text-3xl font-bold text-primary-dark leading-relaxed">
+      <p lang="ar" dir="rtl" class="font-arabic text-xl sm:text-3xl font-bold text-primary-dark leading-relaxed">
         خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
       </p>
-      <p class="text-xs sm:text-sm text-ink-subheading">
+      <p class="text-[11.5px] sm:text-sm text-ink-subheading leading-snug">
         “Sebaik-baik kalian adalah yang belajar Al-Qur'an dan mengajarkannya.” &mdash;{' '}
         <span class="font-bold text-gold-text">HR. Al-Bukhari</span>
       </p>

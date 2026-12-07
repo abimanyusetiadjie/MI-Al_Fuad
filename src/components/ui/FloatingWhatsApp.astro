@@ -6,8 +6,8 @@ import { buildQuickWhatsAppUrl } from '@/utils/whatsapp';
 const quickWaUrl = buildQuickWhatsAppUrl();
 ---
 
-<!-- Compact Collision-Free Floating WhatsApp Button (48x48px + Tooltip Hover di Atas) -->
-<div class="pointer-events-none fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
+<!-- Desktop-Only Compact Floating WhatsApp Button (Mobile Menggunakan Bottom Tab Bar Anti-Tabrakan) -->
+<div class="hidden lg:block pointer-events-none fixed bottom-5 right-5 z-40">
   <a
     href={quickWaUrl}
     target="_blank"

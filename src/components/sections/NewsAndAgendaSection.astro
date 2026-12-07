@@ -18,44 +18,73 @@ const formatTanggalId = (date: Date) =>
   });
 ---
 
-<!-- Kabar Kegiatan (Seluruh Kartu Berita Dapat Diklik ke /kabar/[slug]) + Agenda PPDB TA 2027/2028 -->
+<!-- Kabar & Agenda: iOS 2-Tab Segmented Switch + Snap Rail di Mobile, Side-by-Side 12-Col di Desktop -->
 <section
   id="kabar"
-  class="scroll-mt-24 py-14 md:py-20 bg-surface-alabaster border-b border-line-subtle"
+  class="scroll-mt-20 py-9 lg:py-20 bg-surface-alabaster border-b border-line-subtle"
 >
-  <span id="fasilitas" class="scroll-mt-24 sr-only" aria-hidden="true"></span>
+  <span id="fasilitas" class="scroll-mt-20 sr-only" aria-hidden="true"></span>
 
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-8">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3" data-reveal>
-      <div class="space-y-1.5">
-        <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
-          <span class="h-px w-5 bg-gold shrink-0" aria-hidden="true"></span>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-5 lg:space-y-8">
+    <div class="flex items-end justify-between gap-3" data-reveal>
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
+          <span class="h-px w-4 sm:w-5 bg-gold shrink-0" aria-hidden="true"></span>
           <span>Kabar &amp; Agenda</span>
         </div>
-        <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-dark tracking-tight">
-          Berita Kegiatan &amp; Jadwal PPDB
+        <h2 class="font-editorial text-xl sm:text-3xl lg:text-4xl font-bold text-primary-dark tracking-tight">
+          Berita &amp; Jadwal PPDB
         </h2>
       </div>
 
       <a
         href="/kabar"
-        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary-dark hover:text-gold-text transition-colors self-start sm:self-auto"
+        class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary-dark hover:text-gold-text transition-colors shrink-0 pb-0.5"
       >
-        <span>Semua Kabar Sekolah</span>
-        <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span>Semua</span>
+        <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       </a>
     </div>
 
-    <div class="grid grid-cols-12 gap-6 items-stretch">
-      <!-- Kiri (7 Kolom): 2 Kartu Artikel Berita yang Dapat Diklik & Dibaca Penuh -->
-      <div class="col-span-12 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <!-- Mobile-Only iOS 2-Tab Segmented Control (Memangkas ~1.000px Scroll Mobile) -->
+    <div
+      role="tablist"
+      aria-label="Pilih Tampilan Kabar atau Jadwal PPDB"
+      class="grid lg:hidden grid-cols-2 gap-1 rounded-2xl bg-surface-sand p-1 border border-line-subtle"
+    >
+      <button
+        type="button"
+        role="tab"
+        data-news-tab="berita"
+        aria-selected="true"
+        class="tap-press min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-bold bg-white text-primary-dark shadow-sm transition-all"
+      >
+        Kabar Terbaru
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-news-tab="agenda"
+        aria-selected="false"
+        class="tap-press min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold text-ink-subheading hover:text-primary-dark transition-all"
+      >
+        Jadwal PPDB '27
+      </button>
+    </div>
+
+    <div class="grid grid-cols-12 gap-5 lg:gap-6 items-stretch">
+      <!-- Panel Berita: Horizontal Snap Rail di Mobile, 2-Kolom di Desktop -->
+      <div
+        data-news-panel="berita"
+        class="col-span-12 lg:col-span-7 no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 -mx-4 px-4 pb-1 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-2 lg:gap-5 lg:overflow-visible"
+      >
         {
           newsEntries.map((post, idx) => (
             <a
               href={`/kabar/${post.slug}`}
-              class="group flex flex-col overflow-hidden rounded-2xl bg-white border border-line-subtle shadow-sm card-elevate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="tap-press group shrink-0 w-[84%] sm:w-[66%] lg:w-auto snap-start flex flex-col overflow-hidden rounded-2xl bg-white border border-line-subtle shadow-sm card-elevate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <div class="relative aspect-[16/10] overflow-hidden bg-surface-sage">
+              <div class="relative aspect-[16/9] lg:aspect-[16/10] overflow-hidden bg-surface-sage">
                 <Image
                   src={idx === 0 ? kelasImg : wisudaTahfidzImg}
                   alt={post.data.coverAlt}
@@ -63,20 +92,20 @@ const formatTanggalId = (date: Date) =>
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="absolute top-3 left-3 rounded-full bg-primary-dark/90 px-3 py-1 text-[11px] font-bold text-gold-light">
+                <span class="absolute top-2.5 left-2.5 rounded-full bg-primary-dark/90 px-2.5 py-0.5 text-[10.5px] font-bold text-gold-light">
                   {post.data.category}
                 </span>
               </div>
 
-              <div class="flex flex-1 flex-col justify-between gap-4 p-5">
-                <div class="space-y-2">
-                  <time datetime={post.data.publishDate.toISOString()} class="block text-xs font-medium text-ink-caption">
+              <div class="flex flex-1 flex-col justify-between gap-3 p-4 lg:p-5">
+                <div class="space-y-1.5">
+                  <time datetime={post.data.publishDate.toISOString()} class="block text-[11px] font-medium text-ink-caption">
                     {formatTanggalId(post.data.publishDate)}
                   </time>
-                  <h3 class="font-editorial text-lg font-bold text-primary-dark group-hover:text-accent transition-colors leading-snug">
+                  <h3 class="font-editorial text-base lg:text-lg font-bold text-primary-dark group-hover:text-accent transition-colors leading-snug">
                     {post.data.title}
                   </h3>
-                  <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
+                  <p class="text-xs lg:text-sm text-ink-body leading-relaxed line-clamp-2 lg:line-clamp-none">
                     {post.data.excerpt}
                   </p>
                 </div>
@@ -91,15 +120,18 @@ const formatTanggalId = (date: Date) =>
         }
       </div>
 
-      <!-- Kanan (5 Kolom): Kalender & Jadwal Gelombang PPDB TA 2027 / 2028 -->
-      <div class="col-span-12 lg:col-span-5 rounded-2xl bg-white border border-line-subtle p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5">
-        <div class="space-y-4">
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-line-subtle">
+      <!-- Panel Agenda PPDB: Hidden by Default di Mobile (Tampil via Segmented Tab 2), Always Visible di Desktop -->
+      <div
+        data-news-panel="agenda"
+        class="hidden lg:flex col-span-12 lg:col-span-5 rounded-2xl bg-white border border-line-subtle p-4 sm:p-6 shadow-sm flex-col justify-between gap-4 lg:gap-5"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-line-subtle">
             <span class="inline-flex items-center gap-2 font-heading text-sm sm:text-base font-bold text-primary-dark">
               <Calendar class="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
               <span>Agenda Gelombang PPDB</span>
             </span>
-            <span class="rounded-full bg-gold-light px-2.5 py-0.5 text-[11px] font-bold text-gold-text whitespace-nowrap">
+            <span class="rounded-full bg-gold-light px-2.5 py-0.5 text-[10.5px] font-bold text-gold-text whitespace-nowrap">
               TA {PPDB_ACADEMIC_YEAR}
             </span>
           </div>
@@ -107,16 +139,16 @@ const formatTanggalId = (date: Date) =>
           <ul class="divide-y divide-line-subtle">
             {
               PPDB_WAVES.map((wave, idx) => (
-                <li class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
-                  <div class="shrink-0 w-20 rounded-xl bg-primary-dark text-white text-center py-2 px-1.5">
-                    <span class="block font-heading text-[10px] font-bold text-gold-light uppercase leading-tight">
+                <li class="py-2.5 first:pt-0 last:pb-0 flex items-start gap-3">
+                  <div class="shrink-0 w-[74px] rounded-xl bg-primary-dark text-white text-center py-1.5 px-1">
+                    <span class="block font-heading text-[9.5px] font-bold text-gold-light uppercase leading-tight">
                       {wave.shortPeriod}
                     </span>
-                    <span class="block text-[10px] text-emerald-100/80 mt-0.5">
+                    <span class="block text-[9.5px] text-emerald-100/80 mt-0.5">
                       Gel. {idx === 0 ? 'Dini' : idx}
                     </span>
                   </div>
-                  <div class="min-w-0 flex-1 space-y-1">
+                  <div class="min-w-0 flex-1 space-y-0.5">
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
                       <p class="font-heading text-xs sm:text-sm font-bold text-ink-heading">
                         {wave.name}
@@ -131,7 +163,7 @@ const formatTanggalId = (date: Date) =>
                         {wave.status}
                       </span>
                     </div>
-                    <p class="text-xs text-ink-body leading-relaxed">{wave.benefit}</p>
+                    <p class="text-[11.5px] sm:text-xs text-ink-body leading-snug">{wave.benefit}</p>
                   </div>
                 </li>
               ))
@@ -141,7 +173,7 @@ const formatTanggalId = (date: Date) =>
 
         <a
           href="/ppdb"
-          class="inline-flex w-full items-center justify-center gap-2 min-h-[46px] rounded-xl bg-gold hover:bg-gold-hover px-4 py-2.5 text-xs sm:text-sm font-bold text-ink-heading shadow-sm transition-colors"
+          class="tap-press inline-flex w-full items-center justify-center gap-2 min-h-[44px] lg:min-h-[46px] rounded-xl bg-gold hover:bg-gold-hover px-4 py-2.5 text-xs sm:text-sm font-bold text-ink-heading shadow-sm transition-colors"
         >
           <span>Lihat Biaya &amp; Formulir PPDB</span>
           <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -150,3 +182,44 @@ const formatTanggalId = (date: Date) =>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll('[data-news-tab]');
+    const beritaPanel = document.querySelector('[data-news-panel="berita"]');
+    const agendaPanel = document.querySelector('[data-news-panel="agenda"]');
+    if (!tabs.length || !beritaPanel || !agendaPanel) return;
+
+    const activate = (key) => {
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-news-tab') === key;
+        tab.setAttribute('aria-selected', String(active));
+        tab.classList.toggle('bg-white', active);
+        tab.classList.toggle('text-primary-dark', active);
+        tab.classList.toggle('font-bold', active);
+        tab.classList.toggle('shadow-sm', active);
+        tab.classList.toggle('text-ink-subheading', !active);
+        tab.classList.toggle('font-semibold', !active);
+      });
+
+      if (key === 'berita') {
+        beritaPanel.classList.remove('hidden');
+        beritaPanel.classList.add('flex');
+        agendaPanel.classList.add('hidden');
+        agendaPanel.classList.remove('flex');
+      } else {
+        beritaPanel.classList.add('hidden');
+        beritaPanel.classList.remove('flex');
+        agendaPanel.classList.remove('hidden');
+        agendaPanel.classList.add('flex');
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-news-tab');
+        if (key) activate(key);
+      });
+    });
+  })();
+</script>

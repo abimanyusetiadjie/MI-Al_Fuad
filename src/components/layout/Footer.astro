@@ -1,5 +1,5 @@
 ---
-import { ArrowUp, Clock, Mail, MapPin, MessageCircle, Navigation, Phone, ShieldCheck } from 'lucide-astro';
+import { ArrowUp, ChevronDown, Clock, Mail, MapPin, MessageCircle, Navigation, Phone, ShieldCheck } from 'lucide-astro';
 import BrandMark from '@/components/ui/BrandMark.astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { buildQuickWhatsAppUrl } from '@/utils/whatsapp';
@@ -17,41 +17,142 @@ const navLinks = [
 ] as const;
 ---
 
-<!-- Warm Islamic Heritage Deep Pine Footer (Zero Collision dengan FAB WA di Mobile & Desktop) -->
+<!-- Warm Islamic Heritage Deep Pine Footer (Compact Accordion App-Style di Mobile + 4-Kolom Presisi di Desktop) -->
 <footer id="kontak" class="bg-primary-dark bg-islamic-pattern-light text-emerald-50 border-t-4 border-gold mt-auto">
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-11 md:py-14">
-    <div class="grid grid-cols-12 gap-y-8 gap-x-4 sm:gap-x-6 lg:gap-x-8 items-start">
-      <!-- Kolom 1: Brand Identity + Quick Action -->
-      <div class="col-span-12 lg:col-span-3 space-y-4">
-        <div class="flex items-start justify-between gap-3">
-          <a href="/" class="inline-flex items-center gap-3 min-h-[44px]">
-            <span
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary ring-1 ring-gold/40 shadow-sm"
-              aria-hidden="true"
-            >
-              <BrandMark class="h-6 w-6" />
-            </span>
-            <span class="flex flex-col leading-tight">
-              <span class="font-editorial text-base font-bold text-white">
-                MI TPI &amp; YPI Al-Fuad
-              </span>
-              <span class="text-[11px] font-semibold text-gold-light">
-                Poris Gaga &bull; Sejak {SITE_CONFIG.foundedYear}
-              </span>
-            </span>
-          </a>
-
-          <a
-            href="#top"
-            aria-label="Kembali ke atas halaman"
-            class="lg:hidden inline-flex items-center gap-1 min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-semibold text-white border border-white/15 transition-colors shrink-0"
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8 lg:py-14">
+    <!-- ==================== MOBILE COMPACT APP FOOTER (< lg) ==================== -->
+    <div class="lg:hidden space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <a href="/" class="inline-flex items-center gap-2.5 min-h-[44px]">
+          <span
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary ring-1 ring-gold/40 shadow-sm"
+            aria-hidden="true"
           >
-            <span>Atas</span>
-            <ArrowUp class="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
+            <BrandMark class="h-5 w-5" />
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="font-editorial text-sm font-bold text-white">
+              MI TPI &amp; YPI Al-Fuad
+            </span>
+            <span class="text-[10.5px] font-semibold text-gold-light">
+              Poris Gaga &bull; Sejak {SITE_CONFIG.foundedYear}
+            </span>
+          </span>
+        </a>
 
-        <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
+        <a
+          href="#top"
+          aria-label="Kembali ke atas halaman"
+          class="tap-press inline-flex items-center gap-1 min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-semibold text-white border border-white/15 shrink-0"
+        >
+          <span>Atas</span>
+          <ArrowUp class="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
+
+      <!-- Collapsible Mobile Accordions (Menghemat ~750px Scroll Mobile) -->
+      <div class="space-y-2">
+        <details class="group rounded-2xl bg-white/5 border border-white/12 overflow-hidden">
+          <summary class="flex cursor-pointer list-none items-center justify-between min-h-[46px] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gold-light [&::-webkit-details-marker]:hidden">
+            <span class="inline-flex items-center gap-1.5">
+              <ShieldCheck class="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
+              <span>5 Unit Resmi &amp; NPSN</span>
+            </span>
+            <ChevronDown class="h-4 w-4 text-gold-light transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <ul class="divide-y divide-white/10 border-t border-white/10 px-4 py-2 text-xs">
+            {
+              SITE_CONFIG.units.map((unit) => (
+                <li class="py-1.5 first:pt-1 last:pb-1">
+                  <a href={`/unit/${unit.slug}`} class="flex items-center justify-between gap-2 min-h-[34px]">
+                    <span class="font-medium text-white">{unit.name}</span>
+                    <span class="shrink-0 font-mono text-[10.5px] font-bold text-gold-light bg-white/10 px-2 py-0.5 rounded">
+                      {unit.npsn === 'Terdaftar Kemenag' ? 'Kemenag' : unit.npsn}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+
+        <details class="group rounded-2xl bg-white/5 border border-white/12 overflow-hidden">
+          <summary class="flex cursor-pointer list-none items-center justify-between min-h-[46px] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gold-light [&::-webkit-details-marker]:hidden">
+            <span>Navigasi &amp; Kontak Sekretariat</span>
+            <ChevronDown class="h-4 w-4 text-gold-light transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div class="border-t border-white/10 px-4 py-3 space-y-3 text-xs">
+            <ul class="grid grid-cols-2 gap-x-3 gap-y-1">
+              {
+                navLinks.map((item) => (
+                  <li>
+                    <a href={item.href} class="inline-flex items-center min-h-[34px] text-emerald-100/90 hover:text-gold-light font-medium">
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="pt-2.5 border-t border-white/10 space-y-1.5 text-emerald-100/85">
+              <p class="flex items-start gap-2 leading-snug">
+                <MapPin class="h-3.5 w-3.5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{SITE_CONFIG.address.fullAddress}</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <Phone class="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
+                <a href="tel:+622155740372" class="text-white font-medium">{SITE_CONFIG.contact.phoneOffice1}</a>
+                <span>&bull;</span>
+                <a href={`mailto:${SITE_CONFIG.contact.email}`} class="truncate">{SITE_CONFIG.contact.email}</a>
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a
+          href={quickWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tap-press inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl bg-gold hover:bg-gold-hover px-3 py-2 text-xs font-bold text-ink-heading shadow-sm"
+        >
+          <MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Konsultasi WA</span>
+        </a>
+        <a
+          href={SITE_CONFIG.address.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tap-press inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-2 text-xs font-semibold text-white"
+        >
+          <Navigation class="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
+          <span>Rute Maps</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================== DESKTOP FULL 4-COLUMN FOOTER (>= lg) ==================== -->
+    <div class="hidden lg:grid grid-cols-12 gap-x-8 items-start">
+      <!-- Kolom 1: Brand Identity + Quick Action -->
+      <div class="col-span-3 space-y-4">
+        <a href="/" class="inline-flex items-center gap-3 min-h-[44px]">
+          <span
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary ring-1 ring-gold/40 shadow-sm"
+            aria-hidden="true"
+          >
+            <BrandMark class="h-6 w-6" />
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="font-editorial text-base font-bold text-white">
+              MI TPI &amp; YPI Al-Fuad
+            </span>
+            <span class="text-[11px] font-semibold text-gold-light">
+              Poris Gaga &bull; Sejak {SITE_CONFIG.foundedYear}
+            </span>
+          </span>
+        </a>
+
+        <p class="text-sm text-emerald-100/85 leading-relaxed">
           {SITE_CONFIG.foundationName} di bawah asuhan{' '}
           <strong class="font-semibold text-white">{SITE_CONFIG.chairman}</strong>. Membimbing generasi Qur'ani dari nol hingga hafal &amp; paham Juz 30.
         </p>
@@ -61,7 +162,7 @@ const navLinks = [
             href={quickWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 min-h-[44px] rounded-xl bg-gold hover:bg-gold-hover px-4 py-2 text-xs sm:text-sm font-bold text-ink-heading shadow-sm transition-colors"
+            class="inline-flex items-center gap-2 min-h-[44px] rounded-xl bg-gold hover:bg-gold-hover px-4 py-2 text-sm font-bold text-ink-heading shadow-sm transition-colors"
           >
             <MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Konsultasi PPDB</span>
@@ -69,7 +170,7 @@ const navLinks = [
 
           <a
             href="#top"
-            class="hidden lg:inline-flex items-center gap-1.5 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-semibold text-white border border-white/15 transition-colors"
+            class="inline-flex items-center gap-1.5 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-semibold text-white border border-white/15 transition-colors"
           >
             <ArrowUp class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Ke Atas</span>
@@ -77,12 +178,12 @@ const navLinks = [
         </div>
       </div>
 
-      <!-- Kolom 2: Navigasi Multi-Halaman -->
-      <div class="col-span-12 sm:col-span-4 lg:col-span-2 space-y-2.5 sm:space-y-3">
+      <!-- Kolom 2: Navigasi -->
+      <div class="col-span-2 space-y-3">
         <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-gold-light">
           Navigasi
         </h3>
-        <ul class="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-0.5 text-xs sm:text-sm">
+        <ul class="space-y-0.5 text-sm">
           {
             navLinks.map((item) => (
               <li>
@@ -98,13 +199,13 @@ const navLinks = [
         </ul>
       </div>
 
-      <!-- Kolom 3: 5 Unit Resmi & NPSN (Link Langsung ke Halaman Detail Unit) -->
-      <div class="col-span-12 sm:col-span-8 lg:col-span-4 space-y-3">
+      <!-- Kolom 3: 5 Unit Resmi & NPSN -->
+      <div class="col-span-4 space-y-3">
         <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-gold-light flex items-center gap-1.5">
           <ShieldCheck class="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
           <span>5 Unit Resmi &amp; NPSN</span>
         </h3>
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 sm:p-4">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
           <ul class="divide-y divide-white/10 text-xs">
             {
               SITE_CONFIG.units.map((unit) => (
@@ -128,7 +229,7 @@ const navLinks = [
       </div>
 
       <!-- Kolom 4: Sekretariat & Lokasi -->
-      <div class="col-span-12 lg:col-span-3 space-y-3">
+      <div class="col-span-3 space-y-3">
         <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-gold-light">
           Sekretariat &amp; Lokasi
         </h3>
@@ -174,9 +275,9 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Bottom Legal Bar (Clearance Aman dari FAB WhatsApp di Mobile & Desktop: lg:pr-24) -->
+  <!-- Bottom Legal Bar (pb-24 di Mobile untuk Bottom Tab Bar 62px; lg:pr-24 di Desktop untuk FAB WA) -->
   <div class="border-t border-white/10 bg-black/20">
-    <div class="mx-auto max-w-[1280px] pl-4 sm:pl-6 lg:pl-8 pr-4 sm:pr-20 lg:pr-24 pt-4 pb-20 sm:pb-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-emerald-100/80 text-center sm:text-left">
+    <div class="mx-auto max-w-[1280px] pl-4 sm:pl-6 lg:pl-8 pr-4 sm:pr-6 lg:pr-24 pt-3.5 pb-24 lg:pb-5 flex flex-col lg:flex-row items-center justify-between gap-1.5 text-[11px] sm:text-xs text-emerald-100/80 text-center lg:text-left">
       <p>
         &copy; {currentYear} MI TPI &amp; {SITE_CONFIG.foundationName}. All rights reserved.
       </p>

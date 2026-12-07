@@ -5,13 +5,13 @@ import { SITE_CONFIG } from '@/data/siteConfig';
 import heroMiImg from '@/assets/hero-mi-alfuad.webp';
 ---
 
-<!-- Warm Islamic Heritage Full-Bleed Editorial Hero (Lora Serif + Antique Gold + Clean Framing) -->
+<!-- Warm Islamic Heritage Full-Bleed Editorial Hero (Proporsional Mobile First-Screen + Desktop Editorial) -->
 <section
   id="tentang"
-  class="scroll-mt-24 relative overflow-hidden bg-primary-dark text-white min-h-[550px] sm:min-h-[580px] lg:min-h-[550px] flex flex-col justify-end lg:justify-center pt-52 pb-11 sm:pt-60 sm:pb-16 lg:pt-20 lg:pb-28"
+  class="scroll-mt-20 relative overflow-hidden bg-primary-dark text-white min-h-[468px] sm:min-h-[540px] lg:min-h-[550px] flex flex-col justify-end lg:justify-center pt-44 pb-10 sm:pt-56 sm:pb-14 lg:pt-20 lg:pb-28"
 >
   <!-- Full-Bleed Photography Layer -->
-  <div class="pointer-events-none absolute inset-x-0 top-0 h-[68%] sm:h-[70%] lg:inset-0 lg:h-full" aria-hidden="true">
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[66%] sm:h-[68%] lg:inset-0 lg:h-full" aria-hidden="true">
     <Image
       src={heroMiImg}
       alt="Suasana belajar Al-Qur'an siswa MI TPI Al-Fuad Poris Gaga bersama Ustadzah di ruang kelas terang"
@@ -39,13 +39,13 @@ import heroMiImg from '@/assets/hero-mi-alfuad.webp';
 
   <!-- Foreground Editorial Content -->
   <div class="relative z-10 w-full mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-    <div class="max-w-lg lg:max-w-xl space-y-3.5 sm:space-y-4 animate-hero-in">
+    <div class="max-w-lg lg:max-w-xl space-y-3 sm:space-y-4 animate-hero-in">
       <div class="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-gold-light whitespace-nowrap">
         <span class="h-px w-5 sm:w-6 bg-gold shrink-0" aria-hidden="true"></span>
         <span>Poris Gaga, Tangerang &bull; Sejak {SITE_CONFIG.foundedYear}</span>
       </div>
 
-      <h1 class="font-editorial text-[1.75rem] sm:text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.15] tracking-tight drop-shadow-sm">
+      <h1 class="font-editorial text-[1.68rem] sm:text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.15] tracking-tight drop-shadow-sm">
         Generasi Qur'ani,{' '}
         <span class="text-gold italic underline decoration-gold/50 decoration-2 underline-offset-4">
           Hafal &amp; Paham
@@ -53,14 +53,14 @@ import heroMiImg from '@/assets/hero-mi-alfuad.webp';
         <span class="whitespace-nowrap">Al-Qur'an.</span>
       </h1>
 
-      <p class="max-w-md text-sm sm:text-base text-emerald-50/95 leading-relaxed">
-        Madrasah Ibtidaiyah TPI Al-Fuad &amp; pendidikan Islam terpadu (RA hingga SMK-IT &amp; Pondok Pesantren) dengan bimbingan mengaji sabar dari nol.
+      <p class="max-w-md text-[13px] sm:text-base text-emerald-50/95 leading-relaxed">
+        Madrasah Ibtidaiyah TPI Al-Fuad &amp; pendidikan Islam terpadu (RA hingga SMK-IT &amp; Pondok) dengan bimbingan mengaji sabar dari nol.
       </p>
 
-      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 pt-1">
+      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 pt-0.5 sm:pt-1">
         <a
           href="/ppdb#daftar-ppdb"
-          class="inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[48px] rounded-xl bg-gold hover:bg-gold-hover px-4 sm:px-6 py-2.5 sm:py-3 text-[13px] sm:text-base font-bold text-ink-heading shadow-lg transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
+          class="tap-press inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[48px] rounded-xl bg-gold hover:bg-gold-hover px-4 sm:px-6 py-2.5 sm:py-3 text-[13px] sm:text-base font-bold text-ink-heading shadow-lg transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
         >
           <MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Daftar PPDB<span class="hidden sm:inline"> {SITE_CONFIG.academicYear}</span></span>
@@ -68,7 +68,7 @@ import heroMiImg from '@/assets/hero-mi-alfuad.webp';
 
         <a
           href="#jenjang"
-          class="group inline-flex items-center gap-1.5 min-h-[46px] sm:min-h-[48px] px-1 text-[13px] sm:text-base font-semibold text-white hover:text-gold-light transition-colors whitespace-nowrap"
+          class="tap-press group inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[48px] px-1 text-[13px] sm:text-base font-semibold text-white hover:text-gold-light transition-colors whitespace-nowrap"
         >
           <span>Jelajahi 5 Unit</span>
           <ArrowRight class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
