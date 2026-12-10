@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import {
   ArrowLeft,
   ArrowRight,
@@ -37,7 +37,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const UNIT_IMAGES: Record<UnitId, ImageMetadata> = {
   ra: kelasImg,

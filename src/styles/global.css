@@ -1,6 +1,54 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  /* Warm Islamic Heritage & Editorial Academy Color Tokens */
+  --color-primary: #0F5C45;
+  --color-primary-dark: #0B4635;
+  --color-primary-medium: #146C51;
+  --color-primary-light: #10B981;
+  --color-primary-surface: #EDF5F1;
+
+  --color-accent: #0F766E;
+  --color-accent-bright: #0D9488;
+  --color-accent-surface: #E9F5F2;
+
+  --color-gold: #E5A93B;
+  --color-gold-hover: #D19224;
+  --color-gold-medium: #E5A93B;
+  --color-gold-text: #9A6314;
+  --color-gold-light: #FDF4DF;
+
+  --color-surface: #FAF7F2;
+  --color-surface-alabaster: #FAF7F2;
+  --color-surface-sage: #EDF3F0;
+  --color-surface-sand: #F2ECE1;
+  --color-surface-cream: #F6F1E7;
+  --color-surface-white: #FFFFFF;
+
+  --color-line-subtle: #E5DFD3;
+  --color-line-muted: #D4CCC0;
+
+  --color-status-successBg: #E9F5F2;
+  --color-status-successText: #0F766E;
+  --color-status-warningBg: #FDF4DF;
+  --color-status-warningText: #8A520B;
+
+  --color-ink-heading: #0F172A;
+  --color-ink-subheading: #334155;
+  --color-ink-body: #475569;
+  --color-ink-caption: #64748B;
+
+  /* Typography */
+  --font-editorial: "Lora", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+
+  /* Container */
+  --container-site: 1280px;
+}
 
 @layer base {
   *,
@@ -11,7 +59,7 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-sans);
     background-color: #FAF7F2;
     color: #475569;
     -webkit-font-smoothing: antialiased;
@@ -32,23 +80,28 @@
     touch-action: manipulation;
   }
 
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: var(--font-heading);
     color: #0F172A;
   }
 
   .font-editorial {
-    font-family: 'Lora', Georgia, serif;
+    font-family: var(--font-editorial);
   }
 
   .font-arabic,
   [lang='ar'] {
-    font-family: 'Amiri', serif;
+    font-family: var(--font-arabic);
   }
 }
 

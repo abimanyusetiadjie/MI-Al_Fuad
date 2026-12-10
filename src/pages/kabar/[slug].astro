@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { ArrowLeft, ArrowRight, Calendar, MessageCircle } from 'lucide-astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
@@ -11,7 +11,7 @@ import kelasImg from '@/assets/galeri/ruang-kelas-mi.webp';
 export async function getStaticPaths() {
   const posts = await getCollection('news');
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 const coverPhoto = post.data.category === 'Wisuda Tahfidz' ? wisudaTahfidzImg : kelasImg;
 const quickWaUrl = buildQuickWhatsAppUrl();
 

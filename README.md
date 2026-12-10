@@ -2,7 +2,7 @@
 
 Portal informasi resmi dan sistem konversi Penerimaan Peserta Didik Baru (PPDB) **Yayasan Pendidikan Islam Tahfidz Qur'an Al-Fuad**, berlokasi di Jl. Perum Poris Indah Blok Tempe RT 004/RW 005 No. 7, Gg. Masjid At-Taqwa, Kel. Poris Gaga, Kec. Batuceper, Kota Tangerang, Banten 15122 (Berdiri sejak 1990).
 
-Website ini dibangun menggunakan **Astro 5 (Static Output)**, **Tailwind CSS**, dan **TypeScript (`strict` mode)** untuk performa sangat ringan, ramah seluler (*mobile-first*), mudah dikelola tanpa database eksternal, dan siap dideploy ke Cloudflare Pages atau Vercel.
+Website ini dibangun menggunakan **Astro 7 (`^7.4.14`, Static Output)**, **Tailwind CSS v4 (`@tailwindcss/vite`)**, dan **TypeScript (`strict` mode)** untuk performa sangat ringan, ramah seluler (*mobile-first*), mudah dikelola tanpa database eksternal, dan siap dideploy ke Cloudflare Pages atau Vercel.
 
 ---
 
@@ -20,8 +20,8 @@ Website ini dibangun menggunakan **Astro 5 (Static Output)**, **Tailwind CSS**, 
 
 ## 2. Teknologi & Struktur Direktori Utama
 
-- **Framework:** Astro `^5.16.0` (`output: 'static'` di `astro.config.mjs`)
-- **Integrasi:** `@astrojs/tailwind`, `@astrojs/sitemap`, `lucide-astro`, `zod`
+- **Framework:** Astro `^7.4.14` (`output: 'static'` di `astro.config.mjs`, Vite 8 + Rolldown, Content Layer API `src/content.config.ts`)
+- **Integrasi:** `@tailwindcss/vite` (Tailwind CSS v4), `@astrojs/sitemap`, `lucide-astro`
 - **Validasi:** `@astrojs/check` + TypeScript `strict` (`npx tsc --noEmit`)
 - **Keamanan & SEO:** `public/_headers` (security headers untuk Cloudflare Pages), `public/robots.txt`, JSON-LD (`EducationalOrganization`, `LocalBusiness`, dan `FAQPage`), serta OpenGraph image `public/images/og-cover-alfuad.jpg` (`1200x630`).
 
