@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ChevronDown, ChevronRight, Download, Menu, Phone, X } from 'lucide-astro';
+import { ChevronDown, Phone } from 'lucide-astro';
 import BrandMark from '@/components/ui/BrandMark.astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { buildQuickWhatsAppUrl } from '@/utils/whatsapp';
@@ -21,20 +21,27 @@ const aboutLinks = [
 const schoolLinks = SITE_CONFIG.units.map((unit) => ({
   label: unit.id === 'mit' ? 'MI TPI Al-Fuad (SD)' : unit.name,
   levelLabel: unit.levelLabel,
-  npsn: unit.npsn,
   href: `/unit/${unit.slug}`,
 }));
+
+const mobileDirectLinks = [
+  { label: 'Beranda', href: '/', active: isHomePage },
+  { label: '5 Unit', href: '/#jenjang', active: isUnitPage },
+  { label: 'Biaya & PPDB', href: '/ppdb', active: isPpdbPage },
+  { label: 'Kabar', href: '/kabar', active: isNewsPage },
+  { label: 'Lokasi', href: '/#lokasi', active: false },
+] as const;
 
 const quickWaUrl = buildQuickWhatsAppUrl();
 ---
 
-<!-- Modern Frosted Glass App Header (85% Airy White + Fresh Islamic Green) -->
-<header class="sticky top-0 z-50 bg-white/88 backdrop-blur-md border-b border-line/80 safe-top">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-14 lg:h-[68px] flex items-center justify-between gap-3">
-    <!-- Left: Minimalist Emblem + Wordmark -->
+<!-- Modern Hamburger-Free Frosted Header (Mobile: 2-Row Instant 1-Tap Nav | Desktop: 1-Row Clean Nav) -->
+<header class="sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b border-line/85 safe-top">
+  <!-- Row 1: Brand Identity + Primary CTA (Mobile & Desktop) -->
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-[52px] lg:h-[68px] flex items-center justify-between gap-3">
     <a
       href="/"
-      class="inline-flex items-center gap-2.5 min-h-[44px] min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-lg"
+      class="inline-flex items-center gap-2.5 min-h-[40px] min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-lg"
     >
       <BrandMark class="h-8 w-8 lg:h-9 lg:w-9 shrink-0" />
       <span class="flex flex-col leading-none min-w-0">
@@ -47,7 +54,7 @@ const quickWaUrl = buildQuickWhatsAppUrl();
       </span>
     </a>
 
-    <!-- Desktop Clean Minimalist Navigation -->
+    <!-- Desktop Clean Navigation -->
     <div class="hidden lg:flex items-center gap-1">
       <nav aria-label="Navigasi Utama" class="flex items-center gap-1 mr-3">
         <a
@@ -62,7 +69,6 @@ const quickWaUrl = buildQuickWhatsAppUrl();
           Beranda
         </a>
 
-        <!-- Dropdown Tentang -->
         <div class="relative" data-desktop-dropdown>
           <button
             type="button"
@@ -97,7 +103,6 @@ const quickWaUrl = buildQuickWhatsAppUrl();
           </div>
         </div>
 
-        <!-- Dropdown 5 Unit -->
         <div class="relative" data-desktop-dropdown>
           <button
             type="button"
@@ -184,177 +189,49 @@ const quickWaUrl = buildQuickWhatsAppUrl();
       </a>
     </div>
 
-    <!-- Mobile Compact App Actions (Pill CTA + Soft Minimalist Menu Button) -->
-    <div class="flex lg:hidden items-center gap-2 shrink-0">
-      <a
-        href="/ppdb#daftar-ppdb"
-        class="inline-flex items-center justify-center h-9 rounded-full bg-primary hover:bg-primary-dark px-3.5 text-xs font-semibold text-white transition-colors whitespace-nowrap"
-      >
-        Daftar
-      </a>
-      <button
-        id="mobile-menu-toggle"
-        type="button"
-        class="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-paper hover:bg-primary-surface border border-line text-ink transition-colors"
-        aria-expanded="false"
-        aria-controls="mobile-overlay-drawer"
-        aria-label="Buka menu navigasi"
-      >
-        <Menu class="h-5 w-5 stroke-[2]" aria-hidden="true" />
-      </button>
-    </div>
-  </div>
-</header>
-
-<!-- Clean Light Native-App Menu Sheet (100dvh, Safe-Area, Airy Grouped iOS Cards) -->
-<div
-  id="mobile-overlay-drawer"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Menu Navigasi MI TPI Al-Fuad"
-  class="fixed inset-0 h-[100dvh] z-[70] lg:hidden hidden bg-white safe-top text-ink flex-col overflow-y-auto overscroll-contain"
->
-  <div class="px-4 h-14 flex items-center justify-between border-b border-line shrink-0">
-    <a href="/" data-close-drawer class="inline-flex items-center gap-2.5 min-h-[44px]">
-      <BrandMark class="h-8 w-8 shrink-0" />
-      <span class="font-heading text-[15px] font-bold tracking-tight text-ink">
-        MI TPI Al-Fuad
-      </span>
-    </a>
-
-    <button
-      type="button"
-      data-close-drawer
-      aria-label="Tutup menu navigasi"
-      class="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-paper hover:bg-primary-surface border border-line text-ink transition-colors"
-    >
-      <X class="h-5 w-5 stroke-[2]" aria-hidden="true" />
-    </button>
-  </div>
-
-  <div class="flex-1 px-4 py-4 space-y-5">
-    <!-- 2 Primary App Action Tiles -->
-    <div class="grid grid-cols-2 gap-2.5">
-      <a
-        href="/ppdb#daftar-ppdb"
-        data-close-drawer
-        class="flex flex-col justify-between rounded-2xl bg-primary hover:bg-primary-dark p-3.5 text-white transition-colors min-h-[76px]"
-      >
-        <span class="text-[11px] font-medium text-green-100">TA {SITE_CONFIG.academicYear}</span>
-        <span class="inline-flex items-center justify-between text-sm font-bold">
-          <span>Daftar PPDB</span>
-          <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
-        </span>
-      </a>
-      <a
-        href="/ppdb#biaya-ppdb"
-        data-close-drawer
-        class="flex flex-col justify-between rounded-2xl bg-primary-surface border border-primary/15 p-3.5 text-primary transition-colors min-h-[76px]"
-      >
-        <span class="text-[11px] font-medium text-primary/80">Transparan 5 Unit</span>
-        <span class="inline-flex items-center justify-between text-sm font-bold">
-          <span>Cek Biaya</span>
-          <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
-        </span>
-      </a>
-    </div>
-
-    <!-- iOS Grouped List: 5 Unit Pendidikan -->
-    <div class="space-y-2">
-      <p class="px-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-        5 Unit Pendidikan
-      </p>
-      <div class="rounded-2xl bg-paper border border-line divide-y divide-line overflow-hidden">
-        {
-          schoolLinks.map((unit) => (
-            <a
-              href={unit.href}
-              data-close-drawer
-              class="flex items-center justify-between min-h-[48px] px-4 py-2.5 hover:bg-primary-surface/70 transition-colors"
-            >
-              <span class="min-w-0">
-                <span class="block text-sm font-semibold text-ink">{unit.label}</span>
-                <span class="block text-[11px] text-ink-muted">{unit.levelLabel}</span>
-              </span>
-              <ChevronRight class="h-4 w-4 text-ink-muted shrink-0" aria-hidden="true" />
-            </a>
-          ))
-        }
-      </div>
-    </div>
-
-    <!-- iOS Grouped List: Informasi Sekolah -->
-    <div class="space-y-2">
-      <p class="px-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-        Menu Utama
-      </p>
-      <div class="rounded-2xl bg-paper border border-line divide-y divide-line overflow-hidden">
-        <a href="/kabar" data-close-drawer class="flex items-center justify-between min-h-[46px] px-4 text-sm font-medium text-ink">
-          <span>Kabar &amp; Kegiatan</span>
-          <ChevronRight class="h-4 w-4 text-ink-muted" aria-hidden="true" />
-        </a>
-        {
-          aboutLinks.map((item) => (
-            <a href={item.href} data-close-drawer class="flex items-center justify-between min-h-[46px] px-4 text-sm font-medium text-ink">
-              <span>{item.label}</span>
-              <ChevronRight class="h-4 w-4 text-ink-muted" aria-hidden="true" />
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-
-  <!-- Drawer Footer Utility -->
-  <div class="px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-line bg-paper space-y-2.5 shrink-0">
+    <!-- Mobile Clean Single Action Button (Zero Hamburger Icon) -->
     <a
-      href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf"
-      download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf"
-      data-close-drawer
-      class="flex w-full items-center justify-center gap-2 min-h-[46px] rounded-xl bg-white border border-line hover:border-primary/40 px-4 text-xs font-semibold text-ink transition-colors"
+      href="/ppdb#daftar-ppdb"
+      class="lg:hidden inline-flex items-center justify-center h-9 rounded-full bg-primary hover:bg-primary-dark px-4 text-xs font-semibold text-white shadow-xs transition-colors whitespace-nowrap shrink-0"
     >
-      <Download class="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-      <span>Unduh Brosur PPDB (PDF)</span>
+      Daftar PPDB
     </a>
-    <p class="text-center text-[11px] text-ink-muted">
-      {SITE_CONFIG.contact.operatingHours} &bull; WA {SITE_CONFIG.contact.whatsappDisplay}
-    </p>
   </div>
-</div>
+
+  <!-- Row 2 (Mobile Only): Instant 1-Tap Direct Navigation Strip (All 5 Core Links Visible on 360px+) -->
+  <nav
+    aria-label="Navigasi Langsung Mobile"
+    class="lg:hidden border-t border-line/70 bg-white/75"
+  >
+    <div class="no-scrollbar mx-auto max-w-[1200px] px-3 sm:px-6 flex items-center justify-between sm:justify-start sm:gap-2 overflow-x-auto">
+      {
+        mobileDirectLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={link.active ? 'page' : undefined}
+            class={`relative inline-flex items-center justify-center min-h-[40px] px-2 sm:px-3 text-[11.5px] min-[390px]:text-xs whitespace-nowrap transition-colors ${
+              link.active
+                ? 'font-semibold text-primary'
+                : 'font-medium text-ink-sub hover:text-primary'
+            }`}
+          >
+            <span>{link.label}</span>
+            {link.active && (
+              <span
+                class="absolute bottom-0 inset-x-1.5 h-[2.5px] rounded-full bg-primary"
+                aria-hidden="true"
+              />
+            )}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
 
 <script is:inline>
   (function () {
-    // 1. Mobile App Menu Sheet
-    const toggleBtn = document.getElementById('mobile-menu-toggle');
-    const drawer = document.getElementById('mobile-overlay-drawer');
-    if (toggleBtn && drawer) {
-      const closeTriggers = drawer.querySelectorAll('[data-close-drawer]');
-
-      const setOpen = (open) => {
-        drawer.classList.toggle('hidden', !open);
-        drawer.classList.toggle('flex', open);
-        document.documentElement.style.overflow = open ? 'hidden' : '';
-        document.body.style.overflow = open ? 'hidden' : '';
-        toggleBtn.setAttribute('aria-expanded', String(open));
-        toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
-      };
-
-      toggleBtn.addEventListener('click', () => {
-        const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
-        setOpen(!currentlyOpen);
-      });
-
-      closeTriggers.forEach((el) => el.addEventListener('click', () => setOpen(false)));
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
-          setOpen(false);
-          toggleBtn.focus();
-        }
-      });
-    }
-
-    // 2. Desktop Accessible Dropdowns
+    // Desktop Accessible Dropdowns
     const dropdowns = Array.from(document.querySelectorAll('[data-desktop-dropdown]'));
     const closeAllDropdowns = (exceptEl) => {
       dropdowns.forEach((dd) => {

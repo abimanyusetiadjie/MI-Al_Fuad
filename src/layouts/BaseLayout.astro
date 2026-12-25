@@ -3,7 +3,7 @@ import '../styles/global.css';
 import SEOHead, { type Props as SEOHeadProps } from '@/components/layout/SEOHead.astro';
 import Navbar from '@/components/layout/Navbar.astro';
 import Footer from '@/components/layout/Footer.astro';
-import MobileBottomNav from '@/components/layout/MobileBottomNav.astro';
+import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp.astro';
 
 export interface Props extends SEOHeadProps {}
 
@@ -38,7 +38,7 @@ const seoProps = Astro.props;
     </main>
 
     <Footer />
-    <MobileBottomNav />
+    <FloatingWhatsApp />
 
     <script is:inline>
       (function () {

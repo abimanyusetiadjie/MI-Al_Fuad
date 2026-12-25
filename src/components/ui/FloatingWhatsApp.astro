@@ -1,0 +1,38 @@
+---
+import { buildQuickWhatsAppUrl } from '@/utils/whatsapp';
+
+const quickWaUrl = buildQuickWhatsAppUrl();
+---
+
+<!-- Professional Floating WhatsApp Action Button (Official Brand Silhouette, Safe-Area Aware) -->
+<a
+  href={quickWaUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat WhatsApp Panitia PPDB MI TPI Al-Fuad"
+  class="group fixed right-4 sm:right-6 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 inline-flex items-center gap-2.5 focus-visible:outline-none"
+>
+  <!-- Subtle Desktop Hover Label -->
+  <span
+    class="pointer-events-none hidden lg:inline-flex items-center rounded-full bg-white border border-line px-3.5 py-2 text-xs font-semibold text-ink shadow-md opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 whitespace-nowrap"
+  >
+    Chat Panitia PPDB
+  </span>
+
+  <!-- Official WhatsApp Circular Button (#25D366) -->
+  <span
+    class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-[0_8px_24px_rgba(37,211,102,0.36)] ring-2 ring-white/90 transition-transform duration-200 group-hover:scale-105 group-active:scale-95 group-focus-visible:ring-4 group-focus-visible:ring-[#25D366]/40"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 32 32"
+      fill="currentColor"
+      class="h-7 w-7"
+      aria-hidden="true"
+    >
+      <path
+        d="M16.004 3.2C8.94 3.2 3.2 8.938 3.2 16c0 2.256.59 4.458 1.71 6.398L3.1 28.9l6.678-1.752A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.796-5.738 12.796-12.8 0-7.062-5.736-12.8-12.796-12.8zm0 23.434a10.6 10.6 0 0 1-5.408-1.48l-.388-.23-3.962 1.038 1.058-3.864-.252-.4A10.58 10.58 0 0 1 5.366 16c0-5.864 4.772-10.634 10.638-10.634 5.864 0 10.632 4.77 10.632 10.634 0 5.864-4.768 10.634-10.632 10.634zm5.834-7.964c-.32-.16-1.894-.934-2.186-1.04-.294-.108-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.352-.498-2.576-1.59-.952-.85-1.594-1.9-1.78-2.22-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.894-.774 2.16-1.522.266-.746.266-1.386.186-1.52-.08-.134-.294-.214-.614-.374z"
+      />
+    </svg>
+  </span>
+</a>

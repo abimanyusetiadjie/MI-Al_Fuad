@@ -13,81 +13,60 @@ const quickMetrics = [
 ] as const;
 ---
 
-<!-- Modern App-First Minimalist Hero (Airy White Canvas + Framed Sunlit Photo + Clean Metrics) -->
-<section id="tentang" class="bg-white pt-3 pb-6 sm:pt-6 sm:pb-10 lg:pt-8 lg:pb-12">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
-    <!-- Framed Sunlit Classroom Hero Card -->
-    <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-paper h-[310px] min-[390px]:h-[345px] sm:h-[440px] lg:h-[500px] flex items-end shadow-xs border border-black/[0.06]">
-      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Image
-          src={heroMiImg}
-          alt="Suasana belajar Al-Qur'an siswa MI TPI Al-Fuad Poris Gaga bersama Ustadzah di ruang kelas terang"
-          class="h-full w-full object-cover object-[74%_24%] lg:object-[72%_center]"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <!-- Clean Neutral Bottom Scrim Only Behind Text (Keeps Photo Bright & Natural) -->
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/82 via-slate-950/30 via-45% to-transparent"></div>
-        <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-slate-950/55 via-slate-950/15 to-transparent"></div>
+<!-- Opsi A: Photo-First Clean Hero (Zero Text/Overlay on Photo | Mobile: Photo Top, Copy Below | Desktop: Clean 2-Col Split) -->
+<section id="tentang" class="bg-white pt-4 pb-6 sm:pt-7 sm:pb-10 lg:pt-10 lg:pb-12">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
+      <!-- 100% Clean, Unobstructed Sunlit Classroom Photo (First on Mobile, Right Column on Desktop) -->
+      <div class="lg:col-span-7 lg:order-2 animate-hero-in">
+        <div class="overflow-hidden rounded-2xl sm:rounded-3xl bg-paper border border-line/80 shadow-[0_6px_24px_rgba(15,23,42,0.06)]">
+          <Image
+            src={heroMiImg}
+            alt="Suasana belajar Al-Qur'an siswa MI TPI Al-Fuad Poris Gaga bersama Ustadzah di ruang kelas terang"
+            class="w-full h-auto aspect-[16/10] sm:aspect-[16/10] lg:aspect-[16/10] object-cover object-center"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
       </div>
 
-      <div class="relative z-10 w-full p-5 sm:p-8 lg:p-12 animate-hero-in">
-        <div class="max-w-xl space-y-2.5 sm:space-y-3.5">
-          <span class="inline-flex items-center gap-2 rounded-full bg-white/92 backdrop-blur-sm px-3 py-1 text-[11px] sm:text-xs font-semibold text-primary shadow-xs">
-            <span class="h-1.5 w-1.5 rounded-full bg-primary-bright" aria-hidden="true"></span>
-            <span>PPDB {PPDB_ACADEMIC_YEAR} Dibuka</span>
-          </span>
+      <!-- Crisp Minimalist Copy & Actions on Pure White Canvas (Below Photo on Mobile, Left Column on Desktop) -->
+      <div class="lg:col-span-5 lg:order-1 space-y-3.5 sm:space-y-5 animate-hero-in">
+        <span class="inline-flex items-center gap-2 rounded-full bg-primary-surface border border-primary/15 px-3 py-1 text-[11px] sm:text-xs font-semibold text-primary">
+          <span class="h-1.5 w-1.5 rounded-full bg-primary-bright" aria-hidden="true"></span>
+          <span>PPDB {PPDB_ACADEMIC_YEAR} Dibuka</span>
+        </span>
 
-          <h1 class="font-heading text-[1.6rem] min-[390px]:text-[1.8rem] sm:text-4xl lg:text-[3.1rem] font-extrabold tracking-tight text-white leading-[1.12] [text-shadow:0_2px_12px_rgba(15,23,42,0.45)]">
-            Generasi Qur'ani,<br />
-            Hafal &amp; Paham <span class="whitespace-nowrap">Al-Qur'an</span>
-          </h1>
+        <h1 class="font-heading text-[1.68rem] min-[390px]:text-[1.85rem] sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-ink leading-[1.14]">
+          Generasi Qur'ani,<br />
+          <span class="text-primary">Hafal &amp; Paham</span> <span class="whitespace-nowrap">Al-Qur'an</span>
+        </h1>
 
-          <p class="text-[13px] sm:text-base text-white/92 leading-snug max-w-md [text-shadow:0_1px_6px_rgba(15,23,42,0.5)]">
-            Bimbingan mengaji dari nol sejak {SITE_CONFIG.foundedYear} &bull; RA hingga SMK-IT &amp; Pondok.
-          </p>
+        <p class="text-[13.5px] sm:text-base text-ink-body leading-relaxed max-w-md">
+          Bimbingan mengaji dari nol sejak {SITE_CONFIG.foundedYear} di Poris Gaga &mdash; satu kawasan terpadu dari RA hingga SMK-IT &amp; Pondok.
+        </p>
 
-          <!-- Desktop Inline CTAs -->
-          <div class="hidden sm:flex items-center gap-3 pt-2">
-            <a
-              href="/ppdb#daftar-ppdb"
-              class="inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-primary hover:bg-primary-dark px-6 text-sm font-semibold text-white shadow-sm transition-colors"
-            >
-              <span>Daftar PPDB</span>
-              <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
-            <a
-              href="/ppdb#biaya-ppdb"
-              class="inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-white/92 hover:bg-white backdrop-blur-sm px-5 text-sm font-semibold text-ink transition-colors"
-            >
-              <ReceiptText class="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-              <span>Cek Biaya &amp; Kuota</span>
-            </a>
-          </div>
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
+          <a
+            href="/ppdb#daftar-ppdb"
+            class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-primary hover:bg-primary-dark px-4 sm:px-6 text-[13px] sm:text-sm font-semibold text-white shadow-xs transition-colors whitespace-nowrap"
+          >
+            <span>Daftar PPDB</span>
+            <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+          <a
+            href="/ppdb#biaya-ppdb"
+            class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-paper hover:bg-primary-surface border border-line hover:border-primary/35 px-4 sm:px-5 text-[13px] sm:text-sm font-semibold text-ink hover:text-primary transition-colors whitespace-nowrap"
+          >
+            <ReceiptText class="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+            <span>Cek Biaya</span>
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Clean 2-Button App Action Row (Right Below Hero Photo, Instant Thumb Reach) -->
-    <div class="grid grid-cols-2 sm:hidden gap-2.5">
-      <a
-        href="/ppdb#daftar-ppdb"
-        class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-primary hover:bg-primary-dark px-3 text-[13px] font-semibold text-white shadow-xs transition-colors whitespace-nowrap"
-      >
-        <span>Daftar PPDB</span>
-        <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
-      </a>
-      <a
-        href="/ppdb#biaya-ppdb"
-        class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-paper hover:bg-primary-surface border border-line px-3 text-[13px] font-semibold text-ink transition-colors whitespace-nowrap"
-      >
-        <ReceiptText class="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-        <span>Cek Biaya</span>
-      </a>
-    </div>
-
-    <!-- Ultra-Clean 4-Metric App Summary Bar -->
-    <div class="rounded-2xl bg-paper border border-line/90 grid grid-cols-4 divide-x divide-line py-3.5 sm:py-4">
+    <!-- Airy Borderless 4-Metric Divider Strip (Zero Heavy Box Fatigue) -->
+    <div class="border-y border-line/90 grid grid-cols-4 divide-x divide-line/90 py-3.5 sm:py-4">
       {
         quickMetrics.map((m) => (
           <div class="px-1.5 sm:px-4 text-center">
