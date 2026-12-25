@@ -1,146 +1,152 @@
 ---
-import { ArrowRight } from 'lucide-astro';
+import { ArrowRight, Award, BookOpen, HeartHandshake, Users } from 'lucide-astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
-
-const figures = [
-  { value: '35+', target: 35, suffix: '+', label: 'Tahun Mengabdi', note: 'Sejak 1990 di Poris Gaga' },
-  { value: '52+', target: 52, suffix: '+', label: 'Asatidz Hafidz', note: 'Dengan apresiasi Umroh tahunan' },
-  { value: 'Juz 30', label: 'Hafal & Paham', note: 'Target wajib lulusan MI TPI' },
-  { value: '5 Unit', target: 5, suffix: ' Unit', label: 'Satu Kawasan', note: 'RA, MI TPI, SMP-IT, SMK-IT & Pondok' },
-] as const;
 
 const pillars = [
   {
-    title: 'Wajib Hafal & Paham Arti Juz 30',
-    desc: 'Hafalan bertahap dari Kelas 1–6 disertai pemahaman makna ayat agar diamalkan sehari-hari.',
+    icon: BookOpen,
+    title: 'Wajib Hafal & Paham Juz 30',
+    desc: 'Hafalan bertahap Kelas 1–6 disertai arti ayat.',
   },
   {
-    title: 'Bimbingan Mengaji Sabar Dari Nol',
-    desc: 'Tidak ada syarat sudah lancar membaca Al-Qur’an saat masuk; setiap anak dibina mulai huruf hijaiyah dan Iqra.',
+    icon: HeartHandshake,
+    title: 'Bimbingan Mengaji Dari Nol',
+    desc: 'Tidak wajib lancar saat masuk; dibimbing sabar mulai Iqra.',
   },
   {
-    title: 'Wisuda Tahfidz Akbar Rutin Tahunan',
-    desc: 'Uji publik tasmi’ hafalan dan prosesi wisuda penuh haru bersama orang tua sebagai motivasi syiar Qur’ani.',
+    icon: Award,
+    title: 'Wisuda Tahfidz Akbar Tahunan',
+    desc: 'Uji publik tasmi’ hafalan bersama orang tua tiap tahun.',
   },
   {
+    icon: Users,
     title: `${SITE_CONFIG.stats.tahfidzTeachers}+ Guru Hafidz & Apresiasi Umroh`,
-    desc: `Yayasan memberikan hadiah ibadah Umroh rutin setiap tahun bagi ${SITE_CONFIG.stats.annualTeacherUmrahReward} guru teladan sebagai penjaga mutu.`,
+    desc: `Hadiah Umroh rutin bagi ${SITE_CONFIG.stats.annualTeacherUmrahReward} guru teladan tiap tahun.`,
   },
+] as const;
+
+const compactRoutine = [
+  { time: '06.45', activity: 'Sambut Pagi & Sholat Dhuha', note: 'Pembiasaan adab & dzikir pagi' },
+  { time: '07.30', activity: 'Halaqah Tahsin & Tahfidz', note: 'Mengaji dari nol & setoran Juz 30' },
+  { time: '09.30', activity: 'KBM Akademik Terpadu', note: 'Matematika, sains, literasi & PAI' },
+  { time: '12.00', activity: 'Dzuhur Berjamaah & Istirahat', note: "Masjid Jami' At-Taqwa Poris Gaga" },
+  { time: '13.00', activity: 'Muraja’ah & Ekstrakurikuler', note: 'Penguatan hafalan & bakat siswa' },
 ] as const;
 ---
 
-<!-- Band 4: Phillips Exeter "Go Figure" Hairline Band + Editorial Pillars & Daily Prospectus Schedule -->
-<section id="program-tahfidz" class="scroll-mt-20 py-9 sm:py-12 lg:py-20 bg-white border-b border-line">
+<!-- Modern App Segmented Section: Keunggulan | Jadwal Harian (Compact Mobile, Side-by-Side Desktop) -->
+<section id="program-tahfidz" class="scroll-mt-20 py-7 sm:py-12 lg:py-14 bg-white">
   <span id="rutinitas" class="scroll-mt-20 sr-only" aria-hidden="true"></span>
 
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-9 lg:space-y-16">
-    <!-- Exeter "Go Figure" 4-Metric Hairline Strip (Crisp 2x2 Mobile Grid + 1x4 Desktop Grid) -->
-    <div class="space-y-4 sm:space-y-5" data-reveal>
-      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
-        Angka &amp; Rekam Jejak YPI Al-Fuad
-      </p>
-      <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-line">
-        {
-          figures.map((fig, idx) => (
-            <div
-              class={`py-4 sm:py-5 lg:py-7 ${
-                idx < 2 ? 'border-b border-line lg:border-b-0' : ''
-              } ${
-                idx % 2 === 0 ? 'pr-4 sm:pr-6 border-r border-line' : 'pl-4 sm:pl-6'
-              } lg:px-7 lg:border-r lg:border-line lg:first:pl-0 lg:last:pr-0 lg:last:border-r-0`}
-            >
-              <p
-                class="font-editorial text-[1.7rem] sm:text-4xl lg:text-[2.75rem] font-bold text-primary leading-none tabular-nums"
-                data-counter-target={'target' in fig ? fig.target : undefined}
-                data-counter-suffix={'suffix' in fig ? fig.suffix : undefined}
-              >
-                {fig.value}
-              </p>
-              <p class="mt-2 text-[11.5px] sm:text-sm font-bold uppercase tracking-[0.07em] text-ink">
-                {fig.label}
-              </p>
-              <p class="mt-1 text-[11.5px] sm:text-xs text-ink-muted leading-snug">
-                {fig.note}
-              </p>
-            </div>
-          ))
-        }
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-5">
+    <div class="flex items-end justify-between gap-3" data-reveal>
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
+          Pembinaan &amp; Keseharian
+        </p>
+        <h2 class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink mt-0.5">
+          Keunggulan &amp; Jadwal Harian
+        </h2>
       </div>
+      <a
+        href="/unit/mit"
+        class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary hover:text-primary-dark shrink-0 pb-0.5"
+      >
+        <span>Kurikulum MI</span>
+        <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      </a>
     </div>
 
-    <!-- 2-Column Editorial Split: Keunggulan Pembinaan (Left) + Rutinitas Harian MI TPI (Right) -->
-    <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
-      <!-- Left (6 Cols): Ruled Editorial List + Arabic Hadits -->
-      <div class="col-span-12 lg:col-span-6 space-y-6" data-reveal>
-        <div class="space-y-2">
-          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
-            Keunggulan Pembinaan
-          </p>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink leading-tight">
-            Membina Adab, Tahsin &amp; Prestasi <span class="whitespace-nowrap">Al-Qur'an</span>
-          </h2>
-        </div>
+    <!-- iOS-Style Segmented Control (Mobile Only) -->
+    <div
+      role="tablist"
+      aria-label="Pilih Keunggulan atau Jadwal Harian"
+      class="grid lg:hidden grid-cols-2 rounded-xl bg-paper-alt p-1 border border-line/70"
+    >
+      <button
+        type="button"
+        role="tab"
+        data-program-tab="keunggulan"
+        aria-selected="true"
+        class="min-h-[40px] rounded-lg bg-white text-primary shadow-xs text-xs font-semibold transition-all"
+      >
+        4 Keunggulan
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-program-tab="jadwal"
+        aria-selected="false"
+        class="min-h-[40px] rounded-lg text-ink-muted hover:text-ink text-xs font-medium transition-all"
+      >
+        Jadwal Harian
+      </button>
+    </div>
 
-        <ol class="border-t border-line divide-y divide-line">
+    <div class="block lg:grid lg:grid-cols-12 lg:gap-6 items-start">
+      <!-- Panel 1: 4 Compact Pillars + Clean Arabic Citation -->
+      <div data-program-panel="keunggulan" class="lg:col-span-6 space-y-3">
+        <ul class="rounded-2xl bg-paper border border-line divide-y divide-line overflow-hidden">
           {
-            pillars.map((item) => (
-              <li class="py-4 space-y-1">
-                <h3 class="font-heading text-sm sm:text-base font-bold text-ink">
-                  {item.title}
-                </h3>
-                <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
-                  {item.desc}
-                </p>
-              </li>
-            ))
+            pillars.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li class="p-3.5 sm:p-4 flex items-start gap-3">
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-surface text-primary">
+                    <Icon class="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="font-heading text-[13.5px] sm:text-sm font-bold text-ink leading-snug">
+                      {item.title}
+                    </h3>
+                    <p class="text-xs text-ink-muted mt-0.5 leading-snug">
+                      {item.desc}
+                    </p>
+                  </div>
+                </li>
+              );
+            })
           }
-        </ol>
+        </ul>
 
-        <!-- Dignified Arabic Hadits Citation (Borderless Left Crimson Rule) -->
-        <div class="border-l-2 border-crimson pl-5 py-1 space-y-1.5">
-          <p lang="ar" dir="rtl" class="font-arabic text-2xl sm:text-[1.75rem] font-bold text-primary leading-relaxed text-right sm:text-left">
+        <!-- Compact Sunlit Arabic Hadits Pill Card -->
+        <div class="rounded-2xl bg-primary-surface border border-primary/15 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p lang="ar" dir="rtl" class="font-arabic text-xl sm:text-2xl font-bold text-primary leading-snug">
             خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
           </p>
-          <p class="font-editorial text-xs sm:text-sm italic text-ink-sub">
-            “Sebaik-baik kalian adalah yang belajar Al-Qur'an dan mengajarkannya.” &mdash;{' '}
-            <span class="not-italic font-sans font-bold text-crimson">HR. Al-Bukhari</span>
+          <p class="text-[11.5px] text-ink-sub leading-snug sm:text-right">
+            “Sebaik-baik kalian yang belajar &amp; mengajarkan Al-Qur'an.” <strong class="text-primary">(HR. Bukhari)</strong>
           </p>
         </div>
       </div>
 
-      <!-- Right (6 Cols): School Prospectus Daily Schedule (06.45 - 14.00 WIB) -->
-      <div class="col-span-12 lg:col-span-6 bg-paper border border-line border-t-2 border-t-primary p-5 sm:p-8 space-y-5" data-reveal data-reveal-delay="60">
-        <div class="flex flex-wrap items-end justify-between gap-2 pb-4 border-b border-line">
-          <div class="space-y-1">
-            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
-              Keseharian Siswa MI TPI
-            </p>
-            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-ink">
-              Rutinitas Belajar (06.45 – 14.00 WIB)
-            </h3>
-          </div>
-          <a
-            href="/unit/mit"
-            class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-primary hover:text-crimson transition-colors"
-          >
-            <span>Kurikulum MI</span>
-            <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          </a>
+      <!-- Panel 2: Compact Daily Routine Timeline (06.45 - 14.00 WIB) -->
+      <div
+        data-program-panel="jadwal"
+        class="hidden lg:block lg:col-span-6 rounded-2xl bg-paper border border-line p-4 sm:p-5 space-y-3"
+      >
+        <div class="flex items-center justify-between pb-2.5 border-b border-line">
+          <h3 class="font-heading text-sm font-bold text-ink">
+            Rutinitas Siswa MI TPI
+          </h3>
+          <span class="rounded-full bg-primary-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary">
+            06.45 – 14.00 WIB
+          </span>
         </div>
 
         <ol class="divide-y divide-line">
           {
-            SITE_CONFIG.dailyRoutine.map((slot) => (
-              <li class="py-3.5 first:pt-0 last:pb-0 grid grid-cols-12 gap-3 items-baseline">
-                <span class="col-span-4 sm:col-span-3 font-mono text-[11px] sm:text-xs font-bold text-crimson whitespace-nowrap">
+            compactRoutine.map((slot) => (
+              <li class="py-2.5 first:pt-0 last:pb-0 flex items-center gap-3">
+                <span class="shrink-0 w-12 font-mono text-xs font-bold text-primary">
                   {slot.time}
                 </span>
-                <div class="col-span-8 sm:col-span-9 space-y-0.5">
-                  <p class="font-heading text-xs sm:text-sm font-bold text-ink leading-snug">
+                <div class="min-w-0">
+                  <p class="font-heading text-[13px] sm:text-sm font-semibold text-ink leading-snug">
                     {slot.activity}
                   </p>
-                  <p class="text-xs text-ink-body leading-relaxed">
-                    {slot.detail}
+                  <p class="text-[11.5px] text-ink-muted leading-snug">
+                    {slot.note}
                   </p>
                 </div>
               </li>
@@ -151,3 +157,40 @@ const pillars = [
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll('[data-program-tab]');
+    const pKeunggulan = document.querySelector('[data-program-panel="keunggulan"]');
+    const pJadwal = document.querySelector('[data-program-panel="jadwal"]');
+    if (!tabs.length || !pKeunggulan || !pJadwal) return;
+
+    const activate = (key) => {
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-program-tab') === key;
+        tab.setAttribute('aria-selected', String(active));
+        tab.classList.toggle('bg-white', active);
+        tab.classList.toggle('text-primary', active);
+        tab.classList.toggle('shadow-xs', active);
+        tab.classList.toggle('font-semibold', active);
+        tab.classList.toggle('text-ink-muted', !active);
+        tab.classList.toggle('font-medium', !active);
+      });
+
+      if (key === 'keunggulan') {
+        pKeunggulan.classList.remove('hidden');
+        pJadwal.classList.add('hidden');
+      } else {
+        pKeunggulan.classList.add('hidden');
+        pJadwal.classList.remove('hidden');
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-program-tab');
+        if (key) activate(key);
+      });
+    });
+  })();
+</script>

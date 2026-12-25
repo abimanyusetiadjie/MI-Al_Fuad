@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { ChevronLeft, ChevronRight } from 'lucide-astro';
 import wisudaImg from '@/assets/galeri/wisuda-tahfidz.webp';
 import masjidImg from '@/assets/galeri/masjid-at-taqwa.webp';
 import kelasImg from '@/assets/galeri/ruang-kelas-mi.webp';
@@ -17,72 +16,53 @@ const spotlightItems: readonly SpotlightItem[] = [
   {
     image: wisudaImg,
     alt: 'Wisuda Tahfidz Akbar siswa-siswi MI TPI & YPI Al-Fuad Poris Gaga',
-    caption: 'Wisuda Tahfidz Juz 30 Akbar',
-    subcaption: 'Uji publik tasmi’ & apresiasi hafalan tahunan',
+    caption: 'Wisuda Tahfidz Akbar',
+    subcaption: 'Tasmi’ Juz 30 tahunan',
   },
   {
     image: masjidImg,
     alt: "Masjid Jami' At-Taqwa tempat sholat berjamaah dan setoran hafalan",
-    caption: "Halaqah Masjid Jami' At-Taqwa",
-    subcaption: 'Sholat Dhuha, Dzuhur & setoran ziyadah harian',
+    caption: "Masjid Jami' At-Taqwa",
+    subcaption: 'Sholat berjamaah & halaqah',
   },
   {
     image: kelasImg,
     alt: 'Ruang kelas kondusif dan terang di MI TPI Al-Fuad Poris Gaga',
-    caption: 'Ruang Belajar Ramah Anak',
-    subcaption: 'Lingkungan kelas kondusif bagi siswa RA & MI TPI',
+    caption: 'Kelas Ramah Anak',
+    subcaption: 'Nyaman untuk RA & MI TPI',
   },
   {
     image: labImg,
     alt: 'Praktikum komputer siswa SMK-IT dan SMP-IT Al-Fuad',
-    caption: 'Laboratorium IT & Kejuruan',
-    subcaption: 'Praktikum literasi digital SMP-IT & vokasi SMK-IT',
+    caption: 'Lab IT & Kejuruan',
+    subcaption: 'Praktikum SMP-IT & SMK-IT',
   },
 ] as const;
 ---
 
-<!-- Band 5: Sharp 0px Editorial Monograph Photo Strip (Captions Cleanly Below Photos on Warm Paper) -->
-<section id="suasana-kampus" class="scroll-mt-20 py-9 sm:py-12 lg:py-16 bg-paper border-b border-line">
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
-    <div class="flex items-end justify-between gap-4 pb-4 border-b border-line" data-reveal>
-      <div class="space-y-1.5">
-        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
-          Kehidupan Kampus
+<!-- Minimalist Horizontal Photo Stories Strip -->
+<section id="suasana-kampus" class="scroll-mt-20 py-7 sm:py-10 lg:py-12 bg-paper border-y border-line/80">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-4">
+    <div class="flex items-end justify-between gap-3" data-reveal>
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
+          Galeri Fasilitas
         </p>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">
-          Sorotan Kegiatan &amp; Fasilitas Sekolah
+        <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
+          Suasana Kampus
         </h2>
       </div>
-
-      <!-- Sharp 0px Square Arrows on Mobile -->
-      <div class="flex lg:hidden items-center border border-line divide-x divide-line bg-white shrink-0">
-        <button
-          type="button"
-          id="spotlight-prev"
-          aria-label="Geser galeri ke kiri"
-          class="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-paper-alt transition-colors"
-        >
-          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          id="spotlight-next"
-          aria-label="Geser galeri ke kanan"
-          class="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-paper-alt transition-colors"
-        >
-          <ChevronRight class="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
+      <span class="text-[11px] font-medium text-ink-muted lg:hidden">Geser &rarr;</span>
     </div>
 
     <div
       id="spotlight-track"
-      class="no-scrollbar flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 lg:gap-5 pb-1 lg:pb-0 scroll-smooth"
+      class="no-scrollbar flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-3.5 sm:gap-4 pb-1 lg:pb-0 scroll-smooth"
     >
       {
         spotlightItems.map((item) => (
-          <figure class="group shrink-0 w-[80%] sm:w-[46%] lg:w-auto snap-start space-y-3">
-            <div class="overflow-hidden border border-line bg-paper-alt aspect-[4/3]">
+          <figure class="group shrink-0 w-[226px] sm:w-[260px] lg:w-auto snap-start space-y-2">
+            <div class="overflow-hidden rounded-2xl border border-line bg-white aspect-[4/3]">
               <Image
                 src={item.image}
                 alt={item.alt}
@@ -91,11 +71,11 @@ const spotlightItems: readonly SpotlightItem[] = [
                 decoding="async"
               />
             </div>
-            <figcaption class="space-y-0.5 pt-0.5">
-              <span class="block font-heading text-sm font-bold text-ink leading-snug">
+            <figcaption class="px-0.5">
+              <span class="block font-heading text-xs sm:text-sm font-bold text-ink leading-snug">
                 {item.caption}
               </span>
-              <span class="block text-xs text-ink-muted leading-snug">
+              <span class="block text-[11px] sm:text-xs text-ink-muted">
                 {item.subcaption}
               </span>
             </figcaption>
@@ -105,23 +85,3 @@ const spotlightItems: readonly SpotlightItem[] = [
     </div>
   </div>
 </section>
-
-<script is:inline>
-  (function () {
-    const track = document.getElementById('spotlight-track');
-    const prevBtn = document.getElementById('spotlight-prev');
-    const nextBtn = document.getElementById('spotlight-next');
-    if (!track) return;
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        track.scrollBy({ left: -Math.max(240, track.clientWidth * 0.72), behavior: 'smooth' });
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        track.scrollBy({ left: Math.max(240, track.clientWidth * 0.72), behavior: 'smooth' });
-      });
-    }
-  })();
-</script>

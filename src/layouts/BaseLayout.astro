@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SEOHead, { type Props as SEOHeadProps } from '@/components/layout/SEOHead.astro';
 import Navbar from '@/components/layout/Navbar.astro';
 import Footer from '@/components/layout/Footer.astro';
+import MobileBottomNav from '@/components/layout/MobileBottomNav.astro';
 
 export interface Props extends SEOHeadProps {}
 
@@ -21,11 +22,11 @@ const seoProps = Astro.props;
   </head>
   <body
     id="top"
-    class="min-h-screen flex flex-col bg-paper text-ink-body antialiased selection:bg-primary/15 selection:text-primary"
+    class="min-h-screen flex flex-col bg-white text-ink-body antialiased selection:bg-primary-soft selection:text-primary-dark"
   >
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-[80] focus:bg-crimson focus:px-5 focus:py-3 focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-white"
     >
       Lewati ke konten utama
     </a>
@@ -37,12 +38,13 @@ const seoProps = Astro.props;
     </main>
 
     <Footer />
+    <MobileBottomNav />
 
     <script is:inline>
       (function () {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // 1. Restrained Scroll Reveal Engine
+        // 1. Smooth Scroll Reveal Engine
         const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
         const markVisible = (el) => {
           if (el.classList.contains('is-visible')) return;
@@ -106,7 +108,7 @@ const seoProps = Astro.props;
           revealEls.forEach((el) => markVisible(el));
         }
 
-        // 2. Subtle Counter Engine for Exeter "Go Figure" Stats
+        // 2. Subtle Counter Engine
         const counterEls = document.querySelectorAll('[data-counter-target]');
         const runCounter = (el) => {
           if (el.getAttribute('data-counted') === 'true') return;
@@ -119,7 +121,7 @@ const seoProps = Astro.props;
             return;
           }
 
-          const duration = 950;
+          const duration = 850;
           let start = null;
           const step = (ts) => {
             if (!start) start = ts;

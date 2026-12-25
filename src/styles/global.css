@@ -1,35 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  /* Luminous Islamic Raudhah Emerald Palette (Bright, Radiant, Welcoming + 0% AI Slop) */
-  --color-primary: #0D6E52;        /* Luminous Raudhah Emerald (6.18:1 white text AA+) */
-  --color-primary-bright: #158A68; /* Radiant Noor Emerald / Cahaya Highlight */
-  --color-primary-dark: #09533E;   /* Rich Emerald Depth (8.85:1 white text AAA) */
-  --color-primary-light: #127F60;  /* Hover Bright Emerald */
-  --color-primary-surface: #EBF7F2;/* Sunlit Mint / Cahaya Surface */
+  /* Tema A: Noor White & Fresh Islamic Green (Modern Minimalist App-First Palette) */
+  --color-primary: #15803D;        /* Fresh Botanical Islamic Leaf Green (5.02:1 white text AA) */
+  --color-primary-bright: #16A34A; /* Radiant Sunlit Leaf Accent */
+  --color-primary-dark: #166534;   /* Deep Leaf Hover (7.13:1 AAA) */
+  --color-primary-light: #22C55E;  /* Luminous Leaf Indicator */
+  --color-primary-surface: #F0FDF4;/* Airy Noor Mint Surface */
+  --color-primary-soft: #DCFCE7;   /* Soft Leaf Chip / Badge Surface */
 
-  --color-crimson: #A62B2B;        /* Heritage Crimson / Terracotta Accent (6.74:1 white text AA+) */
-  --color-crimson-dark: #882020;   /* Crimson Hover (8.65:1 white text AAA) */
-  --color-crimson-light: #FCEEEE;  /* Soft Crimson Tint */
+  --color-accent: #D97706;         /* Subtle Warm Sunlight Accent (used sparingly) */
+  --color-accent-surface: #FFFBEB; /* Soft Warm Sand Tint */
+  --color-accent-text: #B45309;    /* Accessible Amber Ink */
 
-  --color-paper: #FAF9F5;          /* Sunlit Archival Ivory */
-  --color-paper-alt: #EFF6F3;      /* Sunlit Luminous Jade-White Band */
-  --color-white: #FFFFFF;
+  --color-paper: #F7F9F7;          /* Airy Alabaster Daylight Canvas */
+  --color-paper-alt: #EFF4F0;      /* Soft Dew Surface for Segmented Controls */
+  --color-white: #FFFFFF;          /* Pure Crisp White (85-90% primary background) */
 
-  --color-line: #D7E2DC;           /* Clean Crisp Daylight 1px Hairline */
-  --color-line-strong: #B6C9BF;    /* Stronger Hairline for Form Inputs */
+  --color-line: #E5EAE7;           /* Delicate Minimalist Border */
+  --color-line-strong: #CBD5CE;    /* Clean Form Control Border */
 
-  --color-ink: #12211C;            /* Deep Emerald-Charcoal Ink */
-  --color-ink-sub: #2B3D36;        /* Crisp Subheading Ink */
-  --color-ink-body: #42544D;       /* High-Readability Daylight Body Ink */
-  --color-ink-muted: #5F726A;      /* Muted Caption Ink */
+  --color-ink: #0F172A;            /* Modern Obsidian-Slate Heading Ink */
+  --color-ink-sub: #334155;        /* Crisp Subheading Ink */
+  --color-ink-body: #475569;       /* Comfortable Minimalist Body Ink */
+  --color-ink-muted: #64748B;      /* Soft Metadata & Caption Ink */
 
-  --color-status-openBg: #E5F5EE;
-  --color-status-openText: #0B5D45;
-  --color-status-warnBg: #FCEEEE;
-  --color-status-warnText: #882020;
+  --color-status-openBg: #DCFCE7;
+  --color-status-openText: #15803D;
+  --color-status-warnBg: #FEF3C7;
+  --color-status-warnText: #B45309;
 
-  /* Publication Typography */
+  /* Clean Modern Typography */
   --font-editorial: "Lora", Georgia, serif;
   --font-serif: "Lora", Georgia, serif;
   --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -47,8 +48,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAF9F5;
-    color: #42544D;
+    background-color: #FFFFFF;
+    color: #475569;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
@@ -61,7 +62,7 @@
     margin: 0;
     min-height: 100vh;
     min-height: 100dvh;
-    line-height: 1.65;
+    line-height: 1.6;
     overflow-x: clip;
   }
 
@@ -86,7 +87,8 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    color: #12211C;
+    color: #0F172A;
+    letter-spacing: -0.015em;
   }
 
   .font-editorial {
@@ -113,53 +115,53 @@
     padding-top: env(safe-area-inset-top);
   }
   .safe-bottom {
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
   .safe-x {
     padding-left: max(1rem, env(safe-area-inset-left));
     padding-right: max(1rem, env(safe-area-inset-right));
   }
 
-  /* Subtle Daylight Radiance ("Cahaya / Nur") on Primary Islamic Emerald Bands */
-  .bg-noor-emerald {
-    background-color: #0D6E52;
-    background-image: radial-gradient(circle at 86% 24%, rgba(167, 243, 208, 0.24), transparent 54%),
-      linear-gradient(180deg, #0D6E52 0%, #127E5F 58%, #0B5E46 100%);
+  /* Soft Airy Noor Light Surface */
+  .bg-noor-light {
+    background-color: #F0FDF4;
+    background-image: radial-gradient(circle at 90% 10%, rgba(34, 197, 94, 0.14), transparent 55%),
+      linear-gradient(180deg, #F4FDF7 0%, #ECFDF5 100%);
   }
 
-  /* Cross-browser Sharp <select> Reset (iOS Safari + Android Chrome + Chromium 135+ ::picker-icon) */
-  select.select-sharp {
+  /* Cross-browser Clean Custom <select> Reset (iOS Safari + Android Chrome + Chromium 135+ ::picker-icon) */
+  select.select-modern {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
     background-image: none;
   }
-  select.select-sharp::picker-icon {
+  select.select-modern::picker-icon {
     display: none !important;
     content: none !important;
   }
-  select.select-sharp::-ms-expand {
+  select.select-modern::-ms-expand {
     display: none;
   }
 
   .article-prose p {
-    @apply font-editorial text-[15px] sm:text-base text-ink-sub leading-[1.85] mb-5 last:mb-0;
+    @apply text-[15px] sm:text-base text-ink-sub leading-[1.8] mb-4 last:mb-0;
   }
 
   .article-prose strong {
-    @apply font-bold text-ink;
+    @apply font-semibold text-ink;
   }
 
   .article-prose code {
-    @apply bg-primary-surface px-1.5 py-0.5 font-mono text-xs font-semibold text-primary-dark;
+    @apply rounded-md bg-primary-surface px-1.5 py-0.5 font-mono text-xs font-semibold text-primary-dark;
   }
 }
 
-/* Restrained Architectural Entrance */
+/* Smooth Subtle App Entrance */
 @keyframes heroFade {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -168,15 +170,15 @@
 }
 
 .animate-hero-in {
-  animation: heroFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html.js-reveal [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px);
   transition:
-    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 

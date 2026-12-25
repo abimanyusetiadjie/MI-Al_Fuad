@@ -36,33 +36,33 @@ const faqJsonLd = {
 };
 ---
 
-<!-- Sharp 0px Architectural FAQ + Precision 48px iOS/Android-Safe PPDB Form (Warm Paper Canvas) -->
-<section id="daftar-ppdb" class="scroll-mt-20 py-9 sm:py-12 lg:py-16 bg-paper border-b border-line">
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-12 items-start gap-y-8 lg:gap-x-10">
-      <!-- Left (6 Cols): Clean Hairline FAQ Accordion -->
-      <div id="faq" class="scroll-mt-20 col-span-12 lg:col-span-6 space-y-6">
-        <div class="space-y-1.5 pb-4 border-b border-line">
-          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
-            Pertanyaan Umum (FAQ)
+<!-- Modern App-Grade FAQ + iOS/Android-Safe 16px PPDB Form -->
+<section id="daftar-ppdb" class="scroll-mt-20 py-8 sm:py-12 lg:py-14 bg-paper">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-12 items-start gap-y-8 lg:gap-x-8">
+      <!-- Left (5 Cols): Clean Rounded FAQ Accordion -->
+      <div id="faq" class="scroll-mt-20 col-span-12 lg:col-span-5 space-y-4">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
+            Tanya Jawab (FAQ)
           </p>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">
-            Informasi Penting bagi Ayah &amp; Bunda
+          <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
+            Informasi Penting PPDB
           </h2>
         </div>
 
-        <div class="border-t border-line divide-y divide-line bg-white border-x border-b">
+        <div class="rounded-2xl bg-white border border-line divide-y divide-line overflow-hidden">
           {
             PPDB_FAQS.map((faq, index) => (
               <details class="group" open={index === 0}>
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 min-h-[52px] px-5 py-3.5 text-left font-heading text-xs sm:text-sm font-bold text-ink group-open:bg-primary group-open:text-white transition-colors select-none [&::-webkit-details-marker]:hidden">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 min-h-[50px] px-4 py-3 text-left font-heading text-xs sm:text-sm font-semibold text-ink group-open:bg-primary-surface group-open:text-primary-dark transition-colors select-none [&::-webkit-details-marker]:hidden">
                   <span>{faq.question}</span>
                   <span class="shrink-0" aria-hidden="true">
-                    <Plus class="h-4 w-4 block group-open:hidden text-crimson" />
-                    <Minus class="h-4 w-4 hidden group-open:block text-white" />
+                    <Plus class="h-4 w-4 block group-open:hidden text-primary" />
+                    <Minus class="h-4 w-4 hidden group-open:block text-primary" />
                   </span>
                 </summary>
-                <div class="bg-white px-5 py-4 text-xs sm:text-sm text-ink-body leading-relaxed border-t border-line">
+                <div class="bg-white px-4 py-3.5 text-xs sm:text-sm text-ink-body leading-relaxed border-t border-line/70">
                   {faq.answer}
                 </div>
               </details>
@@ -70,15 +70,14 @@ const faqJsonLd = {
           }
         </div>
 
-        <!-- Alur 4 Langkah & Syarat Berkas -->
-        <details class="group border border-line bg-white">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-2 min-h-[48px] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-primary [&::-webkit-details-marker]:hidden">
-            <span>Alur 4 Langkah &amp; Syarat Berkas Daftar Ulang</span>
-            <Plus class="h-4 w-4 block group-open:hidden text-crimson" aria-hidden="true" />
-            <Minus class="h-4 w-4 hidden group-open:block text-crimson" aria-hidden="true" />
+        <details class="group rounded-2xl border border-line bg-white overflow-hidden">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-2 min-h-[48px] px-4 py-3 text-xs font-semibold text-primary [&::-webkit-details-marker]:hidden">
+            <span>Alur 4 Langkah &amp; Berkas Daftar Ulang</span>
+            <Plus class="h-4 w-4 block group-open:hidden text-primary" aria-hidden="true" />
+            <Minus class="h-4 w-4 hidden group-open:block text-primary" aria-hidden="true" />
           </summary>
-          <div class="border-t border-line px-5 py-4 space-y-4 text-xs text-ink-body">
-            <ol class="space-y-2 list-decimal list-inside">
+          <div class="border-t border-line px-4 py-3.5 space-y-3 text-xs text-ink-body">
+            <ol class="space-y-1.5 list-decimal list-inside">
               {
                 PPDB_STEPS.map((s) => (
                   <li>
@@ -87,13 +86,13 @@ const faqJsonLd = {
                 ))
               }
             </ol>
-            <div class="pt-3 border-t border-line space-y-1.5">
-              <p class="font-bold uppercase tracking-wider text-ink">Berkas Daftar Ulang:</p>
-              <ul class="space-y-1.5">
+            <div class="pt-2.5 border-t border-line space-y-1">
+              <p class="font-semibold text-ink">Berkas Daftar Ulang:</p>
+              <ul class="space-y-1">
                 {
                   PPDB_GENERAL_REQUIREMENTS.map((req) => (
                     <li class="flex items-start gap-2">
-                      <span class="mt-1.5 h-1.5 w-1.5 bg-crimson shrink-0" aria-hidden="true"></span>
+                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
                       <span>{req}</span>
                     </li>
                   ))
@@ -103,19 +102,19 @@ const faqJsonLd = {
           </div>
         </details>
 
-        <!-- Direct Secretariat Contact Strip -->
-        <div class="bg-noor-emerald text-white p-5 flex flex-wrap items-center justify-between gap-4">
+        <!-- Bright Noor Secretariat Contact Card -->
+        <div class="rounded-2xl bg-noor-light border border-primary/15 p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-emerald-200">
-              Sekretariat PPDB Poris Gaga
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
+              Sekretariat Poris Gaga
             </p>
-            <p class="text-xs text-white/90 mt-0.5">{SITE_CONFIG.contact.operatingHours}</p>
+            <p class="text-xs text-ink-sub mt-0.5">{SITE_CONFIG.contact.operatingHours}</p>
           </div>
           <a
             href={fallbackQuickWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 min-h-[46px] bg-crimson hover:bg-crimson-dark px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors"
+            class="inline-flex items-center gap-1.5 min-h-[42px] rounded-xl bg-primary hover:bg-primary-dark px-3.5 text-xs font-semibold text-white transition-colors"
           >
             <Phone class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{SITE_CONFIG.contact.whatsappDisplay}</span>
@@ -123,20 +122,20 @@ const faqJsonLd = {
         </div>
       </div>
 
-      <!-- Right (6 Cols): Sharp 0px Institutional Registration Form -->
+      <!-- Right (7 Cols): Clean Modern App Registration Form -->
       <div
         id="ppdb-form"
-        class="col-span-12 lg:col-span-6 scroll-mt-20 bg-white border border-line border-t-4 border-t-crimson p-5 sm:p-8 space-y-5"
+        class="col-span-12 lg:col-span-7 scroll-mt-20 rounded-2xl bg-white border border-line p-5 sm:p-7 space-y-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]"
       >
-        <div class="space-y-1.5 border-b border-line pb-4">
-          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
+        <div class="space-y-1 pb-4 border-b border-line">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
             PPDB TA {PPDB_ACADEMIC_YEAR} &bull; WhatsApp Panitia
           </p>
-          <h3 class="font-editorial text-2xl font-bold text-ink">
+          <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-ink">
             Formulir Pendaftaran Cepat
           </h3>
-          <p class="text-xs sm:text-sm text-ink-body">
-            Isi data singkat berikut untuk menyusun pesan resmi menuju WhatsApp Panitia ({SITE_CONFIG.contact.whatsappDisplay}).
+          <p class="text-xs sm:text-sm text-ink-muted">
+            Isi data singkat untuk mengirim format resmi ke WhatsApp Panitia ({SITE_CONFIG.contact.whatsappDisplay}).
           </p>
         </div>
 
@@ -144,12 +143,12 @@ const faqJsonLd = {
         <div
           id="ppdb-form-error-summary"
           role="alert"
-          class="hidden border border-crimson bg-crimson-light p-4 text-xs sm:text-sm text-crimson-dark"
+          class="hidden rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs sm:text-sm text-red-700"
         >
           <div class="flex items-start gap-2.5">
-            <AlertCircle class="h-5 w-5 text-crimson shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertCircle class="h-5 w-5 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p class="font-bold">Mohon periksa kembali isian formulir:</p>
+              <p class="font-semibold">Mohon periksa kembali isian formulir:</p>
               <p id="ppdb-form-error-text" class="mt-0.5"></p>
             </div>
           </div>
@@ -159,26 +158,26 @@ const faqJsonLd = {
         <div
           id="ppdb-form-success-banner"
           role="status"
-          class="hidden border border-primary bg-primary-surface p-4 sm:p-5 space-y-3"
+          class="hidden rounded-xl border border-primary/25 bg-primary-surface p-4 space-y-3"
         >
           <div class="flex items-start gap-2.5">
             <CheckCircle2 class="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-            <div class="space-y-1">
-              <p class="font-heading text-sm font-bold text-primary">
-                Data Siap Dikirim ke Panitia PPDB YPI Al-Fuad
+            <div class="space-y-0.5">
+              <p class="font-heading text-sm font-bold text-primary-dark">
+                Data Siap Dikirim ke Panitia PPDB
               </p>
               <p class="text-xs text-ink-sub">
-                Jendela WhatsApp sedang dibuka. Anda juga dapat menyalin format pesan resmi sebagai cadangan:
+                Jendela WhatsApp sedang dibuka. Anda juga dapat menyalin format pesan sebagai cadangan:
               </p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <a
               id="ppdb-wa-direct-link"
               href={fallbackQuickWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] bg-primary hover:bg-primary-light px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors"
+              class="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[42px] rounded-xl bg-primary hover:bg-primary-dark px-4 text-xs font-semibold text-white transition-colors"
             >
               <MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Buka WhatsApp</span>
@@ -186,7 +185,7 @@ const faqJsonLd = {
             <button
               id="ppdb-copy-msg-btn"
               type="button"
-              class="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] bg-white hover:bg-paper border border-primary px-4 text-xs font-bold uppercase tracking-[0.1em] text-primary transition-colors"
+              class="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[42px] rounded-xl bg-white hover:bg-paper border border-primary/25 px-4 text-xs font-semibold text-primary transition-colors"
             >
               <Copy class="h-4 w-4 shrink-0" aria-hidden="true" />
               <span id="ppdb-copy-msg-label">Salin Format Pesan</span>
@@ -194,10 +193,10 @@ const faqJsonLd = {
           </div>
         </div>
 
-        <form id="ppdb-wa-form" novalidate class="grid grid-cols-12 gap-4 items-start">
+        <form id="ppdb-wa-form" novalidate class="grid grid-cols-12 gap-3.5 sm:gap-4 items-start">
           <div class="col-span-12 sm:col-span-6 space-y-1.5">
-            <label for="ppdb-studentName" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
-              Nama Calon Siswa <span class="text-crimson">*</span>
+            <label for="ppdb-studentName" class="block text-xs font-semibold text-ink-sub">
+              Nama Calon Siswa <span class="text-red-600">*</span>
             </label>
             <input
               id="ppdb-studentName"
@@ -207,23 +206,23 @@ const faqJsonLd = {
               autocomplete="name"
               enterkeyhint="next"
               placeholder="Contoh: Muhammad Fatih"
-              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-xl appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 focus:border-primary focus:bg-white focus:outline-none"
             />
-            <p data-error-for="studentName" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="studentName" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
           <div class="col-span-12 sm:col-span-6 space-y-1.5">
-            <label for="ppdb-targetUnit" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
-              Jenjang Tujuan <span class="text-crimson">*</span>
+            <label for="ppdb-targetUnit" class="block text-xs font-semibold text-ink-sub">
+              Jenjang Tujuan <span class="text-red-600">*</span>
             </label>
-            <div class="group relative overflow-hidden border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
+            <div class="group relative overflow-hidden rounded-xl border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
               <select
                 id="ppdb-targetUnit"
                 name="targetUnit"
                 data-ppdb-unit-select
                 required
                 style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
-                class="select-sharp block w-full h-[46px] rounded-none border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm font-medium leading-snug text-ink truncate focus:outline-none"
+                class="select-modern block w-full h-[46px] rounded-xl border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm font-medium leading-snug text-ink truncate focus:outline-none"
               >
                 {
                   TARGET_UNIT_OPTIONS.map((unitOption) => (
@@ -237,19 +236,19 @@ const faqJsonLd = {
                 <ChevronDown class="h-4 w-4 text-ink-muted" />
               </span>
             </div>
-            <p data-error-for="targetUnit" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="targetUnit" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
           <div class="col-span-12 sm:col-span-6 space-y-1.5">
-            <label for="ppdb-gender" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
-              Jenis Kelamin <span class="text-crimson">*</span>
+            <label for="ppdb-gender" class="block text-xs font-semibold text-ink-sub">
+              Jenis Kelamin <span class="text-red-600">*</span>
             </label>
-            <div class="group relative overflow-hidden border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
+            <div class="group relative overflow-hidden rounded-xl border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
               <select
                 id="ppdb-gender"
                 name="gender"
                 style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
-                class="select-sharp block w-full h-[46px] rounded-none border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm leading-snug text-ink truncate focus:outline-none"
+                class="select-modern block w-full h-[46px] rounded-xl border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm leading-snug text-ink truncate focus:outline-none"
               >
                 {
                   GENDER_OPTIONS.map((genderOption) => (
@@ -261,14 +260,14 @@ const faqJsonLd = {
                 <ChevronDown class="h-4 w-4 text-ink-muted" />
               </span>
             </div>
-            <p data-error-for="gender" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="gender" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
           <div class="col-span-12 sm:col-span-6 space-y-1.5">
-            <label for="ppdb-previousSchoolOrAge" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
+            <label for="ppdb-previousSchoolOrAge" class="block text-xs font-semibold text-ink-sub">
               Asal Sekolah / Usia
-              <span id="ppdb-school-required-mark" class="text-crimson">*</span>
-              <span id="ppdb-school-optional-badge" class="hidden text-[10px] font-normal normal-case text-ink-muted">
+              <span id="ppdb-school-required-mark" class="text-red-600">*</span>
+              <span id="ppdb-school-optional-badge" class="hidden text-[11px] font-normal text-ink-muted">
                 (Opsional RA)
               </span>
             </label>
@@ -278,21 +277,21 @@ const faqJsonLd = {
               type="text"
               enterkeyhint="next"
               placeholder="Contoh: TK Islam Poris / 6,5 Thn"
-              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-xl appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 focus:border-primary focus:bg-white focus:outline-none"
             />
-            <p data-error-for="previousSchoolOrAge" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="previousSchoolOrAge" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
           <div class="col-span-12 sm:col-span-6 space-y-1.5">
-            <label for="ppdb-quranReadingLevel" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
+            <label for="ppdb-quranReadingLevel" class="block text-xs font-semibold text-ink-sub">
               Kemampuan Mengaji
             </label>
-            <div class="group relative overflow-hidden border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
+            <div class="group relative overflow-hidden rounded-xl border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
               <select
                 id="ppdb-quranReadingLevel"
                 name="quranReadingLevel"
                 style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
-                class="select-sharp block w-full h-[46px] rounded-none border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm leading-snug text-ink truncate focus:outline-none"
+                class="select-modern block w-full h-[46px] rounded-xl border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm leading-snug text-ink truncate focus:outline-none"
               >
                 {
                   QURAN_READING_LEVEL_OPTIONS.map((level) => (
@@ -304,12 +303,12 @@ const faqJsonLd = {
                 <ChevronDown class="h-4 w-4 text-ink-muted" />
               </span>
             </div>
-            <p data-error-for="quranReadingLevel" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="quranReadingLevel" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
           <div class="col-span-12 sm:col-span-6 space-y-1.5">
-            <label for="ppdb-parentName" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
-              Nama Orang Tua <span class="text-crimson">*</span>
+            <label for="ppdb-parentName" class="block text-xs font-semibold text-ink-sub">
+              Nama Orang Tua <span class="text-red-600">*</span>
             </label>
             <input
               id="ppdb-parentName"
@@ -318,14 +317,14 @@ const faqJsonLd = {
               required
               enterkeyhint="next"
               placeholder="Contoh: Ibu Siti Rahmawati"
-              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-xl appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 focus:border-primary focus:bg-white focus:outline-none"
             />
-            <p data-error-for="parentName" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="parentName" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
           <div class="col-span-12 sm:col-span-6 space-y-1.5">
-            <label for="ppdb-domicileArea" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
-              Domisili / Kelurahan <span class="text-crimson">*</span>
+            <label for="ppdb-domicileArea" class="block text-xs font-semibold text-ink-sub">
+              Domisili / Kelurahan <span class="text-red-600">*</span>
             </label>
             <input
               id="ppdb-domicileArea"
@@ -334,14 +333,14 @@ const faqJsonLd = {
               required
               enterkeyhint="next"
               placeholder="Contoh: Poris Gaga / Cipondoh"
-              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-xl appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 focus:border-primary focus:bg-white focus:outline-none"
             />
-            <p data-error-for="domicileArea" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="domicileArea" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
           <div class="col-span-12 sm:col-span-6 space-y-1.5">
-            <label for="ppdb-whatsappNumber" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
-              No. WhatsApp Aktif <span class="text-crimson">*</span>
+            <label for="ppdb-whatsappNumber" class="block text-xs font-semibold text-ink-sub">
+              No. WhatsApp Aktif <span class="text-red-600">*</span>
             </label>
             <input
               id="ppdb-whatsappNumber"
@@ -352,37 +351,37 @@ const faqJsonLd = {
               autocomplete="tel"
               enterkeyhint="next"
               placeholder="Contoh: 081234567890"
-              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-xl appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 focus:border-primary focus:bg-white focus:outline-none"
             />
-            <p data-error-for="whatsappNumber" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="whatsappNumber" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
           <div class="col-span-12 space-y-1.5">
-            <label for="ppdb-additionalNotes" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
-              Pertanyaan Tambahan <span class="text-[10px] font-normal normal-case text-ink-muted">(Opsional)</span>
+            <label for="ppdb-additionalNotes" class="block text-xs font-semibold text-ink-sub">
+              Pertanyaan Tambahan <span class="text-[11px] font-normal text-ink-muted">(Opsional)</span>
             </label>
             <textarea
               id="ppdb-additionalNotes"
               name="additionalNotes"
               rows="3"
               enterkeyhint="done"
-              placeholder="Contoh: Ingin menjadwalkan survei sekolah hari Sabtu pagi dan menanyakan skema cicilan DSP."
-              class="w-full rounded-none appearance-none border border-line-strong bg-paper px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              placeholder="Contoh: Ingin survei sekolah hari Sabtu pagi dan tanya skema cicilan DSP."
+              class="w-full rounded-xl appearance-none border border-line-strong bg-paper px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 focus:border-primary focus:bg-white focus:outline-none"
             ></textarea>
-            <p data-error-for="additionalNotes" class="hidden text-xs font-medium text-crimson"></p>
+            <p data-error-for="additionalNotes" class="hidden text-xs font-medium text-red-600"></p>
           </div>
 
-          <div class="col-span-12 pt-1 space-y-2.5">
+          <div class="col-span-12 pt-1 space-y-2">
             <button
               type="submit"
-              class="inline-flex w-full items-center justify-center gap-2.5 min-h-[52px] rounded-none bg-crimson hover:bg-crimson-dark px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors"
+              class="inline-flex w-full items-center justify-center gap-2 min-h-[50px] rounded-xl bg-primary hover:bg-primary-dark px-6 text-sm font-semibold text-white shadow-xs transition-colors"
             >
               <Send class="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Kirim Pendaftaran ke Panitia PPDB</span>
+              <span>Kirim Pendaftaran ke WhatsApp Panitia</span>
             </button>
 
-            <p class="text-center text-xs text-ink-muted">
-              Pesan pendaftaran resmi akan terbuka di WhatsApp dan dapat disalin sebagai cadangan tanpa biaya tambahan.
+            <p class="text-center text-[11px] text-ink-muted">
+              Format pesan resmi akan langsung terbuka di WhatsApp tanpa biaya tambahan.
             </p>
           </div>
         </form>
@@ -435,9 +434,9 @@ const faqJsonLd = {
     if (matchingOption) {
       unitSelect.value = mapped;
       updateSchoolRequirementLabel();
-      unitSelect.parentElement?.classList.add('border-crimson');
+      unitSelect.parentElement?.classList.add('border-primary');
       setTimeout(() => {
-        unitSelect.parentElement?.classList.remove('border-crimson');
+        unitSelect.parentElement?.classList.remove('border-primary');
       }, 1600);
     }
   };
@@ -449,8 +448,8 @@ const faqJsonLd = {
       node.classList.add('hidden');
     });
     form.querySelectorAll('input, select, textarea').forEach((el) => {
-      el.classList.remove('border-crimson');
-      if (el.tagName === 'SELECT') el.parentElement?.classList.remove('border-crimson');
+      el.classList.remove('border-red-500');
+      if (el.tagName === 'SELECT') el.parentElement?.classList.remove('border-red-500');
       el.removeAttribute('aria-invalid');
     });
     if (errorSummary) errorSummary.classList.add('hidden');
@@ -466,9 +465,9 @@ const faqJsonLd = {
     const fieldEl = form.querySelector(`[name="${fieldName}"]`);
     if (fieldEl) {
       if (fieldEl.tagName === 'SELECT') {
-        fieldEl.parentElement?.classList.add('border-crimson');
+        fieldEl.parentElement?.classList.add('border-red-500');
       } else {
-        fieldEl.classList.add('border-crimson');
+        fieldEl.classList.add('border-red-500');
       }
       fieldEl.setAttribute('aria-invalid', 'true');
     }

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { ArrowRight, Clock } from 'lucide-astro';
+import { ArrowRight } from 'lucide-astro';
 import { SITE_CONFIG, type UnitId } from '@/data/siteConfig';
 import { PPDB_FEES_BY_UNIT } from '@/data/ppdbData';
 import { formatRupiah } from '@/utils/currency';
@@ -19,177 +19,145 @@ const UNIT_IMAGES: Record<UnitId, ImageMetadata> = {
   pesantren: masjidImg,
 };
 
+const UNIT_SHORT_TAGLINE: Record<UnitId, string> = {
+  ra: 'Hijaiyah & doa harian ramah anak',
+  mit: 'Setara SD • Wajib hafal & paham Juz 30',
+  smpit: 'Tahfidz Juz 29 & akademik terpadu',
+  smkit: 'Kejuruan IT, PKL & muraja’ah Qur’an',
+  pesantren: 'Tahfidz mukim/kalong & kitab dasar',
+};
+
 const unitsEntries = (await getCollection('units')).sort(
   (a, b) => a.data.order - b.data.order,
 );
-
-const defaultUnitId: UnitId = 'mit';
 ---
 
-<!-- Band 3: Tanglin 5-Division Showcase × Exeter 1px Hairline Borderless Split (Warm Paper) -->
-<section id="jenjang" class="scroll-mt-20 py-9 sm:py-12 lg:py-20 bg-paper border-b border-line">
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-6 lg:space-y-10">
-    <!-- Asymmetric Editorial Section Header (No Centered Pill Badges) -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 pb-5 border-b border-line" data-reveal>
-      <div class="space-y-2 max-w-2xl">
-        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
-          Lima Jenjang Pendidikan
+<!-- App-Grade Horizontal Swipeable 5-Unit Cards (Zero Text Walls, Clean Filter Chips) -->
+<section id="jenjang" class="scroll-mt-20 py-7 sm:py-12 lg:py-14 bg-paper border-y border-line/80">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
+    <!-- Minimalist Header -->
+    <div class="flex items-end justify-between gap-3" data-reveal>
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
+          Satu Kawasan Terpadu
         </p>
-        <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-tight">
-          Satu Kawasan Terpadu dari RA hingga SMK-IT &amp; Pondok Pesantren
+        <h2 class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink mt-0.5">
+          5 Unit Pendidikan
         </h2>
       </div>
-      <p class="text-xs sm:text-sm text-ink-body max-w-sm leading-relaxed">
-        Kesinambungan pembinaan adab, hafalan Al-Qur'an, dan kurikulum akademik nasional di Poris Gaga, Kota Tangerang.
-      </p>
+      <a
+        href="/ppdb#biaya-ppdb"
+        class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary hover:text-primary-dark shrink-0 pb-0.5"
+      >
+        <span>Bandingkan Biaya</span>
+        <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      </a>
     </div>
 
-    <!-- Sharp 0px Architectural Underline Tabs (Fits 5 Tabs Cleanly Inside 360px with Zero Overflow) -->
-    <div class="grid grid-cols-5 sm:flex sm:items-center border-b border-line w-full">
+    <!-- Clean Rounded Filter Chips -->
+    <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
+      <button
+        type="button"
+        data-unit-filter="all"
+        aria-pressed="true"
+        class="shrink-0 min-h-[38px] rounded-full px-4 text-xs font-semibold bg-primary text-white transition-colors"
+      >
+        Semua (5)
+      </button>
       {
         unitsEntries.map((unit) => {
-          const isActive = unit.data.unitId === defaultUnitId;
           const feeInfo = PPDB_FEES_BY_UNIT.find((f) => f.unitId === unit.data.unitId);
-          const mobileShort = unit.data.unitId === 'pesantren' ? 'Pondok' : (feeInfo?.shortLabel ?? unit.data.title);
+          const chipLabel = unit.data.unitId === 'pesantren' ? 'Pondok' : (feeInfo?.shortLabel ?? unit.data.title);
           return (
             <button
               type="button"
-              data-campus-tab={unit.data.unitId}
-              aria-pressed={isActive ? 'true' : 'false'}
-              class={`min-h-[46px] px-1 sm:px-6 py-3 text-[10.5px] sm:text-[13px] uppercase tracking-[0.04em] sm:tracking-[0.1em] whitespace-nowrap border-b-2 -mb-px text-center transition-colors ${
-                isActive
-                  ? 'border-crimson text-primary font-bold bg-white/70'
-                  : 'border-transparent text-ink-muted hover:text-ink font-semibold'
-              }`}
+              data-unit-filter={unit.data.unitId}
+              aria-pressed="false"
+              class="shrink-0 min-h-[38px] rounded-full px-4 text-xs font-semibold bg-white border border-line text-ink-sub hover:border-primary/40 hover:text-primary transition-colors"
             >
-              <span class="sm:hidden">{mobileShort}</span>
-              <span class="hidden sm:inline">{feeInfo?.shortLabel ?? unit.data.title}</span>
+              {chipLabel}
             </button>
           );
         })
       }
     </div>
 
-    <!-- Borderless 12-Col Architectural Unit Split (Sharp 0px Photography + Hairline Rules) -->
-    <div>
+    <!-- Mobile App Horizontal Snap Carousel / Desktop Airy Grid -->
+    <div
+      id="unit-cards-track"
+      class="no-scrollbar flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-3.5 sm:gap-5 pb-1 lg:pb-0 scroll-smooth"
+    >
       {
         unitsEntries.map((unit) => {
-          const isActive = unit.data.unitId === defaultUnitId;
-          const unitMeta = SITE_CONFIG.units.find((u) => u.id === unit.data.unitId);
           const feeInfo = PPDB_FEES_BY_UNIT.find((f) => f.unitId === unit.data.unitId);
           const unitPhoto = UNIT_IMAGES[unit.data.unitId];
+          const isLimited = feeInfo?.quotaStatus === 'Segera Penuh';
 
           return (
             <article
-              data-campus-slide={unit.data.unitId}
-              class={isActive ? 'grid grid-cols-12 gap-6 lg:gap-12 items-start' : 'hidden grid grid-cols-12 gap-6 lg:gap-12 items-start'}
+              data-unit-card={unit.data.unitId}
+              class="group shrink-0 w-[268px] sm:w-[300px] lg:w-auto snap-start rounded-2xl bg-white border border-line overflow-hidden flex flex-col justify-between shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-primary/35 transition-colors"
             >
-              <!-- Sharp 0px Full-Edge Photo -->
-              <div class="col-span-12 lg:col-span-6">
-                <div class="overflow-hidden bg-paper-alt border border-line">
+              <div>
+                <a href={`/unit/${unit.data.unitId}`} class="relative block overflow-hidden bg-paper-alt aspect-[16/10]">
                   <Image
                     src={unitPhoto}
-                    alt={`${unit.data.title} — ${SITE_CONFIG.address.subdistrict}, ${SITE_CONFIG.address.city}`}
-                    class="w-full h-auto aspect-[16/10] object-cover"
+                    alt={`${unit.data.title} — ${SITE_CONFIG.address.subdistrict}`}
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     loading="lazy"
                     decoding="async"
                   />
+                  <span class="absolute top-2.5 left-2.5 rounded-full bg-white/92 backdrop-blur-sm px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink">
+                    {unit.data.npsn === 'Terdaftar Kemenag' ? 'Kemenag RI' : `NPSN ${unit.data.npsn}`}
+                  </span>
+                </a>
+
+                <div class="p-4 space-y-2.5">
+                  <div>
+                    <h3 class="font-heading text-base font-bold text-ink leading-snug">
+                      <a href={`/unit/${unit.data.unitId}`} class="hover:text-primary transition-colors">
+                        {unit.data.title}
+                      </a>
+                    </h3>
+                    <p class="text-xs text-ink-muted mt-0.5 line-clamp-1">
+                      {UNIT_SHORT_TAGLINE[unit.data.unitId]}
+                    </p>
+                  </div>
+
+                  {feeInfo && (
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-line/80 text-xs">
+                      <span class="font-semibold text-ink tabular-nums">
+                        SPP {formatRupiah(feeInfo.monthlyTuition)}<span class="font-normal text-ink-muted">/bln</span>
+                      </span>
+                      <span
+                        class={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
+                          isLimited
+                            ? 'bg-status-warnBg text-status-warnText'
+                            : 'bg-status-openBg text-status-openText'
+                        }`}
+                      >
+                        Sisa {feeInfo.quotaRemaining}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
-              <!-- Editorial Details Column -->
-              <div class="col-span-12 lg:col-span-6 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
-                  <span class="font-mono text-xs font-bold uppercase tracking-wider text-crimson">
-                    {unit.data.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Kemenag RI' : `NPSN ${unit.data.npsn}`}
-                  </span>
-                  {feeInfo && (
-                    <span class="text-xs font-semibold text-primary">
-                      {feeInfo.quotaStatus} &bull; Sisa {feeInfo.quotaRemaining} Kursi
-                    </span>
-                  )}
-                </div>
-
-                <div class="space-y-1.5">
-                  <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-ink leading-tight">
-                    {unit.data.title}
-                  </h3>
-                  <p class="text-xs sm:text-sm font-semibold text-primary">
-                    {unitMeta?.levelLabel} &mdash; {unit.data.tahfidzTarget}
-                  </p>
-                </div>
-
-                <p class="text-sm text-ink-body leading-relaxed">
-                  {unitMeta?.shortDesc}
-                </p>
-
-                {unitMeta?.highlights && (
-                  <ul class="border-y border-line divide-y divide-line text-xs sm:text-sm text-ink-sub">
-                    {unitMeta.highlights.map((item) => (
-                      <li class="py-2.5 flex items-start gap-3">
-                        <span class="mt-1.5 h-1.5 w-1.5 bg-crimson shrink-0" aria-hidden="true"></span>
-                        <span class="leading-snug">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-sub">
-                  <span class="inline-flex items-center gap-1.5 font-medium">
-                    <Clock class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                    <span>{unit.data.studyHours}</span>
-                  </span>
-                  {feeInfo && (
-                    <span>
-                      Estimasi SPP: <strong class="font-bold text-ink tabular-nums">{formatRupiah(feeInfo.monthlyTuition)}/bln</strong>
-                    </span>
-                  )}
-                </div>
-
-                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-                  <a
-                    href={`/unit/${unit.data.unitId}`}
-                    class="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[48px] bg-primary hover:bg-primary-light px-3 sm:px-5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-white transition-colors whitespace-nowrap"
-                  >
-                    <span>Profil Lengkap</span>
-                    <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </a>
-
-                  <a
-                    href={`/ppdb?unit=${unit.data.unitId}#biaya-ppdb`}
-                    class="inline-flex items-center justify-center min-h-[48px] border border-primary text-primary hover:bg-primary hover:text-white px-3 sm:px-5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] transition-colors whitespace-nowrap"
-                  >
-                    Biaya &amp; Daftar
-                  </a>
-                </div>
+              <div class="px-4 pb-4 grid grid-cols-2 gap-2">
+                <a
+                  href={`/unit/${unit.data.unitId}`}
+                  class="inline-flex items-center justify-center min-h-[40px] rounded-xl bg-paper hover:bg-primary-surface border border-line text-xs font-semibold text-ink hover:text-primary transition-colors"
+                >
+                  Detail
+                </a>
+                <a
+                  href={`/ppdb?unit=${unit.data.unitId}#daftar-ppdb`}
+                  class="inline-flex items-center justify-center min-h-[40px] rounded-xl bg-primary hover:bg-primary-dark text-xs font-semibold text-white transition-colors"
+                >
+                  Daftar
+                </a>
               </div>
             </article>
-          );
-        })
-      }
-    </div>
-
-    <!-- Desktop 5-Unit Institutional Directory Strip (Sharp 1px Hairline Grid) -->
-    <div class="hidden lg:grid grid-cols-5 border border-line divide-x divide-line bg-white">
-      {
-        SITE_CONFIG.units.map((u) => {
-          const isCardActive = u.id === defaultUnitId;
-          return (
-            <button
-              type="button"
-              data-campus-tab={u.id}
-              data-campus-card={u.id}
-              class={`text-left px-4 py-3.5 transition-colors border-t-2 ${
-                isCardActive
-                  ? 'border-t-crimson bg-paper'
-                  : 'border-t-transparent bg-white hover:bg-paper/60'
-              }`}
-            >
-              <p class="font-heading text-xs font-bold text-ink leading-snug">{u.name}</p>
-              <p class="font-mono text-[11px] text-ink-muted mt-1">
-                {u.npsn === 'Terdaftar Kemenag' ? 'Kemenag RI' : `NPSN ${u.npsn}`}
-              </p>
-            </button>
           );
         })
       }
@@ -198,46 +166,42 @@ const defaultUnitId: UnitId = 'mit';
 </section>
 
 <script>
-  const unitOrder = ['ra', 'mit', 'smpit', 'smkit', 'pesantren'];
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-unit-filter]');
+  const unitCards = document.querySelectorAll<HTMLElement>('[data-unit-card]');
+  const track = document.getElementById('unit-cards-track');
 
-  const campusTabs = document.querySelectorAll<HTMLButtonElement>('[data-campus-tab]');
-  const campusCards = document.querySelectorAll<HTMLButtonElement>('[data-campus-card]');
-  const campusSlides = document.querySelectorAll<HTMLElement>('[data-campus-slide]');
-
-  const showCampusSlide = (unitId: string) => {
-    if (!unitOrder.includes(unitId)) return;
-
-    campusSlides.forEach((slide) => {
-      const match = slide.getAttribute('data-campus-slide') === unitId;
-      slide.classList.toggle('hidden', !match);
+  const applyFilter = (selected: string) => {
+    filterBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-unit-filter') === selected;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.classList.toggle('bg-primary', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('bg-white', !active);
+      btn.classList.toggle('border', !active);
+      btn.classList.toggle('border-line', !active);
+      btn.classList.toggle('text-ink-sub', !active);
     });
 
-    campusTabs.forEach((tab) => {
-      if (!tab.hasAttribute('aria-pressed')) return;
-      const match = tab.getAttribute('data-campus-tab') === unitId;
-      tab.setAttribute('aria-pressed', String(match));
-      tab.classList.toggle('border-crimson', match);
-      tab.classList.toggle('text-primary', match);
-      tab.classList.toggle('font-bold', match);
-      tab.classList.toggle('bg-white/70', match);
-      tab.classList.toggle('border-transparent', !match);
-      tab.classList.toggle('text-ink-muted', !match);
-      tab.classList.toggle('font-semibold', !match);
+    unitCards.forEach((card) => {
+      const id = card.getAttribute('data-unit-card');
+      const show = selected === 'all' || id === selected;
+      card.classList.toggle('hidden', !show);
+      if (selected !== 'all' && show) {
+        card.classList.add('w-full', 'sm:w-[360px]');
+        card.classList.remove('w-[268px]', 'sm:w-[300px]');
+      } else {
+        card.classList.remove('w-full', 'sm:w-[360px]');
+        card.classList.add('w-[268px]', 'sm:w-[300px]');
+      }
     });
 
-    campusCards.forEach((card) => {
-      const match = card.getAttribute('data-campus-card') === unitId;
-      card.classList.toggle('border-t-crimson', match);
-      card.classList.toggle('bg-paper', match);
-      card.classList.toggle('border-t-transparent', !match);
-      card.classList.toggle('bg-white', !match);
-    });
+    if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
   };
 
-  campusTabs.forEach((btn) => {
+  filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-campus-tab');
-      if (id) showCampusSlide(id);
+      const key = btn.getAttribute('data-unit-filter');
+      if (key) applyFilter(key);
     });
   });
 </script>
