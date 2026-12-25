@@ -1,19 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Award,
-  BookOpen,
-  Building2,
-  CheckCircle2,
-  Clock,
-  Download,
-  FileCheck2,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-astro';
+import { ArrowLeft, ArrowRight, Clock, Download } from 'lucide-astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { PPDB_ACADEMIC_YEAR, PPDB_FEES_BY_UNIT } from '@/data/ppdbData';
 import { SITE_CONFIG, type UnitId } from '@/data/siteConfig';
@@ -57,68 +45,63 @@ const otherUnits = SITE_CONFIG.units.filter((u) => u.id !== entry.data.unitId);
   title={`${entry.data.title} — Profil, Kurikulum & Biaya | YPI Al-Fuad Poris Gaga`}
   description={`Profil lengkap ${entry.data.title} (${entry.data.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Kemenag' : `NPSN ${entry.data.npsn}`}) di Poris Gaga, Batuceper, Kota Tangerang. Kurikulum tahfidz, fasilitas, ekstrakurikuler, syarat masuk & estimasi biaya PPDB TA ${PPDB_ACADEMIC_YEAR}.`}
 >
-  <!-- Warm Heritage Unit Banner -->
-  <section class="bg-primary-dark bg-islamic-pattern-light text-white py-10 md:py-14 border-b-4 border-gold">
+  <!-- Sharp Deep Pine Institutional Unit Banner -->
+  <section class="bg-primary text-white py-10 md:py-16 border-b-4 border-crimson">
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-6">
       <a
         href="/#jenjang"
-        class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-light hover:text-white transition-colors"
+        class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white/75 hover:text-white transition-colors"
       >
         <ArrowLeft class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>Kembali ke Daftar 5 Unit</span>
+        <span>Kembali ke 5 Unit Pendidikan</span>
       </a>
 
       <div class="grid grid-cols-12 gap-8 items-center">
         <div class="col-span-12 lg:col-span-7 space-y-4">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="inline-flex items-center gap-1 rounded-full bg-white/10 border border-gold/40 px-3 py-1 font-mono font-bold text-gold-light">
-              <ShieldCheck class="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
-              {entry.data.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Resmi Kemenag' : `NPSN ${entry.data.npsn}`}
-            </span>
-            <span class="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 font-semibold text-emerald-100">
-              <Award class="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
-              {entry.data.accreditation}
-            </span>
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-crimson-light">
+            <span>{entry.data.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Resmi Kemenag' : `NPSN ${entry.data.npsn}`}</span>
+            <span class="text-white/30">/</span>
+            <span class="text-white/80">{entry.data.accreditation}</span>
           </div>
 
-          <h1 class="font-editorial text-2xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-tight">
+          <h1 class="font-editorial text-3xl sm:text-4xl lg:text-[2.8rem] font-bold text-white leading-tight">
             {entry.data.title}
           </h1>
 
-          <p class="text-sm sm:text-base font-medium text-gold-light">
-            {unitMeta?.levelLabel} &bull; {entry.data.tahfidzTarget}
+          <p class="text-sm sm:text-base font-medium text-white/90">
+            {unitMeta?.levelLabel} &mdash; {entry.data.tahfidzTarget}
           </p>
 
-          <p class="flex items-center gap-2 text-xs sm:text-sm text-emerald-100/90">
-            <Clock class="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
+          <p class="flex items-center gap-2 text-xs sm:text-sm text-white/75">
+            <Clock class="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Jam Belajar: {entry.data.studyHours}</span>
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a
               href={`/ppdb?unit=${entry.data.unitId}#daftar-ppdb`}
-              class="inline-flex items-center gap-2 min-h-[46px] rounded-xl bg-gold hover:bg-gold-hover px-5 py-2.5 text-sm font-bold text-ink-heading shadow-sm transition-colors"
+              class="inline-flex items-center gap-2 min-h-[46px] bg-crimson hover:bg-crimson-dark px-5 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors"
             >
-              <span>Daftar {feeInfo?.shortLabel ?? entry.data.title} Sekarang</span>
+              <span>Daftar {feeInfo?.shortLabel ?? entry.data.title}</span>
               <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
             <a
               href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf"
               download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf"
-              class="inline-flex items-center gap-2 min-h-[46px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
+              class="inline-flex items-center gap-2 min-h-[46px] border border-white/30 hover:bg-white/10 px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
             >
-              <Download class="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
+              <Download class="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Unduh Brosur PDF</span>
             </a>
           </div>
         </div>
 
         <div class="col-span-12 lg:col-span-5">
-          <div class="overflow-hidden rounded-2xl border border-gold/30 bg-white/5 p-1.5 shadow-xl">
+          <div class="overflow-hidden border border-white/20 bg-primary-dark">
             <Image
               src={unitPhoto}
               alt={`${entry.data.title} YPI Tahfidz Qur'an Al-Fuad Poris Gaga`}
-              class="w-full h-auto aspect-[16/10] rounded-xl object-cover"
+              class="w-full h-auto aspect-[16/10] object-cover"
               loading="eager"
               fetchpriority="high"
             />
@@ -128,30 +111,28 @@ const otherUnits = SITE_CONFIG.units.filter((u) => u.id !== entry.data.unitId);
     </div>
   </section>
 
-  <!-- Konten Detail Unit (Kurikulum, Fasilitas, Ekstrakurikuler, Syarat & Ringkasan Biaya) -->
-  <section class="py-12 md:py-16 bg-surface-alabaster border-b border-line-subtle">
-    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 grid grid-cols-12 gap-8 items-start">
-      <!-- Kiri (8 Kolom): Profil, Kurikulum, Fasilitas & Ekskul -->
-      <div class="col-span-12 lg:col-span-8 space-y-6">
-        <div class="rounded-2xl bg-white border border-line-subtle p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 class="font-editorial text-xl sm:text-2xl font-bold text-primary-dark">
-            Tentang {entry.data.title}
+  <!-- Hairline Editorial Unit Details -->
+  <section class="py-12 md:py-16 bg-paper border-b border-line">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 grid grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="col-span-12 lg:col-span-8 space-y-10">
+        <div class="space-y-4">
+          <h2 class="font-editorial text-2xl font-bold text-ink pb-3 border-b border-line">
+            Profil {entry.data.title}
           </h2>
           <div class="article-prose">
             <Content />
           </div>
         </div>
 
-        <div class="rounded-2xl bg-white border border-line-subtle p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 class="font-editorial text-xl font-bold text-primary-dark flex items-center gap-2">
-            <BookOpen class="h-5 w-5 text-gold-text shrink-0" aria-hidden="true" />
-            <span>Program Unggulan &amp; Kurikulum</span>
+        <div class="space-y-4">
+          <h2 class="font-editorial text-xl font-bold text-ink pb-3 border-b border-line">
+            Program Unggulan &amp; Kurikulum
           </h2>
-          <ul class="space-y-2.5 text-sm text-ink-subheading">
+          <ul class="divide-y divide-line border-b border-line text-sm text-ink-sub">
             {
               entry.data.curriculumHighlights.map((item) => (
-                <li class="flex items-start gap-2.5">
-                  <CheckCircle2 class="h-4 w-4 text-accent shrink-0 mt-1" aria-hidden="true" />
+                <li class="py-3 flex items-start gap-3">
+                  <span class="mt-2 h-1.5 w-1.5 bg-crimson shrink-0" aria-hidden="true"></span>
                   <span>{item}</span>
                 </li>
               ))
@@ -159,17 +140,16 @@ const otherUnits = SITE_CONFIG.units.filter((u) => u.id !== entry.data.unitId);
           </ul>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="rounded-2xl bg-white border border-line-subtle p-6 shadow-sm space-y-3.5">
-            <h3 class="font-editorial text-lg font-bold text-primary-dark flex items-center gap-2">
-              <Building2 class="h-5 w-5 text-gold-text shrink-0" aria-hidden="true" />
-              <span>Fasilitas Belajar</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <h3 class="font-editorial text-lg font-bold text-ink pb-2.5 border-b border-line">
+              Fasilitas Belajar
             </h3>
             <ul class="space-y-2 text-xs sm:text-sm text-ink-body">
               {
                 entry.data.facilities.map((fac) => (
-                  <li class="flex items-start gap-2">
-                    <CheckCircle2 class="h-4 w-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 bg-primary shrink-0" aria-hidden="true"></span>
                     <span>{fac}</span>
                   </li>
                 ))
@@ -177,16 +157,15 @@ const otherUnits = SITE_CONFIG.units.filter((u) => u.id !== entry.data.unitId);
             </ul>
           </div>
 
-          <div class="rounded-2xl bg-white border border-line-subtle p-6 shadow-sm space-y-3.5">
-            <h3 class="font-editorial text-lg font-bold text-primary-dark flex items-center gap-2">
-              <Sparkles class="h-5 w-5 text-gold-text shrink-0" aria-hidden="true" />
-              <span>Ekstrakurikuler &amp; Bakat</span>
+          <div class="space-y-3">
+            <h3 class="font-editorial text-lg font-bold text-ink pb-2.5 border-b border-line">
+              Ekstrakurikuler &amp; Bakat
             </h3>
             <ul class="space-y-2 text-xs sm:text-sm text-ink-body">
               {
                 entry.data.extracurriculars.map((extra) => (
-                  <li class="flex items-start gap-2">
-                    <CheckCircle2 class="h-4 w-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 bg-primary shrink-0" aria-hidden="true"></span>
                     <span>{extra}</span>
                   </li>
                 ))
@@ -195,16 +174,15 @@ const otherUnits = SITE_CONFIG.units.filter((u) => u.id !== entry.data.unitId);
           </div>
         </div>
 
-        <div class="rounded-2xl bg-white border border-line-subtle p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 class="font-editorial text-xl font-bold text-primary-dark flex items-center gap-2">
-            <FileCheck2 class="h-5 w-5 text-gold-text shrink-0" aria-hidden="true" />
-            <span>Persyaratan Pendaftaran Unit Ini</span>
+        <div class="space-y-4">
+          <h2 class="font-editorial text-xl font-bold text-ink pb-3 border-b border-line">
+            Persyaratan Pendaftaran Unit Ini
           </h2>
           <ul class="space-y-2 text-xs sm:text-sm text-ink-body">
             {
               entry.data.admissionRequirements.map((req) => (
-                <li class="flex items-start gap-2">
-                  <CheckCircle2 class="h-4 w-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 bg-crimson shrink-0" aria-hidden="true"></span>
                   <span>{req}</span>
                 </li>
               ))
@@ -213,54 +191,54 @@ const otherUnits = SITE_CONFIG.units.filter((u) => u.id !== entry.data.unitId);
         </div>
       </div>
 
-      <!-- Kanan (4 Kolom): Ringkasan Biaya & Navigasi Unit Lain -->
-      <aside class="col-span-12 lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      <!-- Sticky Right Fee Ledger & Unit Links -->
+      <aside class="col-span-12 lg:col-span-4 space-y-6 lg:sticky lg:top-28">
         {
           feeInfo && (
-            <div class="rounded-2xl bg-white border border-line-subtle border-t-4 border-t-gold p-6 shadow-sm space-y-4">
+            <div class="bg-white border border-line border-t-4 border-t-crimson p-6 space-y-4">
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-gold-text">
+                <p class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-crimson">
                   Estimasi Biaya TA {PPDB_ACADEMIC_YEAR}
                 </p>
-                <h3 class="font-editorial text-lg font-bold text-primary-dark mt-0.5">
+                <h3 class="font-editorial text-xl font-bold text-ink mt-0.5">
                   Rincian {feeInfo.shortLabel}
                 </h3>
               </div>
 
-              <dl class="divide-y divide-line-subtle text-xs sm:text-sm">
-                <div class="py-2 flex items-baseline justify-between gap-2">
+              <dl class="divide-y divide-line text-xs sm:text-sm">
+                <div class="py-2.5 flex items-baseline justify-between gap-2">
                   <dt class="text-ink-body">Formulir</dt>
-                  <dd class="font-semibold text-ink-heading tabular-nums">{formatRupiah(feeInfo.registrationFormFee)}</dd>
+                  <dd class="font-semibold text-ink tabular-nums">{formatRupiah(feeInfo.registrationFormFee)}</dd>
                 </div>
-                <div class="py-2 flex items-baseline justify-between gap-2">
+                <div class="py-2.5 flex items-baseline justify-between gap-2">
                   <dt class="text-ink-body">DSP / Uang Pangkal</dt>
-                  <dd class="font-semibold text-ink-heading tabular-nums">{formatRupiah(feeInfo.entranceFee)}</dd>
+                  <dd class="font-semibold text-ink tabular-nums">{formatRupiah(feeInfo.entranceFee)}</dd>
                 </div>
-                <div class="py-2 flex items-baseline justify-between gap-2">
+                <div class="py-2.5 flex items-baseline justify-between gap-2">
                   <dt class="text-ink-body">Seragam &amp; Buku/Keg.</dt>
-                  <dd class="font-semibold text-ink-heading tabular-nums">
+                  <dd class="font-semibold text-ink tabular-nums">
                     {formatRupiah(feeInfo.uniformFee + feeInfo.activityFee)}
                   </dd>
                 </div>
-                <div class="py-2 flex items-baseline justify-between gap-2">
+                <div class="py-2.5 flex items-baseline justify-between gap-2">
                   <dt class="text-ink-body">SPP Bulanan</dt>
-                  <dd class="font-semibold text-accent tabular-nums">{formatRupiah(feeInfo.monthlyTuition)}/bln</dd>
+                  <dd class="font-semibold text-primary tabular-nums">{formatRupiah(feeInfo.monthlyTuition)}/bln</dd>
                 </div>
-                <div class="pt-2.5 flex items-baseline justify-between gap-2">
-                  <dt class="font-heading font-bold text-primary-dark">Total Estimasi Awal</dt>
-                  <dd class="font-heading text-base font-extrabold text-primary-dark tabular-nums">
+                <div class="pt-3 flex items-baseline justify-between gap-2">
+                  <dt class="font-heading text-xs font-bold uppercase tracking-wider text-ink">Total Estimasi Awal</dt>
+                  <dd class="font-editorial text-lg font-bold text-primary tabular-nums">
                     {formatRupiah(feeInfo.totalEstimatedInitial)}
                   </dd>
                 </div>
               </dl>
 
-              <p class="text-xs text-ink-body leading-relaxed bg-surface-alabaster rounded-xl p-3 border border-line-subtle">
+              <p class="text-xs text-ink-body leading-relaxed bg-paper p-3.5 border border-line">
                 {feeInfo.installmentNote}
               </p>
 
               <a
                 href={`/ppdb?unit=${entry.data.unitId}#daftar-ppdb`}
-                class="inline-flex w-full items-center justify-center gap-2 min-h-[48px] rounded-xl bg-gold hover:bg-gold-hover px-4 py-3 text-sm font-bold text-ink-heading shadow-sm transition-colors"
+                class="inline-flex w-full items-center justify-center gap-2 min-h-[48px] bg-crimson hover:bg-crimson-dark px-4 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors"
               >
                 <span>Daftar {feeInfo.shortLabel} Online</span>
                 <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -269,20 +247,20 @@ const otherUnits = SITE_CONFIG.units.filter((u) => u.id !== entry.data.unitId);
           )
         }
 
-        <div class="rounded-2xl bg-white border border-line-subtle p-5 shadow-sm space-y-3">
-          <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-primary-dark">
-            Lihat Unit Pendidikan Lainnya
+        <div class="bg-white border border-line p-5 space-y-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-primary pb-2 border-b border-line">
+            Unit Pendidikan Lainnya
           </h3>
-          <ul class="divide-y divide-line-subtle text-xs sm:text-sm">
+          <ul class="divide-y divide-line text-xs sm:text-sm">
             {
               otherUnits.map((u) => (
-                <li class="py-2 first:pt-0 last:pb-0">
+                <li class="py-2.5 first:pt-0 last:pb-0">
                   <a
                     href={`/unit/${u.slug}`}
-                    class="group flex items-center justify-between gap-2 text-ink-subheading hover:text-primary-dark font-medium"
+                    class="group flex items-center justify-between gap-2 text-ink-sub hover:text-crimson font-medium"
                   >
                     <span>{u.name}</span>
-                    <ArrowRight class="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5 shrink-0" aria-hidden="true" />
+                    <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </li>
               ))

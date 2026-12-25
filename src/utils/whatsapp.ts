@@ -14,9 +14,9 @@ export const GENDER_OPTIONS = [
 ] as const;
 
 export const QURAN_READING_LEVEL_OPTIONS = [
-  'Belum mengenal huruf Hijaiyah (Dari Nol)',
+  'Belum bisa membaca (Dari Nol)',
   'Tahap Iqra / Belajar Membaca',
-  "Sudah Lancar Membaca Al-Qur'an",
+  "Sudah Lancar Membaca Qur'an",
   'Sudah Memiliki Hafalan Juz 30',
 ] as const;
 

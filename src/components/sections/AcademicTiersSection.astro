@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Clock, ShieldCheck } from 'lucide-astro';
+import { ArrowRight, Clock } from 'lucide-astro';
 import { SITE_CONFIG, type UnitId } from '@/data/siteConfig';
 import { PPDB_FEES_BY_UNIT } from '@/data/ppdbData';
 import { formatRupiah } from '@/utils/currency';
@@ -26,143 +26,138 @@ const unitsEntries = (await getCollection('units')).sort(
 const defaultUnitId: UnitId = 'mit';
 ---
 
-<section
-  id="jenjang"
-  class="scroll-mt-20 py-9 lg:py-20 bg-white border-b border-line-subtle"
->
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-5 lg:space-y-8">
-    <div class="text-left lg:text-center space-y-1.5" data-reveal>
-      <div class="inline-flex items-center lg:justify-center gap-2 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
-        <span class="h-px w-4 sm:w-5 bg-gold shrink-0" aria-hidden="true"></span>
-        <span>Lima Unit Terpadu</span>
-        <span class="hidden lg:block h-px w-5 bg-gold shrink-0" aria-hidden="true"></span>
+<!-- Band 3: Tanglin 5-Division Showcase × Exeter 1px Hairline Borderless Split (Warm Paper) -->
+<section id="jenjang" class="scroll-mt-20 py-12 lg:py-20 bg-paper border-b border-line">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-10">
+    <!-- Asymmetric Editorial Section Header (No Centered Pill Badges) -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-line" data-reveal>
+      <div class="space-y-2 max-w-2xl">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
+          Lima Jenjang Pendidikan
+        </p>
+        <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-tight">
+          Satu Kawasan Terpadu dari RA hingga SMK-IT &amp; Pondok Pesantren
+        </h2>
       </div>
-      <h2 class="font-editorial text-xl sm:text-3xl lg:text-4xl font-bold text-primary-dark tracking-tight">
-        Satu Kawasan Pendidikan di Poris Gaga
-      </h2>
-      <p class="hidden lg:block mx-auto max-w-2xl text-sm text-ink-body">
-        Pilih jenjang di bawah ini untuk melihat ringkasan program, atau buka halaman profil lengkap masing-masing unit.
+      <p class="text-xs sm:text-sm text-ink-body max-w-sm leading-relaxed">
+        Kesinambungan pembinaan adab, hafalan Al-Qur'an, dan kurikulum akademik nasional di Poris Gaga, Kota Tangerang.
       </p>
     </div>
 
-    <!-- 1-Row Horizontal App Filter Chips di Mobile + Centered Tabs di Desktop -->
-    <div class="no-scrollbar flex lg:flex-wrap items-center lg:justify-center gap-2 overflow-x-auto lg:overflow-visible -mx-4 px-4 lg:mx-0 lg:px-0 pb-1">
+    <!-- Sharp 0px Architectural Underline Tabs (Fits 5 Tabs Cleanly Inside 360px with Zero Overflow) -->
+    <div class="grid grid-cols-5 sm:flex sm:items-center border-b border-line w-full">
       {
         unitsEntries.map((unit) => {
           const isActive = unit.data.unitId === defaultUnitId;
           const feeInfo = PPDB_FEES_BY_UNIT.find((f) => f.unitId === unit.data.unitId);
+          const mobileShort = unit.data.unitId === 'pesantren' ? 'Pondok' : (feeInfo?.shortLabel ?? unit.data.title);
           return (
             <button
               type="button"
               data-campus-tab={unit.data.unitId}
               aria-pressed={isActive ? 'true' : 'false'}
-              class={`tap-press shrink-0 min-h-[42px] lg:min-h-[44px] rounded-xl px-3.5 lg:px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap border transition-all ${
+              class={`min-h-[46px] px-1 sm:px-6 py-3 text-[10.5px] sm:text-[13px] uppercase tracking-[0.04em] sm:tracking-[0.1em] whitespace-nowrap border-b-2 -mb-px text-center transition-colors ${
                 isActive
-                  ? 'bg-primary-dark text-white border-primary-dark shadow-sm'
-                  : 'bg-surface-alabaster text-ink-subheading border-line-subtle hover:border-primary'
+                  ? 'border-crimson text-primary font-bold bg-white/70'
+                  : 'border-transparent text-ink-muted hover:text-ink font-semibold'
               }`}
             >
-              {feeInfo?.shortLabel ?? unit.data.title}
+              <span class="sm:hidden">{mobileShort}</span>
+              <span class="hidden sm:inline">{feeInfo?.shortLabel ?? unit.data.title}</span>
             </button>
           );
         })
       }
     </div>
 
-    <!-- Unit Showcase Card (Compact App Card di Mobile, 2-Kolom Lapang di Desktop) -->
-    <div class="relative rounded-2xl lg:rounded-3xl bg-surface-alabaster border border-line-subtle p-4 sm:p-7 lg:p-10">
+    <!-- Borderless 12-Col Architectural Unit Split (Sharp 0px Photography + Hairline Rules) -->
+    <div>
       {
         unitsEntries.map((unit) => {
           const isActive = unit.data.unitId === defaultUnitId;
           const unitMeta = SITE_CONFIG.units.find((u) => u.id === unit.data.unitId);
           const feeInfo = PPDB_FEES_BY_UNIT.find((f) => f.unitId === unit.data.unitId);
           const unitPhoto = UNIT_IMAGES[unit.data.unitId];
-          const isLimitedQuota = feeInfo?.quotaStatus === 'Segera Penuh';
 
           return (
             <article
               data-campus-slide={unit.data.unitId}
-              class={isActive ? 'grid grid-cols-12 gap-4 lg:gap-10 items-center' : 'hidden grid grid-cols-12 gap-4 lg:gap-10 items-center'}
+              class={isActive ? 'grid grid-cols-12 gap-6 lg:gap-12 items-start' : 'hidden grid grid-cols-12 gap-6 lg:gap-12 items-start'}
             >
+              <!-- Sharp 0px Full-Edge Photo -->
               <div class="col-span-12 lg:col-span-6">
-                <div class="overflow-hidden rounded-xl lg:rounded-2xl border border-line-subtle bg-white p-1 lg:p-1.5 shadow-sm">
+                <div class="overflow-hidden bg-paper-alt border border-line">
                   <Image
                     src={unitPhoto}
                     alt={`${unit.data.title} — ${SITE_CONFIG.address.subdistrict}, ${SITE_CONFIG.address.city}`}
-                    class="w-full h-auto aspect-[16/9] lg:aspect-[16/10] rounded-lg lg:rounded-xl object-cover"
+                    class="w-full h-auto aspect-[16/10] object-cover"
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
               </div>
 
-              <div class="col-span-12 lg:col-span-6 space-y-3 lg:space-y-4 text-left">
-                <div class="flex flex-wrap items-center justify-between lg:justify-start gap-2">
-                  <span class="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-0.5 font-mono text-[11px] lg:text-xs font-bold text-primary-dark border border-line-subtle">
-                    <ShieldCheck class="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                    {unit.data.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Kemenag' : `NPSN ${unit.data.npsn}`}
+              <!-- Editorial Details Column -->
+              <div class="col-span-12 lg:col-span-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider text-crimson">
+                    {unit.data.npsn === 'Terdaftar Kemenag' ? 'Terdaftar Kemenag RI' : `NPSN ${unit.data.npsn}`}
                   </span>
                   {feeInfo && (
-                    <span
-                      class={`lg:hidden rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                        isLimitedQuota
-                          ? 'bg-status-warningBg text-status-warningText'
-                          : 'bg-status-successBg text-status-successText'
-                      }`}
-                    >
-                      Sisa {feeInfo.quotaRemaining} Kursi
+                    <span class="text-xs font-semibold text-primary">
+                      {feeInfo.quotaStatus} &bull; Sisa {feeInfo.quotaRemaining} Kursi
                     </span>
                   )}
                 </div>
 
-                <div>
-                  <h3 class="font-editorial text-xl sm:text-2xl lg:text-3xl font-bold text-primary-dark tracking-tight leading-snug">
+                <div class="space-y-1.5">
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-ink leading-tight">
                     {unit.data.title}
                   </h3>
-                  <p class="mt-0.5 text-xs lg:text-sm font-semibold text-accent">
-                    {unitMeta?.levelLabel} &bull; {unit.data.tahfidzTarget}
+                  <p class="text-xs sm:text-sm font-semibold text-primary">
+                    {unitMeta?.levelLabel} &mdash; {unit.data.tahfidzTarget}
                   </p>
                 </div>
 
-                <p class="hidden lg:block text-sm text-ink-body leading-relaxed">
+                <p class="text-sm text-ink-body leading-relaxed">
                   {unitMeta?.shortDesc}
                 </p>
 
                 {unitMeta?.highlights && (
-                  <ul class="space-y-1.5 text-xs lg:text-sm text-ink-heading bg-white rounded-xl p-3 lg:p-3.5 border border-line-subtle">
+                  <ul class="border-y border-line divide-y divide-line text-xs sm:text-sm text-ink-sub">
                     {unitMeta.highlights.map((item) => (
-                      <li class="flex items-start gap-2">
-                        <CheckCircle2 class="h-3.5 w-3.5 lg:h-4 lg:w-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                      <li class="py-2.5 flex items-start gap-3">
+                        <span class="mt-1.5 h-1.5 w-1.5 bg-crimson shrink-0" aria-hidden="true"></span>
                         <span class="leading-snug">{item}</span>
                       </li>
                     ))}
                   </ul>
                 )}
 
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <p class="flex items-center gap-1.5 font-semibold text-primary-dark">
-                    <Clock class="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
+                <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-sub">
+                  <span class="inline-flex items-center gap-1.5 font-medium">
+                    <Clock class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
                     <span>{unit.data.studyHours}</span>
-                  </p>
+                  </span>
                   {feeInfo && (
-                    <p class="text-ink-body">
-                      SPP: <strong class="text-primary-dark font-bold">{formatRupiah(feeInfo.monthlyTuition)}/bln</strong>
-                    </p>
+                    <span>
+                      Estimasi SPP: <strong class="font-bold text-ink tabular-nums">{formatRupiah(feeInfo.monthlyTuition)}/bln</strong>
+                    </span>
                   )}
                 </div>
 
-                <div class="grid grid-cols-2 lg:flex lg:flex-wrap items-center gap-2.5 pt-1">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 pt-1">
                   <a
                     href={`/unit/${unit.data.unitId}`}
-                    class="tap-press inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[46px] rounded-xl bg-primary-dark hover:bg-primary px-3.5 lg:px-5 py-2 text-xs lg:text-sm font-bold text-white shadow-sm transition-colors"
+                    class="inline-flex items-center justify-center gap-2 min-h-[46px] bg-primary hover:bg-primary-light px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
                   >
-                    <span>Profil Unit</span>
-                    <ArrowRight class="h-3.5 w-3.5 lg:h-4 lg:w-4 shrink-0" aria-hidden="true" />
+                    <span>Profil Lengkap</span>
+                    <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
 
                   <a
                     href={`/ppdb?unit=${unit.data.unitId}#biaya-ppdb`}
-                    class="tap-press inline-flex items-center justify-center min-h-[44px] lg:min-h-[46px] rounded-xl bg-gold hover:bg-gold-hover px-3.5 lg:px-4 py-2 text-xs lg:text-sm font-bold text-ink-heading shadow-sm transition-colors"
+                    class="inline-flex items-center justify-center min-h-[46px] border border-primary text-primary hover:bg-primary hover:text-white px-5 text-xs font-bold uppercase tracking-[0.12em] transition-colors"
                   >
                     Biaya &amp; Daftar
                   </a>
@@ -172,51 +167,10 @@ const defaultUnitId: UnitId = 'mit';
           );
         })
       }
-
-      <!-- Desktop Carousel Pagination Controls (Tersembunyi di Mobile karena Chip 1-Baris di Atas Sudah Instan) -->
-      <div class="hidden lg:flex mt-6 pt-5 border-t border-line-subtle items-center justify-between gap-4">
-        <button
-          type="button"
-          id="campus-prev"
-          aria-label="Unit pendidikan sebelumnya"
-          class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border border-line-subtle bg-white text-xs font-semibold text-primary-dark hover:bg-surface-sage transition-colors"
-        >
-          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
-          <span>Sebelumnya</span>
-        </button>
-
-        <div class="flex items-center gap-2" role="group" aria-label="Indikator slide unit">
-          {
-            unitsEntries.map((unit) => {
-              const isActive = unit.data.unitId === defaultUnitId;
-              return (
-                <button
-                  type="button"
-                  data-campus-dot={unit.data.unitId}
-                  aria-label={`Tampilkan ${unit.data.title}`}
-                  class={`h-2.5 rounded-full transition-all ${
-                    isActive ? 'w-7 bg-primary-dark' : 'w-2.5 bg-line-muted hover:bg-accent'
-                  }`}
-                />
-              );
-            })
-          }
-        </div>
-
-        <button
-          type="button"
-          id="campus-next"
-          aria-label="Unit pendidikan berikutnya"
-          class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border border-line-subtle bg-white text-xs font-semibold text-primary-dark hover:bg-surface-sage transition-colors"
-        >
-          <span>Berikutnya</span>
-          <ChevronRight class="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
     </div>
 
-    <!-- Bar Ringkas 5 NPSN Resmi (Desktop Only — Menghemat 360px Scroll Redundan di Mobile) -->
-    <div class="hidden lg:grid grid-cols-5 gap-2.5">
+    <!-- Desktop 5-Unit Institutional Directory Strip (Sharp 1px Hairline Grid) -->
+    <div class="hidden lg:grid grid-cols-5 border border-line divide-x divide-line bg-white">
       {
         SITE_CONFIG.units.map((u) => {
           const isCardActive = u.id === defaultUnitId;
@@ -225,14 +179,14 @@ const defaultUnitId: UnitId = 'mit';
               type="button"
               data-campus-tab={u.id}
               data-campus-card={u.id}
-              class={`text-left rounded-xl border px-3.5 py-2.5 transition-colors min-h-[44px] ${
+              class={`text-left px-4 py-3.5 transition-colors border-t-2 ${
                 isCardActive
-                  ? 'bg-surface-sage border-primary-dark shadow-sm'
-                  : 'bg-surface-alabaster hover:bg-surface-sage/70 border-line-subtle'
+                  ? 'border-t-crimson bg-paper'
+                  : 'border-t-transparent bg-white hover:bg-paper/60'
               }`}
             >
-              <p class="font-heading text-xs font-bold text-primary-dark leading-snug">{u.name}</p>
-              <p class="font-mono text-[11px] text-accent font-semibold mt-0.5">
+              <p class="font-heading text-xs font-bold text-ink leading-snug">{u.name}</p>
+              <p class="font-mono text-[11px] text-ink-muted mt-1">
                 {u.npsn === 'Terdaftar Kemenag' ? 'Kemenag RI' : `NPSN ${u.npsn}`}
               </p>
             </button>
@@ -245,16 +199,13 @@ const defaultUnitId: UnitId = 'mit';
 
 <script>
   const unitOrder = ['ra', 'mit', 'smpit', 'smkit', 'pesantren'];
-  let activeCampusId = 'mit';
 
   const campusTabs = document.querySelectorAll<HTMLButtonElement>('[data-campus-tab]');
   const campusCards = document.querySelectorAll<HTMLButtonElement>('[data-campus-card]');
   const campusSlides = document.querySelectorAll<HTMLElement>('[data-campus-slide]');
-  const campusDots = document.querySelectorAll<HTMLButtonElement>('[data-campus-dot]');
 
   const showCampusSlide = (unitId: string) => {
     if (!unitOrder.includes(unitId)) return;
-    activeCampusId = unitId;
 
     campusSlides.forEach((slide) => {
       const match = slide.getAttribute('data-campus-slide') === unitId;
@@ -265,30 +216,21 @@ const defaultUnitId: UnitId = 'mit';
       if (!tab.hasAttribute('aria-pressed')) return;
       const match = tab.getAttribute('data-campus-tab') === unitId;
       tab.setAttribute('aria-pressed', String(match));
-      tab.classList.toggle('bg-primary-dark', match);
-      tab.classList.toggle('text-white', match);
-      tab.classList.toggle('border-primary-dark', match);
-      tab.classList.toggle('bg-surface-alabaster', !match);
-      tab.classList.toggle('text-ink-subheading', !match);
-      tab.classList.toggle('border-line-subtle', !match);
+      tab.classList.toggle('border-crimson', match);
+      tab.classList.toggle('text-primary', match);
+      tab.classList.toggle('font-bold', match);
+      tab.classList.toggle('bg-white/70', match);
+      tab.classList.toggle('border-transparent', !match);
+      tab.classList.toggle('text-ink-muted', !match);
+      tab.classList.toggle('font-semibold', !match);
     });
 
     campusCards.forEach((card) => {
       const match = card.getAttribute('data-campus-card') === unitId;
-      card.classList.toggle('bg-surface-sage', match);
-      card.classList.toggle('border-primary-dark', match);
-      card.classList.toggle('shadow-sm', match);
-      card.classList.toggle('bg-surface-alabaster', !match);
-      card.classList.toggle('hover:bg-surface-sage/70', !match);
-      card.classList.toggle('border-line-subtle', !match);
-    });
-
-    campusDots.forEach((dot) => {
-      const match = dot.getAttribute('data-campus-dot') === unitId;
-      dot.classList.toggle('w-7', match);
-      dot.classList.toggle('bg-primary-dark', match);
-      dot.classList.toggle('w-2.5', !match);
-      dot.classList.toggle('bg-line-muted', !match);
+      card.classList.toggle('border-t-crimson', match);
+      card.classList.toggle('bg-paper', match);
+      card.classList.toggle('border-t-transparent', !match);
+      card.classList.toggle('bg-white', !match);
     });
   };
 
@@ -297,24 +239,5 @@ const defaultUnitId: UnitId = 'mit';
       const id = btn.getAttribute('data-campus-tab');
       if (id) showCampusSlide(id);
     });
-  });
-
-  campusDots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const id = dot.getAttribute('data-campus-dot');
-      if (id) showCampusSlide(id);
-    });
-  });
-
-  document.getElementById('campus-prev')?.addEventListener('click', () => {
-    const idx = unitOrder.indexOf(activeCampusId);
-    const prevIdx = (idx - 1 + unitOrder.length) % unitOrder.length;
-    showCampusSlide(unitOrder[prevIdx]);
-  });
-
-  document.getElementById('campus-next')?.addEventListener('click', () => {
-    const idx = unitOrder.indexOf(activeCampusId);
-    const nextIdx = (idx + 1) % unitOrder.length;
-    showCampusSlide(unitOrder[nextIdx]);
   });
 </script>

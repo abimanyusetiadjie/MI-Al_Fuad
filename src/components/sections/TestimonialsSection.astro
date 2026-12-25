@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { ChevronLeft, ChevronRight, ShieldCheck, UserCheck } from 'lucide-astro';
+import { ChevronLeft, ChevronRight } from 'lucide-astro';
 
 const testimonials = await getCollection('testimonials');
 
@@ -11,107 +11,80 @@ const sortedTestimonials = [...testimonials].sort((a, b) => {
 });
 ---
 
-<section
-  id="testimoni"
-  class="scroll-mt-20 py-9 lg:py-20 bg-white border-b border-line-subtle"
->
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-5 lg:space-y-8">
-    <div class="text-center space-y-1.5" data-reveal>
-      <div class="inline-flex items-center justify-center gap-2 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
-        <span class="h-px w-4 sm:w-5 bg-gold shrink-0" aria-hidden="true"></span>
-        <span>Suara Wali Murid &amp; Komite</span>
-        <span class="h-px w-4 sm:w-5 bg-gold shrink-0" aria-hidden="true"></span>
-      </div>
-      <h2 class="font-editorial text-xl sm:text-3xl lg:text-4xl font-bold text-primary-dark tracking-tight">
-        Kepercayaan Keluarga <span class="whitespace-nowrap">Al-Fuad</span>
-      </h2>
-      <p class="hidden sm:block text-sm lg:text-base text-ink-body">
-        Pengalaman orang tua siswa mengenai bimbingan mengaji &amp; pembinaan akhlak di Poris Gaga
+<!-- Band 7a: Borderless Editorial Pull-Quote (Warm Paper, Zero Card Box, Sharp Square Controls) -->
+<section id="testimoni" class="scroll-mt-20 py-12 lg:py-20 bg-paper border-b border-line">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8" data-reveal>
+    <div class="flex items-center justify-between gap-4 pb-4 border-b border-line">
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
+        Suara Wali Murid &amp; Komite
       </p>
+
+      <div class="flex items-center border border-line divide-x divide-line bg-white shrink-0">
+        <button
+          type="button"
+          id="testimonial-prev"
+          aria-label="Testimoni sebelumnya"
+          class="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-paper-alt transition-colors"
+        >
+          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          id="testimonial-next"
+          aria-label="Testimoni berikutnya"
+          class="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-paper-alt transition-colors"
+        >
+          <ChevronRight class="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
     </div>
 
-    <div class="mx-auto max-w-3xl relative">
-      <div class="rounded-2xl lg:rounded-3xl bg-surface-alabaster border border-line-subtle p-5 sm:p-10 text-center shadow-sm">
-        {
-          sortedTestimonials.map((item, idx) => {
-            const isCommunity = item.data.unitRelated === 'Yayasan';
-            return (
-              <article
-                data-testimonial-slide={idx}
-                class={idx === 0 ? 'space-y-3.5 lg:space-y-5' : 'hidden space-y-3.5 lg:space-y-5'}
-              >
-                <div class="flex flex-col items-center gap-2">
-                  <span
-                    class={`flex h-11 w-11 lg:h-12 lg:w-12 items-center justify-center rounded-full shadow-sm ${
-                      isCommunity
-                        ? 'bg-gold text-ink-heading'
-                        : 'bg-primary-dark text-gold-light'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    {isCommunity ? (
-                      <ShieldCheck class="h-5 w-5 lg:h-6 lg:w-6" />
-                    ) : (
-                      <UserCheck class="h-5 w-5 lg:h-6 lg:w-6" />
-                    )}
-                  </span>
+    <div>
+      {
+        sortedTestimonials.map((item, idx) => {
+          const isCommunity = item.data.unitRelated === 'Yayasan';
+          return (
+            <article
+              data-testimonial-slide={idx}
+              class={idx === 0 ? 'space-y-6' : 'hidden space-y-6'}
+            >
+              <blockquote class="font-editorial text-xl sm:text-2xl lg:text-[1.75rem] italic text-ink leading-[1.6]">
+                “{item.data.quote}”
+              </blockquote>
 
-                  <div>
-                    <p class="font-heading text-sm sm:text-base font-bold text-primary-dark">
-                      {item.data.authorName}
-                    </p>
-                    <p class="text-[11.5px] sm:text-sm font-medium text-accent">
-                      {item.data.authorRole}
-                    </p>
-                    <span class="mt-1.5 inline-block rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-semibold text-primary-dark border border-line-subtle">
-                      {isCommunity ? 'Komite & Tokoh Poris Gaga' : `Wali Murid Unit ${item.data.unitRelated}`}
-                    </span>
-                  </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line">
+                <div>
+                  <p class="font-heading text-sm sm:text-base font-bold text-primary">
+                    {item.data.authorName}
+                  </p>
+                  <p class="text-xs text-ink-muted">
+                    {item.data.authorRole}
+                  </p>
                 </div>
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-crimson">
+                  {isCommunity ? 'Komite & Tokoh' : `Unit ${item.data.unitRelated}`}
+                </span>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
 
-                <blockquote class="mx-auto max-w-xl font-editorial text-xs sm:text-base italic text-ink-subheading leading-relaxed">
-                  “{item.data.quote}”
-                </blockquote>
-              </article>
-            );
-          })
-        }
-
-        <div class="mt-5 pt-4 border-t border-line-subtle flex items-center justify-between gap-2 sm:gap-4">
+    <!-- Sharp Linear Step Indicators -->
+    <div class="flex items-center gap-2" role="group" aria-label="Pilih testimoni">
+      {
+        sortedTestimonials.map((item, idx) => (
           <button
             type="button"
-            id="testimonial-prev"
-            aria-label="Testimoni sebelumnya"
-            class="tap-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white border border-line-subtle text-primary-dark hover:bg-surface-sage transition-colors"
-          >
-            <ChevronLeft class="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          <div class="flex items-center gap-2" role="group" aria-label="Pilih testimoni">
-            {
-              sortedTestimonials.map((item, idx) => (
-                <button
-                  type="button"
-                  data-testimonial-dot={idx}
-                  aria-label={`Testimoni ${item.data.authorName}`}
-                  class={`h-2.5 rounded-full transition-all ${
-                    idx === 0 ? 'w-6 bg-primary-dark' : 'w-2.5 bg-line-muted hover:bg-accent'
-                  }`}
-                />
-              ))
-            }
-          </div>
-
-          <button
-            type="button"
-            id="testimonial-next"
-            aria-label="Testimoni berikutnya"
-            class="tap-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white border border-line-subtle text-primary-dark hover:bg-surface-sage transition-colors"
-          >
-            <ChevronRight class="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
+            data-testimonial-dot={idx}
+            aria-label={`Testimoni ${item.data.authorName}`}
+            class={`h-1 transition-all ${
+              idx === 0 ? 'w-10 bg-crimson' : 'w-4 bg-line-strong hover:bg-primary'
+            }`}
+          />
+        ))
+      }
     </div>
   </div>
 </section>
@@ -128,10 +101,10 @@ const sortedTestimonials = [...testimonials].sort((a, b) => {
     slides.forEach((s, i) => s.classList.toggle('hidden', i !== current));
     dots.forEach((d, i) => {
       const active = i === current;
-      d.classList.toggle('w-6', active);
-      d.classList.toggle('bg-primary-dark', active);
-      d.classList.toggle('w-2.5', !active);
-      d.classList.toggle('bg-line-muted', !active);
+      d.classList.toggle('w-10', active);
+      d.classList.toggle('bg-crimson', active);
+      d.classList.toggle('w-4', !active);
+      d.classList.toggle('bg-line-strong', !active);
     });
   };
 

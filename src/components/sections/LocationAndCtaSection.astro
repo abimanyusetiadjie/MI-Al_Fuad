@@ -1,130 +1,114 @@
 ---
-import { ArrowRight, ChevronDown, Clock, Download, MapPin, Navigation } from 'lucide-astro';
+import { ArrowRight, Clock, Download, MapPin, Navigation } from 'lucide-astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { PPDB_ACADEMIC_YEAR } from '@/data/ppdbData';
 ---
 
-<!-- Lokasi Kampus Interaktif + Ajakan PPDB (Ringkas 1-Kartu di Mobile, 2-Kolom di Desktop) -->
-<section
-  id="lokasi"
-  class="scroll-mt-20 py-9 lg:py-20 bg-surface-alabaster bg-islamic-pattern"
->
+<!-- Band 7b: Architectural Campus Visit & Admissions Inquiry Split (Pure White + Deep Pine) -->
+<section id="lokasi" class="scroll-mt-20 py-12 lg:py-20 bg-white">
   <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-12 gap-5 lg:gap-8 items-stretch">
-      <!-- Kiri (7 Kolom): Peta Interaktif Lazy-Load + Patokan Akses -->
-      <div class="col-span-12 lg:col-span-7 rounded-2xl lg:rounded-3xl bg-white border border-line-subtle p-4 sm:p-7 shadow-sm flex flex-col justify-between gap-4 lg:gap-5" data-reveal>
-        <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
-            <span class="h-px w-4 sm:w-5 bg-gold shrink-0" aria-hidden="true"></span>
-            <span>Lokasi &amp; Akses Kampus</span>
-          </div>
-          <h2 class="font-editorial text-xl sm:text-3xl font-bold text-primary-dark">
-            Kunjungi Kampus YPI Al-Fuad
+    <div class="grid grid-cols-12 gap-8 lg:gap-10 items-stretch">
+      <!-- Left (7 Cols): Campus Location & Lazy-Loaded Map -->
+      <div class="col-span-12 lg:col-span-7 flex flex-col justify-between gap-5" data-reveal>
+        <div class="space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
+            Kunjungi Kampus
+          </p>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">
+            Lokasi Kawasan YPI Al-Fuad Poris Gaga
           </h2>
           <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
             {SITE_CONFIG.address.fullAddress}
           </p>
         </div>
 
-        <!-- Lazy-Loaded Interactive Map Container -->
+        <!-- Sharp 0px Lazy-Loaded Interactive Map Container -->
         <div
           id="campus-map-container"
           data-embed-url={SITE_CONFIG.address.googleMapsEmbedUrl}
-          class="relative overflow-hidden rounded-2xl border border-line-subtle bg-surface-sage min-h-[155px] lg:min-h-[240px] flex flex-col items-center justify-center p-4 lg:p-6 text-center gap-2.5 lg:gap-3"
+          class="relative overflow-hidden border border-line bg-paper min-h-[190px] lg:min-h-[240px] flex flex-col items-center justify-center p-6 text-center gap-3"
         >
-          <span class="inline-flex h-10 w-10 lg:h-12 lg:w-12 items-center justify-center rounded-full bg-primary-dark text-gold shadow-sm" aria-hidden="true">
-            <MapPin class="h-5 w-5 lg:h-6 lg:w-6" />
-          </span>
-          <p class="font-heading text-xs sm:text-sm font-bold text-primary-dark">
-            Peta Google Maps — Poris Gaga, Batuceper
+          <MapPin class="h-6 w-6 text-crimson" aria-hidden="true" />
+          <p class="font-heading text-sm font-bold text-ink">
+            Peta Interaktif Google Maps &mdash; Poris Gaga, Batuceper
           </p>
-          <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <button
               type="button"
               id="load-campus-map-btn"
-              class="tap-press inline-flex items-center gap-1.5 min-h-[42px] lg:min-h-[44px] rounded-xl bg-primary-dark hover:bg-primary px-3.5 lg:px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors"
+              class="inline-flex items-center gap-2 min-h-[44px] bg-primary hover:bg-primary-light px-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
             >
-              <MapPin class="h-3.5 w-3.5 lg:h-4 lg:w-4 text-gold shrink-0" aria-hidden="true" />
+              <MapPin class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Tampilkan Peta</span>
             </button>
             <a
               href={SITE_CONFIG.address.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="tap-press inline-flex items-center gap-1.5 min-h-[42px] lg:min-h-[44px] rounded-xl bg-white hover:bg-surface-alabaster border border-line-subtle px-3.5 lg:px-4 py-2 text-xs sm:text-sm font-semibold text-primary-dark transition-colors"
+              class="inline-flex items-center gap-2 min-h-[44px] border border-primary text-primary hover:bg-primary hover:text-white px-4 text-xs font-bold uppercase tracking-[0.12em] transition-colors"
             >
-              <Navigation class="h-3.5 w-3.5 lg:h-4 lg:w-4 text-accent shrink-0" aria-hidden="true" />
-              <span>Rute Maps</span>
+              <Navigation class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Buka Google Maps</span>
             </a>
           </div>
         </div>
 
-        <!-- Mobile Collapsible Patokan Akses (Desktop Selalu Terbuka 3-Kolom) -->
-        <details class="lg:hidden group rounded-xl bg-surface-alabaster border border-line-subtle px-3.5 py-2.5">
-          <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-bold text-primary-dark [&::-webkit-details-marker]:hidden">
-            <span>Patokan Akses (Stasiun Poris / Cipondoh)</span>
-            <ChevronDown class="h-4 w-4 text-accent transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <ul class="mt-2 pt-2 border-t border-line-subtle space-y-1.5 text-[11.5px] text-ink-subheading">
-            {SITE_CONFIG.address.landmarks.map((l) => <li>&bull; {l}</li>)}
-          </ul>
-        </details>
-
-        <ul class="hidden lg:grid grid-cols-3 gap-2.5 text-xs text-ink-subheading">
+        <ul class="border-y border-line divide-y divide-line text-xs text-ink-sub">
           {
             SITE_CONFIG.address.landmarks.map((landmark) => (
-              <li class="rounded-xl bg-surface-alabaster border border-line-subtle px-3.5 py-2.5 leading-snug">
-                {landmark}
+              <li class="py-2.5 flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 bg-crimson shrink-0" aria-hidden="true"></span>
+                <span>{landmark}</span>
               </li>
             ))
           }
         </ul>
       </div>
 
-      <!-- Kanan (5 Kolom): Kartu Pendaftaran PPDB & Unduh Brosur Resmi -->
+      <!-- Right (5 Cols): Deep Pine Institutional Admissions Panel (Sharp 0px) -->
       <div
-        class="col-span-12 lg:col-span-5 rounded-2xl lg:rounded-3xl bg-white border border-line-subtle border-t-4 border-t-primary-dark p-5 sm:p-8 shadow-sm flex flex-col justify-between gap-4 lg:gap-6"
+        class="col-span-12 lg:col-span-5 bg-primary text-white border-t-4 border-crimson p-6 sm:p-9 flex flex-col justify-between gap-7"
         data-reveal
-        data-reveal-delay="80"
+        data-reveal-delay="60"
       >
-        <div class="space-y-2.5 lg:space-y-3">
-          <span class="inline-block rounded-full bg-gold-light px-3 py-0.5 text-[11px] font-bold text-gold-text border border-gold/30">
-            PPDB Tahun Ajaran {PPDB_ACADEMIC_YEAR}
-          </span>
-          <h3 class="font-editorial text-xl sm:text-2xl lg:text-3xl font-bold text-primary-dark leading-tight">
-            Siap Menjadwalkan Survei &amp; Pendaftaran Ananda?
+        <div class="space-y-4">
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson-light">
+            Penerimaan Peserta Didik Baru &bull; TA {PPDB_ACADEMIC_YEAR}
+          </p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-white leading-tight">
+            Jadwalkan Survei Kampus &amp; Pendaftaran Ananda
           </h3>
-          <p class="hidden sm:block text-xs sm:text-sm text-ink-body leading-relaxed">
-            Lihat rincian transparan biaya masuk seluruh 5 unit, potongan Gelombang Inden hingga Rp 500.000, opsi angsuran 3x, serta isi formulir pendaftaran instan ke WhatsApp Panitia.
+          <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+            Pelajari rincian biaya transparan seluruh 5 unit, potongan Gelombang Inden s/d Rp 500.000, opsi cicilan DSP 3x, serta ajukan pendaftaran cepat ke Panitia PPDB.
           </p>
 
-          <div class="rounded-xl lg:rounded-2xl bg-surface-alabaster border border-line-subtle p-3.5 lg:p-4 space-y-1 text-xs text-ink-subheading">
-            <p class="font-heading font-bold text-primary-dark flex items-center gap-2">
-              <Clock class="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
+          <div class="border-t border-white/15 pt-4 space-y-1.5 text-xs text-white/85">
+            <p class="inline-flex items-center gap-2 font-semibold text-white">
+              <Clock class="h-3.5 w-3.5 text-crimson-light shrink-0" aria-hidden="true" />
               <span>{SITE_CONFIG.contact.operatingHours}</span>
             </p>
-            <p class="font-semibold text-primary-dark">
-              WA: {SITE_CONFIG.contact.whatsappDisplay} &bull; Telp: {SITE_CONFIG.contact.phoneOffice1}
+            <p>
+              WA Panitia: <strong class="text-white">{SITE_CONFIG.contact.whatsappDisplay}</strong> &bull; Telp: {SITE_CONFIG.contact.phoneOffice1}
             </p>
           </div>
         </div>
 
-        <div class="space-y-2">
+        <div class="space-y-2.5">
           <a
             href="/ppdb#daftar-ppdb"
-            class="tap-press inline-flex w-full items-center justify-center gap-2 min-h-[46px] lg:min-h-[48px] rounded-xl bg-gold hover:bg-gold-hover px-5 py-2.5 text-xs sm:text-sm font-bold text-ink-heading shadow-sm transition-colors"
+            class="inline-flex w-full items-center justify-center gap-2 min-h-[48px] bg-crimson hover:bg-crimson-dark px-5 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors"
           >
-            <span>Buka Portal Biaya &amp; PPDB</span>
+            <span>Buka Portal Biaya &amp; Formulir PPDB</span>
             <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
 
           <a
             href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf"
             download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf"
-            class="tap-press inline-flex w-full items-center justify-center gap-2 min-h-[44px] rounded-xl bg-surface-alabaster hover:bg-surface-sage border border-line-subtle px-5 py-2 text-xs sm:text-sm font-semibold text-primary-dark transition-colors"
+            class="inline-flex w-full items-center justify-center gap-2 min-h-[46px] border border-white/30 hover:bg-white/10 px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
           >
-            <Download class="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
-            <span>Unduh Brosur TA {PPDB_ACADEMIC_YEAR} (PDF)</span>
+            <Download class="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Unduh Brosur Resmi (PDF)</span>
           </a>
         </div>
       </div>
@@ -147,7 +131,7 @@ import { PPDB_ACADEMIC_YEAR } from '@/data/ppdbData';
       iframe.className = 'w-full h-[240px] sm:h-[280px] border-0';
       iframe.loading = 'lazy';
       iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      container.className = 'relative overflow-hidden rounded-2xl border border-line-subtle bg-surface-sage';
+      container.className = 'relative overflow-hidden border border-line bg-paper';
       container.innerHTML = '';
       container.appendChild(iframe);
     });

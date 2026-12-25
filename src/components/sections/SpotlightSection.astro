@@ -18,49 +18,49 @@ const spotlightItems: readonly SpotlightItem[] = [
     image: wisudaImg,
     alt: 'Wisuda Tahfidz Akbar siswa-siswi MI TPI & YPI Al-Fuad Poris Gaga',
     caption: 'Wisuda Tahfidz Juz 30 Akbar',
-    subcaption: 'Uji publik & apresiasi hafalan tahunan',
+    subcaption: 'Uji publik tasmi’ & apresiasi hafalan tahunan',
   },
   {
     image: masjidImg,
     alt: "Masjid Jami' At-Taqwa tempat sholat berjamaah dan setoran hafalan",
     caption: "Halaqah Masjid Jami' At-Taqwa",
-    subcaption: 'Sholat Dhuha, Dzuhur & setoran ziyadah',
+    subcaption: 'Sholat Dhuha, Dzuhur & setoran ziyadah harian',
   },
   {
     image: kelasImg,
     alt: 'Ruang kelas kondusif dan terang di MI TPI Al-Fuad Poris Gaga',
     caption: 'Ruang Belajar Ramah Anak',
-    subcaption: 'Suasana kelas kondusif untuk RA & MI TPI',
+    subcaption: 'Lingkungan kelas kondusif bagi siswa RA & MI TPI',
   },
   {
     image: labImg,
     alt: 'Praktikum komputer siswa SMK-IT dan SMP-IT Al-Fuad',
-    caption: 'Praktikum IT & Kejuruan',
-    subcaption: 'Literasi digital SMP-IT & vokasi SMK-IT',
+    caption: 'Laboratorium IT & Kejuruan',
+    subcaption: 'Praktikum literasi digital SMP-IT & vokasi SMK-IT',
   },
 ] as const;
 ---
 
-<!-- Galeri Lingkungan Kampus (Horizontal Snap Rail di Mobile + 4-Kolom Desktop) -->
-<section class="py-8 lg:py-16 bg-white border-b border-line-subtle">
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-4 lg:space-y-6">
-    <div class="flex items-end justify-between gap-3" data-reveal>
-      <div class="space-y-1">
-        <div class="inline-flex items-center gap-2 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
-          <span class="h-px w-4 sm:w-5 bg-gold shrink-0" aria-hidden="true"></span>
-          <span>Suasana Kampus</span>
-        </div>
-        <h2 class="font-editorial text-xl sm:text-3xl font-bold text-primary-dark tracking-tight">
-          Sorotan Kegiatan &amp; Fasilitas
+<!-- Band 5: Sharp 0px Editorial Monograph Photo Strip (Captions Cleanly Below Photos on Warm Paper) -->
+<section id="suasana-kampus" class="scroll-mt-20 py-12 lg:py-16 bg-paper border-b border-line">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="flex items-end justify-between gap-4 pb-4 border-b border-line" data-reveal>
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
+          Kehidupan Kampus
+        </p>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">
+          Sorotan Kegiatan &amp; Fasilitas Sekolah
         </h2>
       </div>
 
-      <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+      <!-- Sharp 0px Square Arrows on Mobile -->
+      <div class="flex lg:hidden items-center border border-line divide-x divide-line bg-white shrink-0">
         <button
           type="button"
           id="spotlight-prev"
           aria-label="Geser galeri ke kiri"
-          class="tap-press inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-subtle bg-surface-alabaster text-primary-dark hover:bg-surface-sage transition-colors"
+          class="inline-flex h-10 w-10 items-center justify-center text-ink hover:bg-paper-alt transition-colors"
         >
           <ChevronLeft class="h-4 w-4" aria-hidden="true" />
         </button>
@@ -68,7 +68,7 @@ const spotlightItems: readonly SpotlightItem[] = [
           type="button"
           id="spotlight-next"
           aria-label="Geser galeri ke kanan"
-          class="tap-press inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-subtle bg-surface-alabaster text-primary-dark hover:bg-surface-sage transition-colors"
+          class="inline-flex h-10 w-10 items-center justify-center text-ink hover:bg-paper-alt transition-colors"
         >
           <ChevronRight class="h-4 w-4" aria-hidden="true" />
         </button>
@@ -77,23 +77,25 @@ const spotlightItems: readonly SpotlightItem[] = [
 
     <div
       id="spotlight-track"
-      class="no-scrollbar flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-pl-4 gap-3 lg:gap-4 -mx-4 px-4 lg:mx-0 lg:px-0 pb-1 lg:pb-0 scroll-smooth"
+      class="no-scrollbar flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 lg:gap-5 pb-1 lg:pb-0 scroll-smooth"
     >
       {
         spotlightItems.map((item) => (
-          <figure class="group shrink-0 w-[78%] sm:w-[46%] lg:w-auto snap-start overflow-hidden rounded-2xl border border-line-subtle bg-surface-sage relative aspect-[4/3]">
-            <Image
-              src={item.image}
-              alt={item.alt}
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-3.5 lg:p-4">
-              <span class="block font-heading text-xs sm:text-sm font-bold text-white leading-snug">
+          <figure class="group shrink-0 w-[80%] sm:w-[46%] lg:w-auto snap-start space-y-3">
+            <div class="overflow-hidden border border-line bg-paper-alt aspect-[4/3]">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="space-y-0.5 pt-0.5">
+              <span class="block font-heading text-sm font-bold text-ink leading-snug">
                 {item.caption}
               </span>
-              <span class="block text-[10.5px] lg:text-[11px] text-emerald-100/85 mt-0.5">
+              <span class="block text-xs text-ink-muted leading-snug">
                 {item.subcaption}
               </span>
             </figcaption>
