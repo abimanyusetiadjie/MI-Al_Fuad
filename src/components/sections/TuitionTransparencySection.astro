@@ -17,8 +17,8 @@ const defaultActiveUnitId: UnitId = 'mit';
 ---
 
 <!-- Sharp Architectural Tuition Transparency Table (Zero Rupiah Clipping on 360px Mobile) -->
-<section id="biaya-ppdb" class="scroll-mt-20 py-12 lg:py-16 bg-white border-b border-line">
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-8">
+<section id="biaya-ppdb" class="scroll-mt-20 py-9 sm:py-12 lg:py-16 bg-white border-b border-line">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-6 lg:space-y-8">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-line">
       <div class="space-y-1.5">
         <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
@@ -150,34 +150,34 @@ const defaultActiveUnitId: UnitId = 'mit';
               </dl>
             </div>
 
-            <!-- Right (5 Cols): Solid Deep Pine Quota & Financial Aid Panel -->
-            <div class="col-span-12 lg:col-span-5 bg-primary text-white border-t-4 border-crimson p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <!-- Right (5 Cols): Luminous Emerald Quota & Financial Aid Panel -->
+            <div class="col-span-12 lg:col-span-5 bg-noor-emerald text-white border-t-4 border-crimson p-5 sm:p-8 flex flex-col justify-between gap-6">
               <div class="space-y-5">
                 <div class="space-y-2">
                   <div class="flex items-center justify-between text-xs font-semibold">
-                    <span class="uppercase tracking-wider text-white/75">Keterisian Kuota</span>
+                    <span class="uppercase tracking-wider text-emerald-100/90">Keterisian Kuota</span>
                     <span class="font-mono text-white">{unit.quotaFilled} / {unit.quotaTotal} Siswa</span>
                   </div>
-                  <div class="h-1.5 w-full bg-white/15 overflow-hidden">
-                    <div class="h-full bg-crimson" style={`width: ${quotaPercent}%`} />
+                  <div class="h-2 w-full bg-white/20 overflow-hidden">
+                    <div class="h-full bg-emerald-300" style={`width: ${quotaPercent}%`} />
                   </div>
                 </div>
 
-                <p class="font-editorial text-sm text-white/90 leading-relaxed">
+                <p class="font-editorial text-sm text-white/95 leading-relaxed">
                   {unit.installmentNote}
                 </p>
 
-                <ul class="border-t border-white/15 pt-4 space-y-2 text-xs text-white/85">
+                <ul class="border-t border-white/20 pt-4 space-y-2 text-xs text-white/90">
                   <li class="flex items-start gap-2.5">
-                    <span class="mt-1.5 h-1.5 w-1.5 bg-crimson-light shrink-0" aria-hidden="true"></span>
+                    <span class="mt-1.5 h-1.5 w-1.5 bg-emerald-200 shrink-0" aria-hidden="true"></span>
                     <span>Angsuran DSP / Uang Pangkal hingga 3x tanpa bunga</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="mt-1.5 h-1.5 w-1.5 bg-crimson-light shrink-0" aria-hidden="true"></span>
+                    <span class="mt-1.5 h-1.5 w-1.5 bg-emerald-200 shrink-0" aria-hidden="true"></span>
                     <span>Potongan Gelombang Inden s/d Rp 500.000</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="mt-1.5 h-1.5 w-1.5 bg-crimson-light shrink-0" aria-hidden="true"></span>
+                    <span class="mt-1.5 h-1.5 w-1.5 bg-emerald-200 shrink-0" aria-hidden="true"></span>
                     <span>Keringanan alumni MI TPI, saudara kandung &amp; yatim</span>
                   </li>
                 </ul>
@@ -196,7 +196,7 @@ const defaultActiveUnitId: UnitId = 'mit';
                 <a
                   href="/brosur/rincian-biaya-ypi-alfuad.pdf"
                   download={`Rincian-Biaya-${unit.shortLabel}-Al-Fuad-2027.pdf`}
-                  class="inline-flex w-full items-center justify-center gap-2 min-h-[44px] border border-white/30 hover:bg-white/10 px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
+                  class="inline-flex w-full items-center justify-center gap-2 min-h-[46px] border border-white/35 hover:bg-white/10 px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
                 >
                   <Download class="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Simpan Tabel Biaya PDF</span>

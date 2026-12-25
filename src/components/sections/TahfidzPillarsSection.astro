@@ -30,30 +30,36 @@ const pillars = [
 ---
 
 <!-- Band 4: Phillips Exeter "Go Figure" Hairline Band + Editorial Pillars & Daily Prospectus Schedule -->
-<section id="program-tahfidz" class="scroll-mt-20 py-12 lg:py-20 bg-white border-b border-line">
+<section id="program-tahfidz" class="scroll-mt-20 py-9 sm:py-12 lg:py-20 bg-white border-b border-line">
   <span id="rutinitas" class="scroll-mt-20 sr-only" aria-hidden="true"></span>
 
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16">
-    <!-- Exeter "Go Figure" 4-Metric Hairline Strip (Zero Card Boxes, Zero Icons) -->
-    <div class="space-y-5" data-reveal>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-9 lg:space-y-16">
+    <!-- Exeter "Go Figure" 4-Metric Hairline Strip (Crisp 2x2 Mobile Grid + 1x4 Desktop Grid) -->
+    <div class="space-y-4 sm:space-y-5" data-reveal>
       <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
         Angka &amp; Rekam Jejak YPI Al-Fuad
       </p>
-      <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-line divide-y sm:divide-y-0 lg:divide-x divide-line">
+      <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-line">
         {
           figures.map((fig, idx) => (
-            <div class={`py-5 lg:py-7 ${idx % 2 === 1 ? 'pl-4 sm:pl-6 lg:px-7' : 'pr-4 sm:pr-6 lg:px-7'} lg:first:pl-0 lg:last:pr-0`}>
+            <div
+              class={`py-4 sm:py-5 lg:py-7 ${
+                idx < 2 ? 'border-b border-line lg:border-b-0' : ''
+              } ${
+                idx % 2 === 0 ? 'pr-4 sm:pr-6 border-r border-line' : 'pl-4 sm:pl-6'
+              } lg:px-7 lg:border-r lg:border-line lg:first:pl-0 lg:last:pr-0 lg:last:border-r-0`}
+            >
               <p
-                class="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-primary leading-none tabular-nums"
+                class="font-editorial text-[1.7rem] sm:text-4xl lg:text-[2.75rem] font-bold text-primary leading-none tabular-nums"
                 data-counter-target={'target' in fig ? fig.target : undefined}
                 data-counter-suffix={'suffix' in fig ? fig.suffix : undefined}
               >
                 {fig.value}
               </p>
-              <p class="mt-2 text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-ink">
+              <p class="mt-2 text-[11.5px] sm:text-sm font-bold uppercase tracking-[0.07em] text-ink">
                 {fig.label}
               </p>
-              <p class="mt-1 text-xs text-ink-muted leading-snug">
+              <p class="mt-1 text-[11.5px] sm:text-xs text-ink-muted leading-snug">
                 {fig.note}
               </p>
             </div>
@@ -63,7 +69,7 @@ const pillars = [
     </div>
 
     <!-- 2-Column Editorial Split: Keunggulan Pembinaan (Left) + Rutinitas Harian MI TPI (Right) -->
-    <div class="grid grid-cols-12 gap-10 lg:gap-12 items-start">
+    <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
       <!-- Left (6 Cols): Ruled Editorial List + Arabic Hadits -->
       <div class="col-span-12 lg:col-span-6 space-y-6" data-reveal>
         <div class="space-y-2">

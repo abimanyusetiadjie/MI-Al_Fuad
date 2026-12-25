@@ -12,8 +12,8 @@ const sortedTestimonials = [...testimonials].sort((a, b) => {
 ---
 
 <!-- Band 7a: Borderless Editorial Pull-Quote (Warm Paper, Zero Card Box, Sharp Square Controls) -->
-<section id="testimoni" class="scroll-mt-20 py-12 lg:py-20 bg-paper border-b border-line">
-  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8" data-reveal>
+<section id="testimoni" class="scroll-mt-20 py-9 sm:py-12 lg:py-20 bg-paper border-b border-line">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6 lg:space-y-8" data-reveal>
     <div class="flex items-center justify-between gap-4 pb-4 border-b border-line">
       <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-crimson">
         Suara Wali Murid &amp; Komite
@@ -48,7 +48,7 @@ const sortedTestimonials = [...testimonials].sort((a, b) => {
               data-testimonial-slide={idx}
               class={idx === 0 ? 'space-y-6' : 'hidden space-y-6'}
             >
-              <blockquote class="font-editorial text-xl sm:text-2xl lg:text-[1.75rem] italic text-ink leading-[1.6]">
+              <blockquote class="font-editorial text-lg sm:text-2xl lg:text-[1.75rem] italic text-ink leading-[1.6]">
                 “{item.data.quote}”
               </blockquote>
 
@@ -71,18 +71,23 @@ const sortedTestimonials = [...testimonials].sort((a, b) => {
       }
     </div>
 
-    <!-- Sharp Linear Step Indicators -->
-    <div class="flex items-center gap-2" role="group" aria-label="Pilih testimoni">
+    <!-- Sharp Linear Step Indicators (44px Touch Height for Mobile Thumbs) -->
+    <div class="flex items-center gap-1" role="group" aria-label="Pilih testimoni">
       {
         sortedTestimonials.map((item, idx) => (
           <button
             type="button"
             data-testimonial-dot={idx}
             aria-label={`Testimoni ${item.data.authorName}`}
-            class={`h-1 transition-all ${
-              idx === 0 ? 'w-10 bg-crimson' : 'w-4 bg-line-strong hover:bg-primary'
-            }`}
-          />
+            class="inline-flex items-center py-4 px-1"
+          >
+            <span
+              data-testimonial-bar={idx}
+              class={`block h-1 transition-all ${
+                idx === 0 ? 'w-10 bg-crimson' : 'w-5 bg-line-strong hover:bg-primary'
+              }`}
+            />
+          </button>
         ))
       }
     </div>
@@ -92,6 +97,7 @@ const sortedTestimonials = [...testimonials].sort((a, b) => {
 <script>
   const slides = document.querySelectorAll<HTMLElement>('[data-testimonial-slide]');
   const dots = document.querySelectorAll<HTMLButtonElement>('[data-testimonial-dot]');
+  const bars = document.querySelectorAll<HTMLElement>('[data-testimonial-bar]');
   const total = slides.length;
   let current = 0;
 
@@ -99,12 +105,12 @@ const sortedTestimonials = [...testimonials].sort((a, b) => {
     if (total === 0) return;
     current = (idx + total) % total;
     slides.forEach((s, i) => s.classList.toggle('hidden', i !== current));
-    dots.forEach((d, i) => {
+    bars.forEach((bar, i) => {
       const active = i === current;
-      d.classList.toggle('w-10', active);
-      d.classList.toggle('bg-crimson', active);
-      d.classList.toggle('w-4', !active);
-      d.classList.toggle('bg-line-strong', !active);
+      bar.classList.toggle('w-10', active);
+      bar.classList.toggle('bg-crimson', active);
+      bar.classList.toggle('w-5', !active);
+      bar.classList.toggle('bg-line-strong', !active);
     });
   };
 

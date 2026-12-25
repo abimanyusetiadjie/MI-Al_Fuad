@@ -2,6 +2,7 @@
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronDown,
   Copy,
   MessageCircle,
   Minus,
@@ -35,10 +36,10 @@ const faqJsonLd = {
 };
 ---
 
-<!-- Sharp 0px Architectural FAQ + Precision 48px PPDB Form (Warm Paper Canvas) -->
-<section id="daftar-ppdb" class="scroll-mt-20 py-12 lg:py-16 bg-paper border-b border-line">
+<!-- Sharp 0px Architectural FAQ + Precision 48px iOS/Android-Safe PPDB Form (Warm Paper Canvas) -->
+<section id="daftar-ppdb" class="scroll-mt-20 py-9 sm:py-12 lg:py-16 bg-paper border-b border-line">
   <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-12 items-start gap-y-10 lg:gap-x-10">
+    <div class="grid grid-cols-12 items-start gap-y-8 lg:gap-x-10">
       <!-- Left (6 Cols): Clean Hairline FAQ Accordion -->
       <div id="faq" class="scroll-mt-20 col-span-12 lg:col-span-6 space-y-6">
         <div class="space-y-1.5 pb-4 border-b border-line">
@@ -103,18 +104,18 @@ const faqJsonLd = {
         </details>
 
         <!-- Direct Secretariat Contact Strip -->
-        <div class="bg-primary text-white p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="bg-noor-emerald text-white p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-crimson-light">
+            <p class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-emerald-200">
               Sekretariat PPDB Poris Gaga
             </p>
-            <p class="text-xs text-white/80 mt-0.5">{SITE_CONFIG.contact.operatingHours}</p>
+            <p class="text-xs text-white/90 mt-0.5">{SITE_CONFIG.contact.operatingHours}</p>
           </div>
           <a
             href={fallbackQuickWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 min-h-[44px] bg-crimson hover:bg-crimson-dark px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors"
+            class="inline-flex items-center gap-2 min-h-[46px] bg-crimson hover:bg-crimson-dark px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors"
           >
             <Phone class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{SITE_CONFIG.contact.whatsappDisplay}</span>
@@ -204,8 +205,9 @@ const faqJsonLd = {
               type="text"
               required
               autocomplete="name"
+              enterkeyhint="next"
               placeholder="Contoh: Muhammad Fatih"
-              class="w-full h-12 border border-line-strong bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
             />
             <p data-error-for="studentName" class="hidden text-xs font-medium text-crimson"></p>
           </div>
@@ -214,21 +216,27 @@ const faqJsonLd = {
             <label for="ppdb-targetUnit" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
               Jenjang Tujuan <span class="text-crimson">*</span>
             </label>
-            <select
-              id="ppdb-targetUnit"
-              name="targetUnit"
-              data-ppdb-unit-select
-              required
-              class="w-full h-12 border border-line-strong bg-paper px-3 text-sm font-medium text-ink truncate focus:border-primary focus:bg-white focus:outline-none"
-            >
-              {
-                TARGET_UNIT_OPTIONS.map((unitOption) => (
-                  <option value={unitOption} selected={unitOption === 'MI TPI Al-Fuad (Setara SD Islam)'}>
-                    {unitOption}
-                  </option>
-                ))
-              }
-            </select>
+            <div class="group relative overflow-hidden border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
+              <select
+                id="ppdb-targetUnit"
+                name="targetUnit"
+                data-ppdb-unit-select
+                required
+                style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
+                class="select-sharp block w-full h-[46px] rounded-none border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm font-medium leading-snug text-ink truncate focus:outline-none"
+              >
+                {
+                  TARGET_UNIT_OPTIONS.map((unitOption) => (
+                    <option value={unitOption} selected={unitOption === 'MI TPI Al-Fuad (Setara SD Islam)'}>
+                      {unitOption}
+                    </option>
+                  ))
+                }
+              </select>
+              <span class="pointer-events-none absolute inset-y-0 right-0 flex w-10 items-center justify-center bg-paper group-focus-within:bg-white" aria-hidden="true">
+                <ChevronDown class="h-4 w-4 text-ink-muted" />
+              </span>
+            </div>
             <p data-error-for="targetUnit" class="hidden text-xs font-medium text-crimson"></p>
           </div>
 
@@ -236,17 +244,23 @@ const faqJsonLd = {
             <label for="ppdb-gender" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
               Jenis Kelamin <span class="text-crimson">*</span>
             </label>
-            <select
-              id="ppdb-gender"
-              name="gender"
-              class="w-full h-12 border border-line-strong bg-paper px-3 text-sm text-ink focus:border-primary focus:bg-white focus:outline-none"
-            >
-              {
-                GENDER_OPTIONS.map((genderOption) => (
-                  <option value={genderOption}>{genderOption}</option>
-                ))
-              }
-            </select>
+            <div class="group relative overflow-hidden border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
+              <select
+                id="ppdb-gender"
+                name="gender"
+                style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
+                class="select-sharp block w-full h-[46px] rounded-none border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm leading-snug text-ink truncate focus:outline-none"
+              >
+                {
+                  GENDER_OPTIONS.map((genderOption) => (
+                    <option value={genderOption}>{genderOption}</option>
+                  ))
+                }
+              </select>
+              <span class="pointer-events-none absolute inset-y-0 right-0 flex w-10 items-center justify-center bg-paper group-focus-within:bg-white" aria-hidden="true">
+                <ChevronDown class="h-4 w-4 text-ink-muted" />
+              </span>
+            </div>
             <p data-error-for="gender" class="hidden text-xs font-medium text-crimson"></p>
           </div>
 
@@ -262,8 +276,9 @@ const faqJsonLd = {
               id="ppdb-previousSchoolOrAge"
               name="previousSchoolOrAge"
               type="text"
+              enterkeyhint="next"
               placeholder="Contoh: TK Islam Poris / 6,5 Thn"
-              class="w-full h-12 border border-line-strong bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
             />
             <p data-error-for="previousSchoolOrAge" class="hidden text-xs font-medium text-crimson"></p>
           </div>
@@ -272,17 +287,23 @@ const faqJsonLd = {
             <label for="ppdb-quranReadingLevel" class="block text-xs font-bold uppercase tracking-wider text-ink-sub">
               Kemampuan Mengaji
             </label>
-            <select
-              id="ppdb-quranReadingLevel"
-              name="quranReadingLevel"
-              class="w-full h-12 border border-line-strong bg-paper px-3 text-sm text-ink truncate focus:border-primary focus:bg-white focus:outline-none"
-            >
-              {
-                QURAN_READING_LEVEL_OPTIONS.map((level) => (
-                  <option value={level}>{level}</option>
-                ))
-              }
-            </select>
+            <div class="group relative overflow-hidden border border-line-strong bg-paper focus-within:border-primary focus-within:bg-white">
+              <select
+                id="ppdb-quranReadingLevel"
+                name="quranReadingLevel"
+                style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
+                class="select-sharp block w-full h-[46px] rounded-none border-0 bg-transparent pl-3.5 pr-11 py-2.5 sm:py-3 text-base sm:text-sm leading-snug text-ink truncate focus:outline-none"
+              >
+                {
+                  QURAN_READING_LEVEL_OPTIONS.map((level) => (
+                    <option value={level}>{level}</option>
+                  ))
+                }
+              </select>
+              <span class="pointer-events-none absolute inset-y-0 right-0 flex w-10 items-center justify-center bg-paper group-focus-within:bg-white" aria-hidden="true">
+                <ChevronDown class="h-4 w-4 text-ink-muted" />
+              </span>
+            </div>
             <p data-error-for="quranReadingLevel" class="hidden text-xs font-medium text-crimson"></p>
           </div>
 
@@ -295,8 +316,9 @@ const faqJsonLd = {
               name="parentName"
               type="text"
               required
+              enterkeyhint="next"
               placeholder="Contoh: Ibu Siti Rahmawati"
-              class="w-full h-12 border border-line-strong bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
             />
             <p data-error-for="parentName" class="hidden text-xs font-medium text-crimson"></p>
           </div>
@@ -310,8 +332,9 @@ const faqJsonLd = {
               name="domicileArea"
               type="text"
               required
+              enterkeyhint="next"
               placeholder="Contoh: Poris Gaga / Cipondoh"
-              class="w-full h-12 border border-line-strong bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
             />
             <p data-error-for="domicileArea" class="hidden text-xs font-medium text-crimson"></p>
           </div>
@@ -327,8 +350,9 @@ const faqJsonLd = {
               inputmode="tel"
               required
               autocomplete="tel"
+              enterkeyhint="next"
               placeholder="Contoh: 081234567890"
-              class="w-full h-12 border border-line-strong bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full h-12 rounded-none appearance-none border border-line-strong bg-paper px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
             />
             <p data-error-for="whatsappNumber" class="hidden text-xs font-medium text-crimson"></p>
           </div>
@@ -341,8 +365,9 @@ const faqJsonLd = {
               id="ppdb-additionalNotes"
               name="additionalNotes"
               rows="3"
+              enterkeyhint="done"
               placeholder="Contoh: Ingin menjadwalkan survei sekolah hari Sabtu pagi dan menanyakan skema cicilan DSP."
-              class="w-full border border-line-strong bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
+              class="w-full rounded-none appearance-none border border-line-strong bg-paper px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:bg-white focus:outline-none"
             ></textarea>
             <p data-error-for="additionalNotes" class="hidden text-xs font-medium text-crimson"></p>
           </div>
@@ -350,7 +375,7 @@ const faqJsonLd = {
           <div class="col-span-12 pt-1 space-y-2.5">
             <button
               type="submit"
-              class="inline-flex w-full items-center justify-center gap-2.5 min-h-[52px] bg-crimson hover:bg-crimson-dark px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors"
+              class="inline-flex w-full items-center justify-center gap-2.5 min-h-[52px] rounded-none bg-crimson hover:bg-crimson-dark px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors"
             >
               <Send class="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Kirim Pendaftaran ke Panitia PPDB</span>
@@ -410,9 +435,9 @@ const faqJsonLd = {
     if (matchingOption) {
       unitSelect.value = mapped;
       updateSchoolRequirementLabel();
-      unitSelect.classList.add('border-crimson');
+      unitSelect.parentElement?.classList.add('border-crimson');
       setTimeout(() => {
-        unitSelect.classList.remove('border-crimson');
+        unitSelect.parentElement?.classList.remove('border-crimson');
       }, 1600);
     }
   };
@@ -425,6 +450,7 @@ const faqJsonLd = {
     });
     form.querySelectorAll('input, select, textarea').forEach((el) => {
       el.classList.remove('border-crimson');
+      if (el.tagName === 'SELECT') el.parentElement?.classList.remove('border-crimson');
       el.removeAttribute('aria-invalid');
     });
     if (errorSummary) errorSummary.classList.add('hidden');
@@ -439,7 +465,11 @@ const faqJsonLd = {
     }
     const fieldEl = form.querySelector(`[name="${fieldName}"]`);
     if (fieldEl) {
-      fieldEl.classList.add('border-crimson');
+      if (fieldEl.tagName === 'SELECT') {
+        fieldEl.parentElement?.classList.add('border-crimson');
+      } else {
+        fieldEl.classList.add('border-crimson');
+      }
       fieldEl.setAttribute('aria-invalid', 'true');
     }
   };

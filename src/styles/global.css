@@ -1,32 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palet A — Tanglin Trust × Phillips Exeter Architectural Palette (Zero AI Yellow/Amber) */
-  --color-primary: #0B3B2E;       /* Deep Heritage Pine (12.4:1 white text AAA) */
-  --color-primary-dark: #07281F;  /* Nocturne Pine (15.8:1 white text AAA) */
-  --color-primary-light: #165242; /* Muted Pine Hover (8.9:1 white text AAA) */
-  --color-primary-surface: #EAF1EE;
+  /* Luminous Islamic Raudhah Emerald Palette (Bright, Radiant, Welcoming + 0% AI Slop) */
+  --color-primary: #0D6E52;        /* Luminous Raudhah Emerald (6.18:1 white text AA+) */
+  --color-primary-bright: #158A68; /* Radiant Noor Emerald / Cahaya Highlight */
+  --color-primary-dark: #09533E;   /* Rich Emerald Depth (8.85:1 white text AAA) */
+  --color-primary-light: #127F60;  /* Hover Bright Emerald */
+  --color-primary-surface: #EBF7F2;/* Sunlit Mint / Cahaya Surface */
 
-  --color-crimson: #9B2C2C;       /* Heritage Crimson / Deep Terracotta Accent (7.25:1 white text AAA) */
-  --color-crimson-dark: #7D2020;  /* Crimson Hover (9.2:1 white text AAA) */
-  --color-crimson-light: #F7EAE9; /* Subtle Crimson Paper Tint */
+  --color-crimson: #A62B2B;        /* Heritage Crimson / Terracotta Accent (6.74:1 white text AA+) */
+  --color-crimson-dark: #882020;   /* Crimson Hover (8.65:1 white text AAA) */
+  --color-crimson-light: #FCEEEE;  /* Soft Crimson Tint */
 
-  --color-paper: #F7F5F0;         /* Exeter Warm Archival Paper */
-  --color-paper-alt: #EFECE5;     /* Warm Limestone Band Alternation */
+  --color-paper: #FAF9F5;          /* Sunlit Archival Ivory */
+  --color-paper-alt: #EFF6F3;      /* Sunlit Luminous Jade-White Band */
   --color-white: #FFFFFF;
 
-  --color-line: #DCD7CC;          /* Crisp 1px Architectural Hairline */
-  --color-line-strong: #C5BEB0;   /* Darker Hairline for Inputs/Controls */
+  --color-line: #D7E2DC;           /* Clean Crisp Daylight 1px Hairline */
+  --color-line-strong: #B6C9BF;    /* Stronger Hairline for Form Inputs */
 
-  --color-ink: #141817;           /* Deep Archival Charcoal Ink */
-  --color-ink-sub: #333C39;       /* Subheading Ink */
-  --color-ink-body: #4B5552;      /* Readable Body Ink */
-  --color-ink-muted: #6B7571;     /* Muted Metadata Ink */
+  --color-ink: #12211C;            /* Deep Emerald-Charcoal Ink */
+  --color-ink-sub: #2B3D36;        /* Crisp Subheading Ink */
+  --color-ink-body: #42544D;       /* High-Readability Daylight Body Ink */
+  --color-ink-muted: #5F726A;      /* Muted Caption Ink */
 
-  --color-status-openBg: #EAF1EE;
-  --color-status-openText: #0B3B2E;
-  --color-status-warnBg: #F7EAE9;
-  --color-status-warnText: #842323;
+  --color-status-openBg: #E5F5EE;
+  --color-status-openText: #0B5D45;
+  --color-status-warnBg: #FCEEEE;
+  --color-status-warnText: #882020;
 
   /* Publication Typography */
   --font-editorial: "Lora", Georgia, serif;
@@ -46,22 +47,30 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #F7F5F0;
-    color: #4B5552;
+    background-color: #FAF9F5;
+    color: #42544D;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     line-height: 1.65;
+    overflow-x: clip;
   }
 
   a,
   button,
-  summary {
+  summary,
+  input,
+  select,
+  textarea {
     touch-action: manipulation;
   }
 
@@ -77,7 +86,7 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    color: #141817;
+    color: #12211C;
   }
 
   .font-editorial {
@@ -99,6 +108,40 @@
     display: none;
   }
 
+  /* Safe-area utilities for iOS Notch / Dynamic Island & Android Gesture Bars */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  /* Subtle Daylight Radiance ("Cahaya / Nur") on Primary Islamic Emerald Bands */
+  .bg-noor-emerald {
+    background-color: #0D6E52;
+    background-image: radial-gradient(circle at 86% 24%, rgba(167, 243, 208, 0.24), transparent 54%),
+      linear-gradient(180deg, #0D6E52 0%, #127E5F 58%, #0B5E46 100%);
+  }
+
+  /* Cross-browser Sharp <select> Reset (iOS Safari + Android Chrome + Chromium 135+ ::picker-icon) */
+  select.select-sharp {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+  select.select-sharp::picker-icon {
+    display: none !important;
+    content: none !important;
+  }
+  select.select-sharp::-ms-expand {
+    display: none;
+  }
+
   .article-prose p {
     @apply font-editorial text-[15px] sm:text-base text-ink-sub leading-[1.85] mb-5 last:mb-0;
   }
@@ -108,11 +151,11 @@
   }
 
   .article-prose code {
-    @apply bg-paper-alt px-1.5 py-0.5 font-mono text-xs font-semibold text-primary;
+    @apply bg-primary-surface px-1.5 py-0.5 font-mono text-xs font-semibold text-primary-dark;
   }
 }
 
-/* Subtle Architectural Reveal (Restrained, Non-Gimmicky) */
+/* Restrained Architectural Entrance */
 @keyframes heroFade {
   from {
     opacity: 0;
@@ -125,15 +168,15 @@
 }
 
 .animate-hero-in {
-  animation: heroFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html.js-reveal [data-reveal] {
   opacity: 0;
   transform: translateY(12px);
   transition:
-    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 

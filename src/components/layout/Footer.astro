@@ -17,19 +17,19 @@ const navLinks = [
 ] as const;
 ---
 
-<!-- Tanglin Trust × Phillips Exeter Sharp Deep Pine Institutional Footer (Zero Floating Collisions) -->
-<footer id="kontak" class="bg-primary text-white border-t-4 border-crimson mt-auto">
-  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+<!-- Tanglin Trust × Phillips Exeter Sharp Luminous Emerald Institutional Footer (iOS/Android Safe-Area) -->
+<footer id="kontak" class="bg-noor-emerald text-white border-t-4 border-crimson mt-auto">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8 lg:py-16">
     <!-- ==================== MOBILE COMPACT HAIRLINE FOOTER (< lg) ==================== -->
-    <div class="lg:hidden space-y-6">
-      <div class="flex items-center justify-between gap-3 pb-5 border-b border-white/15">
+    <div class="lg:hidden space-y-5">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/20">
         <a href="/" class="inline-flex items-center gap-3 min-h-[44px]">
           <BrandMark class="h-8 w-8 shrink-0" />
           <span class="flex flex-col leading-none">
             <span class="font-editorial text-sm font-bold uppercase tracking-[0.07em] text-white">
               MI TPI &amp; YPI Al-Fuad
             </span>
-            <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">
+            <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-100/85">
               Poris Gaga &bull; Est. {SITE_CONFIG.foundedYear}
             </span>
           </span>
@@ -38,26 +38,26 @@ const navLinks = [
         <a
           href="#top"
           aria-label="Kembali ke atas halaman"
-          class="inline-flex items-center justify-center h-10 w-10 border border-white/25 hover:bg-white/10 text-white shrink-0 transition-colors"
+          class="inline-flex items-center justify-center h-11 w-11 border border-white/30 hover:bg-white/10 text-white shrink-0 transition-colors"
         >
           <ArrowUp class="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
 
       <!-- Hairline Accordions (Zero Rounded Boxes) -->
-      <div class="divide-y divide-white/15 border-b border-white/15">
+      <div class="divide-y divide-white/20 border-b border-white/20">
         <details class="group">
           <summary class="flex cursor-pointer list-none items-center justify-between min-h-[48px] py-3 text-xs font-bold uppercase tracking-[0.14em] text-white [&::-webkit-details-marker]:hidden">
             <span>5 Unit Resmi &amp; NPSN</span>
-            <ChevronDown class="h-4 w-4 text-white/70 transition-transform group-open:rotate-180" aria-hidden="true" />
+            <ChevronDown class="h-4 w-4 text-emerald-200 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <ul class="pb-4 space-y-1 text-xs">
+          <ul class="pb-3 space-y-0.5 text-xs">
             {
               SITE_CONFIG.units.map((unit) => (
                 <li>
-                  <a href={`/unit/${unit.slug}`} class="flex items-center justify-between gap-2 py-2 text-white/85 hover:text-white border-b border-white/10 last:border-b-0">
+                  <a href={`/unit/${unit.slug}`} class="flex items-center justify-between gap-2 min-h-[42px] py-2 text-white/95 hover:text-white border-b border-white/12 last:border-b-0">
                     <span class="font-medium">{unit.name}</span>
-                    <span class="shrink-0 font-mono text-[10.5px] text-white/65">
+                    <span class="shrink-0 font-mono text-[10.5px] text-emerald-200">
                       {unit.npsn === 'Terdaftar Kemenag' ? 'Kemenag' : unit.npsn}
                     </span>
                   </a>
@@ -70,14 +70,14 @@ const navLinks = [
         <details class="group">
           <summary class="flex cursor-pointer list-none items-center justify-between min-h-[48px] py-3 text-xs font-bold uppercase tracking-[0.14em] text-white [&::-webkit-details-marker]:hidden">
             <span>Navigasi &amp; Alamat Sekretariat</span>
-            <ChevronDown class="h-4 w-4 text-white/70 transition-transform group-open:rotate-180" aria-hidden="true" />
+            <ChevronDown class="h-4 w-4 text-emerald-200 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <div class="pb-4 space-y-4 text-xs text-white/85">
-            <ul class="grid grid-cols-2 gap-x-4 gap-y-1">
+          <div class="pb-4 space-y-4 text-xs text-white/90">
+            <ul class="grid grid-cols-2 gap-x-4 gap-y-0.5">
               {
                 navLinks.map((item) => (
                   <li>
-                    <a href={item.href} class="inline-flex items-center min-h-[36px] hover:text-white">
+                    <a href={item.href} class="inline-flex items-center min-h-[40px] hover:text-white">
                       {item.label}
                     </a>
                   </li>
@@ -98,12 +98,12 @@ const navLinks = [
       </div>
 
       <!-- Sharp 2-Column Mobile Action Strip -->
-      <div class="grid grid-cols-2 border border-white/20 divide-x divide-white/20">
+      <div class="grid grid-cols-2 border border-white/25 divide-x divide-white/25">
         <a
           href={quickWaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 min-h-[46px] bg-crimson hover:bg-crimson-dark px-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors"
+          class="inline-flex items-center justify-center gap-2 min-h-[48px] bg-crimson hover:bg-crimson-dark px-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors"
         >
           <MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Chat WA PPDB</span>
@@ -112,7 +112,7 @@ const navLinks = [
           href={SITE_CONFIG.address.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 min-h-[46px] hover:bg-white/10 px-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors"
+          class="inline-flex items-center justify-center gap-2 min-h-[48px] hover:bg-white/10 px-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors"
         >
           <Navigation class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Rute Maps</span>
@@ -130,13 +130,13 @@ const navLinks = [
             <span class="font-editorial text-base font-bold uppercase tracking-[0.07em] text-white">
               MI TPI &amp; YPI Al-Fuad
             </span>
-            <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/70">
+            <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-emerald-100/85">
               Poris Gaga &bull; Est. {SITE_CONFIG.foundedYear}
             </span>
           </span>
         </a>
 
-        <p class="text-sm text-white/80 leading-relaxed">
+        <p class="text-sm text-white/90 leading-relaxed">
           {SITE_CONFIG.foundationName} di bawah asuhan{' '}
           <strong class="font-semibold text-white">{SITE_CONFIG.chairman}</strong>. Membimbing generasi Qur'ani dari nol hingga hafal &amp; paham Juz 30.
         </p>
@@ -163,7 +163,7 @@ const navLinks = [
 
       <!-- Kolom 2: Navigasi -->
       <div class="col-span-2 space-y-4">
-        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60 pb-2 border-b border-white/15">
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-200 pb-2 border-b border-white/20">
           Navigasi
         </h3>
         <ul class="space-y-1 text-sm">
@@ -172,7 +172,7 @@ const navLinks = [
               <li>
                 <a
                   href={item.href}
-                  class="inline-flex items-center min-h-[34px] text-white/80 hover:text-white transition-colors"
+                  class="inline-flex items-center min-h-[34px] text-white/88 hover:text-white transition-colors"
                 >
                   {item.label}
                 </a>
@@ -184,10 +184,10 @@ const navLinks = [
 
       <!-- Kolom 3: 5 Unit Resmi & NPSN -->
       <div class="col-span-4 space-y-4">
-        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60 pb-2 border-b border-white/15">
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-200 pb-2 border-b border-white/20">
           5 Unit Resmi &amp; NPSN
         </h3>
-        <ul class="divide-y divide-white/12 text-xs">
+        <ul class="divide-y divide-white/15 text-xs">
           {
             SITE_CONFIG.units.map((unit) => (
               <li>
@@ -195,10 +195,10 @@ const navLinks = [
                   href={`/unit/${unit.slug}`}
                   class="group flex items-center justify-between gap-3 py-2.5"
                 >
-                  <span class="font-medium text-white/90 group-hover:text-white group-hover:underline underline-offset-4">
+                  <span class="font-medium text-white/95 group-hover:text-white group-hover:underline underline-offset-4">
                     {unit.name}
                   </span>
-                  <span class="shrink-0 font-mono text-[11px] text-white/65">
+                  <span class="shrink-0 font-mono text-[11px] text-emerald-200/90">
                     {unit.npsn === 'Terdaftar Kemenag' ? 'Kemenag RI' : `NPSN ${unit.npsn}`}
                   </span>
                 </a>
@@ -210,25 +210,25 @@ const navLinks = [
 
       <!-- Kolom 4: Sekretariat & Peta -->
       <div class="col-span-3 space-y-4">
-        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60 pb-2 border-b border-white/15">
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-200 pb-2 border-b border-white/20">
           Sekretariat &amp; Lokasi
         </h3>
-        <div class="space-y-3 text-xs text-white/80 leading-relaxed">
+        <div class="space-y-3 text-xs text-white/88 leading-relaxed">
           <p class="flex items-start gap-2.5">
-            <MapPin class="h-4 w-4 text-white/60 shrink-0 mt-0.5" aria-hidden="true" />
+            <MapPin class="h-4 w-4 text-emerald-200 shrink-0 mt-0.5" aria-hidden="true" />
             <span>{SITE_CONFIG.address.fullAddress}</span>
           </p>
           <p class="flex items-center gap-2.5">
-            <Clock class="h-4 w-4 text-white/60 shrink-0" aria-hidden="true" />
+            <Clock class="h-4 w-4 text-emerald-200 shrink-0" aria-hidden="true" />
             <span>{SITE_CONFIG.contact.operatingHours}</span>
           </p>
-          <div class="pt-2 border-t border-white/12 space-y-1">
+          <div class="pt-2 border-t border-white/15 space-y-1">
             <a href="tel:+622155740372" class="flex items-center gap-2 text-white hover:underline underline-offset-2">
-              <Phone class="h-3.5 w-3.5 text-white/60 shrink-0" aria-hidden="true" />
+              <Phone class="h-3.5 w-3.5 text-emerald-200 shrink-0" aria-hidden="true" />
               <span>{SITE_CONFIG.contact.phoneOffice1} / WA {SITE_CONFIG.contact.whatsappDisplay}</span>
             </a>
-            <a href={`mailto:${SITE_CONFIG.contact.email}`} class="flex items-center gap-2 text-white/80 hover:text-white break-all">
-              <Mail class="h-3.5 w-3.5 text-white/60 shrink-0" aria-hidden="true" />
+            <a href={`mailto:${SITE_CONFIG.contact.email}`} class="flex items-center gap-2 text-white/88 hover:text-white break-all">
+              <Mail class="h-3.5 w-3.5 text-emerald-200 shrink-0" aria-hidden="true" />
               <span>{SITE_CONFIG.contact.email}</span>
             </a>
           </div>
@@ -236,7 +236,7 @@ const navLinks = [
             href={SITE_CONFIG.address.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex w-full items-center justify-center gap-2 min-h-[42px] border border-white/25 hover:bg-white/10 px-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
+            class="inline-flex w-full items-center justify-center gap-2 min-h-[42px] border border-white/30 hover:bg-white/10 px-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
           >
             <Navigation class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Buka Rute Google Maps</span>
@@ -246,9 +246,9 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Bottom Legal Bar (100% Clean, Zero Floating Widget Collisions) -->
-  <div class="border-t border-white/12 bg-primary-dark">
-    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-white/70 text-center sm:text-left">
+  <!-- Bottom Legal Bar (100% Clean, iOS Home Indicator Safe-Area) -->
+  <div class="border-t border-white/15 bg-primary-dark">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-emerald-100/80 text-center sm:text-left">
       <p>
         &copy; {currentYear} MI TPI &amp; {SITE_CONFIG.foundationName}. All rights reserved.
       </p>

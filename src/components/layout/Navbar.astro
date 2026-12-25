@@ -28,11 +28,11 @@ const schoolLinks = SITE_CONFIG.units.map((unit) => ({
 const quickWaUrl = buildQuickWhatsAppUrl();
 ---
 
-<!-- Tanglin Trust × Phillips Exeter Solid Institutional Header (Sharp 0px Geometry) -->
-<header class="sticky top-0 z-50 bg-primary text-white border-b border-white/12">
+<!-- Tanglin Trust × Phillips Exeter Solid Institutional Header (Sharp 0px Geometry + iOS/Android Safe-Area) -->
+<header class="sticky top-0 z-50 bg-noor-emerald safe-top text-white border-b border-white/15">
   <!-- Desktop Slim Utility Top Strip (Exeter / Choate Style) -->
-  <div class="hidden lg:block bg-primary-dark border-b border-white/10">
-    <div class="mx-auto max-w-[1280px] px-8 h-8 flex items-center justify-between text-[11px] tracking-[0.06em] text-white/75">
+  <div class="hidden lg:block bg-primary-dark border-b border-white/12">
+    <div class="mx-auto max-w-[1280px] px-8 h-8 flex items-center justify-between text-[11px] tracking-[0.06em] text-emerald-100/85">
       <span>Poris Gaga, Batuceper, Kota Tangerang &bull; Berdiri Sejak {SITE_CONFIG.foundedYear}</span>
       <div class="flex items-center gap-6">
         <a href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf" download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf" class="hover:text-white transition-colors">
@@ -45,7 +45,7 @@ const quickWaUrl = buildQuickWhatsAppUrl();
           href={quickWaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-crimson-light transition-colors"
+          class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-emerald-200 transition-colors"
         >
           <Phone class="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>WA Panitia: {SITE_CONFIG.contact.whatsappDisplay}</span>
@@ -55,18 +55,18 @@ const quickWaUrl = buildQuickWhatsAppUrl();
   </div>
 
   <!-- Main Header Bar: Flush 64x64px Crimson Menu Toggle on Mobile (Tanglin Signature) -->
-  <div class="mx-auto max-w-[1280px] pl-4 sm:pl-6 lg:px-8 h-16 lg:h-[76px] flex items-center justify-between gap-4">
+  <div class="mx-auto max-w-[1280px] pl-[max(1rem,env(safe-area-inset-left))] sm:pl-6 lg:px-8 h-16 lg:h-[76px] flex items-center justify-between gap-3 sm:gap-4">
     <!-- Left: Institutional Crest + Serif Wordmark -->
     <a
       href="/"
-      class="inline-flex items-center gap-3 min-h-[44px] min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      class="inline-flex items-center gap-2.5 sm:gap-3 min-h-[44px] min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <BrandMark class="h-8 w-8 lg:h-9 lg:w-9 shrink-0" />
       <span class="flex flex-col leading-none min-w-0">
-        <span class="font-editorial text-[15px] lg:text-[18px] font-bold uppercase tracking-[0.07em] text-white whitespace-nowrap">
+        <span class="font-editorial text-[14.5px] sm:text-[15px] lg:text-[18px] font-bold uppercase tracking-[0.07em] text-white whitespace-nowrap">
           MI TPI Al-Fuad
         </span>
-        <span class="mt-1 text-[9.5px] lg:text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70 whitespace-nowrap">
+        <span class="mt-1 text-[9px] sm:text-[9.5px] lg:text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-emerald-100/85 whitespace-nowrap">
           YPI Tahfidz Qur'an &bull; Est. {SITE_CONFIG.foundedYear}
         </span>
       </span>
@@ -214,23 +214,23 @@ const quickWaUrl = buildQuickWhatsAppUrl();
   </div>
 </header>
 
-<!-- Full-Screen Brand Overlay Menu Drawer (Tanglin Crimson + Exeter 3 Immediate Top Action CTAs) -->
+<!-- Full-Screen Brand Overlay Menu Drawer (Tanglin Crimson + Exeter 3 Immediate Top Action CTAs + 100dvh iOS/Android Safe-Area) -->
 <div
   id="mobile-overlay-drawer"
   role="dialog"
   aria-modal="true"
   aria-label="Menu Navigasi MI TPI Al-Fuad"
-  class="fixed inset-0 z-[70] lg:hidden hidden bg-primary text-white flex-col overflow-y-auto"
+  class="fixed inset-0 h-[100dvh] z-[70] lg:hidden hidden bg-noor-emerald safe-top text-white flex-col overflow-y-auto overscroll-contain"
 >
   <!-- Drawer Top Bar Aligned Identically to Header -->
-  <div class="pl-4 sm:pl-6 h-16 flex items-center justify-between border-b border-white/15 shrink-0">
-    <a href="/" data-close-drawer class="inline-flex items-center gap-3 min-h-[44px]">
+  <div class="pl-[max(1rem,env(safe-area-inset-left))] sm:pl-6 h-16 flex items-center justify-between border-b border-white/15 shrink-0">
+    <a href="/" data-close-drawer class="inline-flex items-center gap-2.5 sm:gap-3 min-h-[44px]">
       <BrandMark class="h-8 w-8 shrink-0" />
       <span class="flex flex-col leading-none">
-        <span class="font-editorial text-[15px] font-bold uppercase tracking-[0.07em] text-white">
+        <span class="font-editorial text-[14.5px] sm:text-[15px] font-bold uppercase tracking-[0.07em] text-white">
           MI TPI Al-Fuad
         </span>
-        <span class="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white/70">
+        <span class="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.15em] text-emerald-100/85">
           Poris Gaga &bull; Est. {SITE_CONFIG.foundedYear}
         </span>
       </span>
@@ -251,28 +251,28 @@ const quickWaUrl = buildQuickWhatsAppUrl();
     <a
       href="/ppdb#daftar-ppdb"
       data-close-drawer
-      class="flex flex-col items-center justify-center gap-1 py-4 px-2 text-center bg-crimson hover:bg-crimson-dark text-white transition-colors"
+      class="flex flex-col items-center justify-center gap-1 min-h-[62px] py-3.5 px-2 text-center bg-crimson hover:bg-crimson-dark text-white transition-colors"
     >
-      <span class="text-[11px] font-bold uppercase tracking-[0.12em]">Daftar PPDB</span>
-      <span class="text-[10px] text-white/80">TA {SITE_CONFIG.academicYear}</span>
+      <span class="text-[11px] font-bold uppercase tracking-[0.11em]">Daftar PPDB</span>
+      <span class="text-[10px] text-white/85">TA {SITE_CONFIG.academicYear}</span>
     </a>
     <a
       href="/ppdb#biaya-ppdb"
       data-close-drawer
-      class="flex flex-col items-center justify-center gap-1 py-4 px-2 text-center hover:bg-primary-light text-white transition-colors"
+      class="flex flex-col items-center justify-center gap-1 min-h-[62px] py-3.5 px-2 text-center hover:bg-primary-light text-white transition-colors"
     >
-      <span class="text-[11px] font-bold uppercase tracking-[0.12em]">Rincian Biaya</span>
-      <span class="text-[10px] text-white/75">5 Unit &amp; Kuota</span>
+      <span class="text-[11px] font-bold uppercase tracking-[0.11em]">Rincian Biaya</span>
+      <span class="text-[10px] text-emerald-100/85">5 Unit &amp; Kuota</span>
     </a>
     <a
       href={quickWaUrl}
       target="_blank"
       rel="noopener noreferrer"
       data-close-drawer
-      class="flex flex-col items-center justify-center gap-1 py-4 px-2 text-center hover:bg-primary-light text-white transition-colors"
+      class="flex flex-col items-center justify-center gap-1 min-h-[62px] py-3.5 px-2 text-center hover:bg-primary-light text-white transition-colors"
     >
-      <span class="text-[11px] font-bold uppercase tracking-[0.12em]">Chat WA</span>
-      <span class="text-[10px] text-white/75">Panitia PPDB</span>
+      <span class="text-[11px] font-bold uppercase tracking-[0.11em]">Chat WA</span>
+      <span class="text-[10px] text-emerald-100/85">Panitia PPDB</span>
     </a>
   </div>
 
@@ -281,29 +281,29 @@ const quickWaUrl = buildQuickWhatsAppUrl();
     <a
       href="/"
       data-close-drawer
-      class="flex items-center justify-between py-4 text-sm font-bold uppercase tracking-[0.12em] text-white"
+      class="flex items-center justify-between min-h-[50px] py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white"
     >
       <span>Beranda</span>
-      <ArrowRight class="h-4 w-4 text-white/50" aria-hidden="true" />
+      <ArrowRight class="h-4 w-4 text-emerald-200" aria-hidden="true" />
     </a>
 
     <!-- 5 Unit Pendidikan Accordion (Open by Default for Instant Unit Routing) -->
     <details class="group py-1" open>
-      <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white [&::-webkit-details-marker]:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between min-h-[50px] py-3 text-sm font-bold uppercase tracking-[0.12em] text-white [&::-webkit-details-marker]:hidden">
         <span>5 Unit Pendidikan</span>
-        <ChevronDown class="h-4 w-4 text-white/70 transition-transform group-open:rotate-180" aria-hidden="true" />
+        <ChevronDown class="h-4 w-4 text-emerald-200 transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <ul class="pb-3 pl-3 border-l-2 border-crimson space-y-1">
+      <ul class="pb-3 pl-3 border-l-2 border-emerald-300/80 space-y-0.5">
         {
           schoolLinks.map((unit) => (
             <li>
               <a
                 href={unit.href}
                 data-close-drawer
-                class="flex items-center justify-between py-2.5 px-2 text-sm text-white/90 hover:text-white"
+                class="flex items-center justify-between min-h-[44px] py-2 px-2 text-sm text-white/95 hover:text-white"
               >
                 <span>{unit.label}</span>
-                <span class="font-mono text-[10.5px] text-white/60">
+                <span class="font-mono text-[10.5px] text-emerald-200/90">
                   {unit.npsn === 'Terdaftar Kemenag' ? 'Kemenag' : unit.npsn}
                 </span>
               </a>
@@ -315,18 +315,18 @@ const quickWaUrl = buildQuickWhatsAppUrl();
 
     <!-- Tentang Kami Accordion -->
     <details class="group py-1">
-      <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white [&::-webkit-details-marker]:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between min-h-[50px] py-3 text-sm font-bold uppercase tracking-[0.12em] text-white [&::-webkit-details-marker]:hidden">
         <span>Tentang YPI Al-Fuad</span>
-        <ChevronDown class="h-4 w-4 text-white/70 transition-transform group-open:rotate-180" aria-hidden="true" />
+        <ChevronDown class="h-4 w-4 text-emerald-200 transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <ul class="pb-3 pl-3 border-l-2 border-white/25 space-y-1">
+      <ul class="pb-3 pl-3 border-l-2 border-white/30 space-y-0.5">
         {
           aboutLinks.map((item) => (
             <li>
               <a
                 href={item.href}
                 data-close-drawer
-                class="block py-2 px-2 text-sm text-white/85 hover:text-white"
+                class="flex items-center min-h-[44px] py-2 px-2 text-sm text-white/90 hover:text-white"
               >
                 {item.label}
               </a>
@@ -339,34 +339,34 @@ const quickWaUrl = buildQuickWhatsAppUrl();
     <a
       href="/kabar"
       data-close-drawer
-      class="flex items-center justify-between py-4 text-sm font-bold uppercase tracking-[0.12em] text-white"
+      class="flex items-center justify-between min-h-[50px] py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white"
     >
       <span>Kabar &amp; Kegiatan</span>
-      <ArrowRight class="h-4 w-4 text-white/50" aria-hidden="true" />
+      <ArrowRight class="h-4 w-4 text-emerald-200" aria-hidden="true" />
     </a>
 
     <a
       href="/ppdb"
       data-close-drawer
-      class="flex items-center justify-between py-4 text-sm font-bold uppercase tracking-[0.12em] text-white"
+      class="flex items-center justify-between min-h-[50px] py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white"
     >
       <span>Portal Biaya &amp; PPDB {SITE_CONFIG.academicYear}</span>
-      <ArrowRight class="h-4 w-4 text-white/50" aria-hidden="true" />
+      <ArrowRight class="h-4 w-4 text-emerald-200" aria-hidden="true" />
     </a>
   </nav>
 
-  <!-- Drawer Bottom Utility -->
-  <div class="p-5 sm:p-6 border-t border-white/15 bg-primary-dark space-y-3 shrink-0">
+  <!-- Drawer Bottom Utility (iOS Home Indicator Safe-Area) -->
+  <div class="px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6 border-t border-white/15 bg-primary-dark space-y-3 shrink-0">
     <a
       href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf"
       download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf"
       data-close-drawer
-      class="flex w-full items-center justify-center gap-2 min-h-[46px] border border-white/30 hover:bg-white/10 px-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
+      class="flex w-full items-center justify-center gap-2 min-h-[48px] border border-white/35 hover:bg-white/10 px-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors"
     >
       <Download class="h-4 w-4 shrink-0" aria-hidden="true" />
       <span>Unduh Brosur Resmi (PDF)</span>
     </a>
-    <p class="text-center text-[11px] text-white/70">
+    <p class="text-center text-[11px] text-emerald-100/80">
       Sekretariat Poris Gaga &bull; {SITE_CONFIG.contact.operatingHours} &bull; {SITE_CONFIG.contact.phoneOffice1}
     </p>
   </div>
@@ -383,6 +383,7 @@ const quickWaUrl = buildQuickWhatsAppUrl();
       const setOpen = (open) => {
         drawer.classList.toggle('hidden', !open);
         drawer.classList.toggle('flex', open);
+        document.documentElement.style.overflow = open ? 'hidden' : '';
         document.body.style.overflow = open ? 'hidden' : '';
         toggleBtn.setAttribute('aria-expanded', String(open));
         toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
