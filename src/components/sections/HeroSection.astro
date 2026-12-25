@@ -1,88 +1,63 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, ReceiptText } from 'lucide-astro';
+import { ArrowRight } from 'lucide-astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { PPDB_ACADEMIC_YEAR } from '@/data/ppdbData';
 import heroMiImg from '@/assets/hero-mi-alfuad.webp';
-
-const quickMetrics = [
-  { value: '35+', target: 35, suffix: '+', label: 'Tahun' },
-  { value: '52+', target: 52, suffix: '+', label: 'Guru Hafidz' },
-  { value: 'Juz 30', label: 'Hafal & Paham' },
-  { value: '5 Unit', target: 5, suffix: ' Unit', label: 'Satu Kawasan' },
-] as const;
 ---
 
-<!-- Opsi A: Photo-First Clean Hero (Zero Text/Overlay on Photo | Mobile: Photo Top, Copy Below | Desktop: Clean 2-Col Split) -->
-<section id="tentang" class="bg-white pt-4 pb-6 sm:pt-7 sm:pb-10 lg:pt-10 lg:pb-12">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
-      <!-- 100% Clean, Unobstructed Sunlit Classroom Photo (First on Mobile, Right Column on Desktop) -->
-      <div class="lg:col-span-7 lg:order-2 animate-hero-in">
-        <div class="overflow-hidden rounded-2xl sm:rounded-3xl bg-paper border border-line/80 shadow-[0_6px_24px_rgba(15,23,42,0.06)]">
+<!-- Warm Editorial Photo-First Hero (Zero Text on Photo | Zero Status Dot Pill | Zero SaaS Social-Proof Bar) -->
+<section id="tentang" class="bg-paper pt-5 pb-10 sm:pt-9 sm:pb-14 lg:pt-14 lg:pb-16">
+  <div class="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-12 items-center">
+      <!-- 100% Unobstructed Sunlit Classroom Photography (First on Mobile, Right 7 Cols on Desktop) -->
+      <figure class="lg:col-span-7 lg:order-2 space-y-2 animate-hero-in">
+        <div class="overflow-hidden rounded-[10px] bg-paper-alt border border-line/70">
           <Image
             src={heroMiImg}
-            alt="Suasana belajar Al-Qur'an siswa MI TPI Al-Fuad Poris Gaga bersama Ustadzah di ruang kelas terang"
-            class="w-full h-auto aspect-[16/10] sm:aspect-[16/10] lg:aspect-[16/10] object-cover object-center"
+            alt="Kegiatan belajar membaca Al-Qur'an siswa MI TPI Al-Fuad Poris Gaga bersama Ustadzah"
+            class="photo-editorial w-full h-auto aspect-[16/10] object-cover object-center"
             loading="eager"
             fetchpriority="high"
           />
         </div>
-      </div>
+        <figcaption class="hidden sm:flex items-center justify-between text-[11px] text-ink-muted px-0.5">
+          <span>Halaqah pagi membaca &amp; memahami Al-Qur'an, MI TPI Al-Fuad</span>
+          <span>Poris Gaga, Kota Tangerang</span>
+        </figcaption>
+      </figure>
 
-      <!-- Crisp Minimalist Copy & Actions on Pure White Canvas (Below Photo on Mobile, Left Column on Desktop) -->
-      <div class="lg:col-span-5 lg:order-1 space-y-3.5 sm:space-y-5 animate-hero-in">
-        <span class="inline-flex items-center gap-2 rounded-full bg-primary-surface border border-primary/15 px-3 py-1 text-[11px] sm:text-xs font-semibold text-primary">
-          <span class="h-1.5 w-1.5 rounded-full bg-primary-bright" aria-hidden="true"></span>
-          <span>PPDB {PPDB_ACADEMIC_YEAR} Dibuka</span>
-        </span>
-
-        <h1 class="font-heading text-[1.68rem] min-[390px]:text-[1.85rem] sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-ink leading-[1.14]">
-          Generasi Qur'ani,<br />
-          <span class="text-primary">Hafal &amp; Paham</span> <span class="whitespace-nowrap">Al-Qur'an</span>
-        </h1>
-
-        <p class="text-[13.5px] sm:text-base text-ink-body leading-relaxed max-w-md">
-          Bimbingan mengaji dari nol sejak {SITE_CONFIG.foundedYear} di Poris Gaga &mdash; satu kawasan terpadu dari RA hingga SMK-IT &amp; Pondok.
+      <!-- Editorial Display Typography & Quiet Actions (Below Photo on Mobile, Left 5 Cols on Desktop) -->
+      <div class="lg:col-span-5 lg:order-1 space-y-5 sm:space-y-6 animate-hero-in">
+        <p class="text-xs font-medium tracking-[0.04em] text-terracotta">
+          Poris Gaga, Tangerang &middot; Berdiri {SITE_CONFIG.foundedYear}
         </p>
 
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
+        <h1 class="font-display text-[2rem] min-[390px]:text-[2.2rem] sm:text-[2.85rem] lg:text-[3.1rem] font-medium tracking-[-0.02em] text-ink leading-[1.12]">
+          Membimbing mengaji dari nol, hingga <em class="italic font-normal text-primary">hafal dan paham</em> Al-Qur'an.
+        </h1>
+
+        <p class="text-[14.5px] sm:text-[15.5px] text-ink-body leading-[1.7] max-w-md">
+          Sekolah Islam terpadu asuhan {SITE_CONFIG.chairman} yang menaungi jenjang RA, MI TPI setara SD, SMP-IT, SMK-IT, dan Pondok Pesantren di satu kawasan yang tenang.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
           <a
             href="/ppdb#daftar-ppdb"
-            class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-primary hover:bg-primary-dark px-4 sm:px-6 text-[13px] sm:text-sm font-semibold text-white shadow-xs transition-colors whitespace-nowrap"
+            class="inline-flex items-center justify-center min-h-[48px] rounded-lg bg-primary hover:bg-primary-dark px-6 text-sm font-medium text-white transition-colors whitespace-nowrap"
           >
-            <span>Daftar PPDB</span>
-            <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+            Daftar PPDB {PPDB_ACADEMIC_YEAR}
           </a>
+
           <a
             href="/ppdb#biaya-ppdb"
-            class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-paper hover:bg-primary-surface border border-line hover:border-primary/35 px-4 sm:px-5 text-[13px] sm:text-sm font-semibold text-ink hover:text-primary transition-colors whitespace-nowrap"
+            class="link-editorial min-h-[44px]"
           >
-            <ReceiptText class="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-            <span>Cek Biaya</span>
+            <span>Lihat rincian biaya</span>
+            <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </div>
-    </div>
-
-    <!-- Airy Borderless 4-Metric Divider Strip (Zero Heavy Box Fatigue) -->
-    <div class="border-y border-line/90 grid grid-cols-4 divide-x divide-line/90 py-3.5 sm:py-4">
-      {
-        quickMetrics.map((m) => (
-          <div class="px-1.5 sm:px-4 text-center">
-            <p
-              class="font-heading text-base sm:text-2xl font-extrabold text-primary leading-tight tabular-nums"
-              data-counter-target={'target' in m ? m.target : undefined}
-              data-counter-suffix={'suffix' in m ? m.suffix : undefined}
-            >
-              {m.value}
-            </p>
-            <p class="mt-0.5 text-[10px] sm:text-xs font-medium text-ink-muted leading-tight">
-              {m.label}
-            </p>
-          </div>
-        ))
-      }
     </div>
   </div>
 </section>

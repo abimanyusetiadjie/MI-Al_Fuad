@@ -12,48 +12,67 @@ const sortedTestimonials = [...testimonials]
   .slice(0, 3);
 ---
 
-<!-- Minimalist Horizontal Swipe Testimonial Cards -->
-<section id="testimoni" class="scroll-mt-20 py-7 sm:py-10 lg:py-12 bg-paper border-y border-line/80">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-4">
-    <div class="flex items-end justify-between gap-3" data-reveal>
-      <div>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
-          Kepercayaan Orang Tua
-        </p>
-        <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
-          Kata Wali Murid
-        </h2>
+<!-- Band 7: Single Generous Editorial Pull-Quote (Zero 3-Card Box Carousel) -->
+<section id="testimoni" class="scroll-mt-16 lg:scroll-mt-20 py-11 sm:py-16 lg:py-20 bg-paper">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7" data-reveal>
+    <div class="flex items-center justify-between gap-3 border-b border-line pb-3.5">
+      <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-terracotta whitespace-nowrap">
+        05 &middot; Suara Wali Murid
+      </p>
+      <div class="flex items-center gap-3 sm:gap-4 text-xs font-medium text-ink-muted shrink-0">
+        <button
+          type="button"
+          id="testimonial-prev"
+          aria-label="Kutipan sebelumnya"
+          class="inline-flex items-center justify-center min-h-[38px] min-w-[32px] px-1 hover:text-ink transition-colors whitespace-nowrap"
+        >
+          &larr;<span class="hidden sm:inline">&nbsp;Sebelumnya</span>
+        </button>
+        <span id="testimonial-counter" class="font-mono text-[11px] text-ink-sub whitespace-nowrap">01 / 0{sortedTestimonials.length}</span>
+        <button
+          type="button"
+          id="testimonial-next"
+          aria-label="Kutipan berikutnya"
+          class="inline-flex items-center justify-center min-h-[38px] min-w-[32px] px-1 hover:text-ink transition-colors whitespace-nowrap"
+        >
+          <span class="hidden sm:inline">Berikutnya&nbsp;</span>&rarr;
+        </button>
       </div>
-      <span class="text-[11px] font-medium text-ink-muted lg:hidden">Geser &rarr;</span>
     </div>
 
-    <div class="no-scrollbar flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-3.5 sm:gap-5 pb-1 lg:pb-0 scroll-smooth">
+    <div>
       {
-        sortedTestimonials.map((item) => {
-          const isCommunity = item.data.unitRelated === 'Yayasan';
-          return (
-            <article class="shrink-0 w-[285px] sm:w-[340px] lg:w-auto snap-start rounded-2xl bg-white border border-line p-5 flex flex-col justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-              <blockquote class="text-[13.5px] sm:text-sm text-ink-sub leading-relaxed line-clamp-4">
-                “{item.data.quote}”
-              </blockquote>
-
-              <div class="flex items-center justify-between gap-2 pt-3 border-t border-line/80">
-                <div class="min-w-0">
-                  <p class="font-heading text-xs sm:text-sm font-bold text-ink truncate">
-                    {item.data.authorName}
-                  </p>
-                  <p class="text-[11px] text-ink-muted truncate">
-                    {item.data.authorRole}
-                  </p>
-                </div>
-                <span class="shrink-0 rounded-full bg-primary-surface px-2.5 py-0.5 text-[10.5px] font-semibold text-primary">
-                  {isCommunity ? 'Komite' : item.data.unitRelated}
-                </span>
-              </div>
-            </article>
-          );
-        })
+        sortedTestimonials.map((item, idx) => (
+          <article data-testimonial-slide={idx} class={idx === 0 ? 'space-y-5' : 'hidden space-y-5'}>
+            <blockquote class="font-display text-xl sm:text-2xl lg:text-[1.8rem] italic font-normal text-ink leading-[1.5]">
+              “{item.data.quote}”
+            </blockquote>
+            <p class="text-xs sm:text-sm text-ink-muted">
+              <strong class="font-semibold text-ink">{item.data.authorName}</strong>
+              {' '}&middot; {item.data.authorRole}
+            </p>
+          </article>
+        ))
       }
     </div>
   </div>
 </section>
+
+<script>
+  const slides = document.querySelectorAll<HTMLElement>('[data-testimonial-slide]');
+  const counter = document.getElementById('testimonial-counter');
+  const total = slides.length;
+  let current = 0;
+
+  const showSlide = (idx: number) => {
+    if (total === 0) return;
+    current = (idx + total) % total;
+    slides.forEach((s, i) => s.classList.toggle('hidden', i !== current));
+    if (counter) {
+      counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+  };
+
+  document.getElementById('testimonial-prev')?.addEventListener('click', () => showSlide(current - 1));
+  document.getElementById('testimonial-next')?.addEventListener('click', () => showSlide(current + 1));
+</script>

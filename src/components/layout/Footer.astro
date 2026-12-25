@@ -1,60 +1,49 @@
 ---
-import { Clock, Mail, MapPin, Phone } from 'lucide-astro';
 import BrandMark from '@/components/ui/BrandMark.astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
 
 const currentYear = new Date().getFullYear();
 ---
 
-<!-- Ultra-Minimalist Menu-Free Footer (Clears Right-Corner Floating WhatsApp Button Cleanly) -->
-<footer id="kontak" class="bg-paper border-t border-line text-ink-body mt-auto">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-line">
-      <!-- Brand & Pengasuh -->
-      <div class="space-y-2 max-w-md">
-        <a href="/" class="inline-flex items-center gap-2.5">
+<!-- Quiet Editorial Menu-Free Footer (Clears Right-Corner Floating WhatsApp Cleanly) -->
+<footer id="kontak" class="bg-paper-alt border-t border-line text-ink-body mt-auto">
+  <div class="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-7 border-b border-line items-start">
+      <div class="md:col-span-6 space-y-2.5">
+        <a href="/" class="inline-flex items-center gap-3">
           <BrandMark class="h-8 w-8 shrink-0" />
           <span class="flex flex-col leading-none">
-            <span class="font-heading text-sm sm:text-base font-bold text-ink">
+            <span class="font-display text-base font-semibold text-ink">
               MI TPI &amp; YPI Tahfidz Qur'an Al-Fuad
             </span>
-            <span class="mt-0.5 text-[11px] text-ink-muted">
-              Pengasuh: {SITE_CONFIG.chairman} &bull; Est. {SITE_CONFIG.foundedYear}
+            <span class="mt-1 text-xs text-ink-muted">
+              Pengasuh: {SITE_CONFIG.chairman} &middot; Berdiri {SITE_CONFIG.foundedYear}
             </span>
           </span>
         </a>
-        <p class="text-xs text-ink-muted leading-relaxed">
-          Pendidikan Islam terpadu satu kawasan: RA/TK Islam, MI TPI (SD), SMP-IT, SMK-IT &amp; Pondok Pesantren.
+        <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed max-w-md">
+          Lima satuan pendidikan Islam di Poris Gaga: RA/TK Islam, MI TPI (SD), SMP-IT, SMK-IT, dan Pondok Pesantren.
         </p>
       </div>
 
-      <!-- Direct Secretariat Info (Zero Menu Lists) -->
-      <div class="space-y-2 text-xs text-ink-body max-w-sm">
-        <p class="flex items-start gap-2 leading-relaxed">
-          <MapPin class="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{SITE_CONFIG.address.fullAddress}</span>
+      <div class="md:col-span-6 md:text-right space-y-1.5 text-xs sm:text-[13px] text-ink-sub leading-relaxed">
+        <p>{SITE_CONFIG.address.fullAddress}</p>
+        <p class="text-ink-muted">
+          {SITE_CONFIG.contact.operatingHours} &middot;{' '}
+          <a href="tel:+622155740372" class="text-ink hover:text-primary underline decoration-line-strong underline-offset-4">
+            {SITE_CONFIG.contact.phoneOffice1}
+          </a>
+          {' '}&middot;{' '}
+          <a href={`mailto:${SITE_CONFIG.contact.email}`} class="hover:text-primary underline decoration-line-strong underline-offset-4">
+            {SITE_CONFIG.contact.email}
+          </a>
         </p>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-ink-muted">
-          <span class="inline-flex items-center gap-1.5">
-            <Clock class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-            <span>{SITE_CONFIG.contact.operatingHours}</span>
-          </span>
-          <a href="tel:+622155740372" class="inline-flex items-center gap-1.5 font-medium text-ink hover:text-primary">
-            <Phone class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-            <span>{SITE_CONFIG.contact.phoneOffice1}</span>
-          </a>
-          <a href={`mailto:${SITE_CONFIG.contact.email}`} class="inline-flex items-center gap-1.5 hover:text-primary">
-            <Mail class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-            <span>{SITE_CONFIG.contact.email}</span>
-          </a>
-        </div>
       </div>
     </div>
 
-    <!-- Clean Copyright Strip (Extra Right Padding on Mobile/Tablet so Floating WhatsApp Never Overlaps Text) -->
-    <div class="pt-5 pr-16 sm:pr-20 lg:pr-0 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] sm:text-xs text-ink-muted">
-      <p>&copy; {currentYear} MI TPI &amp; {SITE_CONFIG.foundationName}. All rights reserved.</p>
-      <p>Poris Gaga, Batuceper, Kota Tangerang &bull; Banten {SITE_CONFIG.address.postalCode}</p>
+    <div class="pt-5 pr-16 sm:pr-20 lg:pr-0 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-ink-muted">
+      <p>&copy; {currentYear} MI TPI &amp; {SITE_CONFIG.foundationName}.</p>
+      <p>Poris Gaga, Batuceper, Kota Tangerang {SITE_CONFIG.address.postalCode}</p>
     </div>
   </div>
 </footer>

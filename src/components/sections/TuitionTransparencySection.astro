@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Check, Download } from 'lucide-astro';
+import { ArrowRight, ArrowUpRight } from 'lucide-astro';
 import { PPDB_ACADEMIC_YEAR, PPDB_FEES_BY_UNIT } from '@/data/ppdbData';
 import type { UnitId } from '@/data/siteConfig';
 import { formatRupiah } from '@/utils/currency';
@@ -16,34 +16,34 @@ const UNIT_TO_PPDB_OPTION: Record<UnitId, TargetUnitOption> = {
 const defaultActiveUnitId: UnitId = 'mit';
 ---
 
-<!-- Modern App-Grade Tuition Transparency Section (Zero Rupiah Clipping on 360px Mobile) -->
-<section id="biaya-ppdb" class="scroll-mt-16 lg:scroll-mt-20 py-8 sm:py-12 lg:py-14 bg-white border-b border-line/80">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
+<!-- Printed Prospectus Tuition Ledger (Zero Card-itus | Zero Rupiah Clipping on 360px Mobile) -->
+<section id="biaya-ppdb" class="scroll-mt-16 lg:scroll-mt-20 py-10 sm:py-14 lg:py-16 bg-paper border-b border-line">
+  <div class="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 space-y-7">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-      <div>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
-          Transparansi Biaya &bull; TA {PPDB_ACADEMIC_YEAR}
+      <div class="space-y-1">
+        <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-terracotta">
+          Rincian Biaya &middot; TA {PPDB_ACADEMIC_YEAR}
         </p>
-        <h2 class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink mt-0.5">
-          Estimasi Daftar Ulang &amp; SPP
+        <h2 class="font-display text-2xl sm:text-3xl font-medium text-ink">
+          Uang masuk &amp; SPP bulanan per jenjang.
         </h2>
       </div>
 
       <a
         href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf"
         download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf"
-        class="inline-flex items-center justify-center gap-1.5 min-h-[42px] rounded-xl bg-paper hover:bg-primary-surface border border-line hover:border-primary/35 px-4 text-xs font-semibold text-ink hover:text-primary transition-colors self-start sm:self-auto"
+        class="link-editorial text-xs sm:text-sm self-start sm:self-auto"
       >
-        <Download class="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-        <span>Unduh Brosur PDF</span>
+        <span>Unduh brosur resmi (PDF)</span>
+        <ArrowUpRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       </a>
     </div>
 
-    <!-- iOS-Style Segmented 5-Unit Tabs (Fits 360px Cleanly with Zero Overflow) -->
+    <!-- Clean Editorial Underline Tabs (All 5 Fit Inside 360px with Zero Overflow) -->
     <div
       role="tablist"
       aria-label="Pilih Jenjang untuk Melihat Rincian Biaya"
-      class="grid grid-cols-5 sm:inline-flex rounded-xl bg-paper-alt p-1 border border-line/70 w-full sm:w-auto gap-0.5"
+      class="grid grid-cols-5 sm:inline-flex border-b border-line w-full sm:w-auto sm:gap-6"
     >
       {
         PPDB_FEES_BY_UNIT.map((unit) => {
@@ -57,10 +57,10 @@ const defaultActiveUnitId: UnitId = 'mit';
               aria-selected={isActive ? 'true' : 'false'}
               aria-controls={`panel-fee-${unit.unitId}`}
               data-fee-tab={unit.unitId}
-              class={`min-h-[40px] px-1 sm:px-5 rounded-lg text-[11px] sm:text-xs whitespace-nowrap text-center transition-all ${
+              class={`min-h-[44px] px-1 sm:px-1 pb-2.5 text-[11.5px] sm:text-sm whitespace-nowrap text-center border-b-2 -mb-px transition-colors ${
                 isActive
-                  ? 'bg-white text-primary font-semibold shadow-xs'
-                  : 'text-ink-muted hover:text-ink font-medium'
+                  ? 'border-primary text-primary font-semibold'
+                  : 'border-transparent text-ink-muted hover:text-ink font-medium'
               }`}
             >
               <span class="sm:hidden">{mobileShort}</span>
@@ -84,122 +84,109 @@ const defaultActiveUnitId: UnitId = 'mit';
             role="tabpanel"
             aria-labelledby={`tab-fee-${unit.unitId}`}
             data-fee-panel={unit.unitId}
-            class={isActive ? 'grid grid-cols-12 gap-4 sm:gap-6 items-stretch' : 'hidden grid grid-cols-12 gap-4 sm:gap-6 items-stretch'}
+            class={isActive ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start' : 'hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start'}
           >
-            <!-- Left (7 Cols): Clean Rounded Fee Ledger (100% Clip-Free at 360px) -->
-            <div class="col-span-12 lg:col-span-7 rounded-2xl bg-paper border border-line p-4 sm:p-6 flex flex-col justify-between gap-4">
-              <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-line">
+            <!-- Left (7 Cols): Ruled Prospectus Ledger -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-ink/20">
                 <div class="min-w-0">
-                  <h3 class="font-heading text-lg sm:text-xl font-bold text-ink leading-snug">
+                  <h3 class="font-display text-xl sm:text-2xl font-medium text-ink leading-snug">
                     {unit.unitName}
                   </h3>
-                  <p class="mt-0.5 font-mono text-[11px] font-semibold text-primary">
+                  <p class="mt-0.5 font-mono text-[11px] text-ink-muted">
                     {unit.npsn === 'Terdaftar Kemenag' ? unit.npsn : `NPSN ${unit.npsn}`}
                   </p>
                 </div>
                 <span
-                  class={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                    isLimitedQuota
-                      ? 'bg-status-warnBg text-status-warnText'
-                      : 'bg-status-openBg text-status-openText'
+                  class={`shrink-0 text-xs font-semibold ${
+                    isLimitedQuota ? 'text-terracotta' : 'text-primary'
                   }`}
                 >
-                  {unit.quotaStatus} &bull; {unit.quotaRemaining} Kursi
+                  {unit.quotaStatus} &middot; Sisa {unit.quotaRemaining} kursi
                 </span>
               </div>
 
               <dl class="divide-y divide-line text-xs sm:text-sm">
-                <div class="py-2.5 flex items-baseline justify-between gap-3">
+                <div class="py-3 flex items-baseline justify-between gap-3">
                   <dt class="min-w-0 text-ink-body">Formulir Pendaftaran</dt>
-                  <dd class="shrink-0 font-semibold text-ink tabular-nums text-right">
+                  <dd class="shrink-0 font-medium text-ink tabular-nums text-right">
                     {formatRupiah(unit.registrationFormFee)}
                   </dd>
                 </div>
-                <div class="py-2.5 flex items-baseline justify-between gap-3">
+                <div class="py-3 flex items-baseline justify-between gap-3">
                   <dt class="min-w-0 text-ink-body">DSP / Uang Pangkal</dt>
-                  <dd class="shrink-0 font-semibold text-ink tabular-nums text-right">
+                  <dd class="shrink-0 font-medium text-ink tabular-nums text-right">
                     {formatRupiah(unit.entranceFee)}
                   </dd>
                 </div>
-                <div class="py-2.5 flex items-baseline justify-between gap-3">
+                <div class="py-3 flex items-baseline justify-between gap-3">
                   <dt class="min-w-0 text-ink-body">Paket Seragam</dt>
-                  <dd class="shrink-0 font-semibold text-ink tabular-nums text-right">
+                  <dd class="shrink-0 font-medium text-ink tabular-nums text-right">
                     {formatRupiah(unit.uniformFee)}
                   </dd>
                 </div>
-                <div class="py-2.5 flex items-baseline justify-between gap-3">
+                <div class="py-3 flex items-baseline justify-between gap-3">
                   <dt class="min-w-0 text-ink-body">Buku, Modul &amp; Kegiatan</dt>
-                  <dd class="shrink-0 font-semibold text-ink tabular-nums text-right">
+                  <dd class="shrink-0 font-medium text-ink tabular-nums text-right">
                     {formatRupiah(unit.activityFee)}
                   </dd>
                 </div>
-                <div class="py-2.5 flex items-baseline justify-between gap-3">
+                <div class="py-3 flex items-baseline justify-between gap-3">
                   <dt class="min-w-0 text-ink-body">SPP Bulanan (Bln ke-1)</dt>
-                  <dd class="shrink-0 font-semibold text-primary tabular-nums text-right">
+                  <dd class="shrink-0 font-medium text-primary tabular-nums text-right">
                     {formatRupiah(unit.monthlyTuition)}/bln
                   </dd>
                 </div>
-                <div class="mt-2 rounded-xl bg-white border border-primary/20 px-3.5 py-3 flex items-baseline justify-between gap-3">
-                  <dt class="min-w-0 font-heading font-bold text-xs sm:text-sm text-ink">
+                <div class="py-4 border-t-2 border-ink/20 flex items-baseline justify-between gap-3">
+                  <dt class="min-w-0 font-display text-base font-medium text-ink">
                     Total Estimasi Awal
                   </dt>
-                  <dd class="shrink-0 font-heading text-base sm:text-lg font-extrabold text-primary tabular-nums text-right">
+                  <dd class="shrink-0 font-display text-lg sm:text-xl font-semibold text-primary tabular-nums text-right">
                     {formatRupiah(unit.totalEstimatedInitial)}
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <!-- Right (5 Cols): Bright Noor Mint Quota & Financial Aid Card -->
-            <div class="col-span-12 lg:col-span-5 rounded-2xl bg-noor-light border border-primary/15 p-5 sm:p-6 flex flex-col justify-between gap-5">
-              <div class="space-y-4">
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between text-xs font-semibold">
-                    <span class="text-ink-sub">Keterisian Kuota</span>
-                    <span class="font-mono text-primary">{unit.quotaFilled} / {unit.quotaTotal} Siswa</span>
-                  </div>
-                  <div class="h-2 w-full rounded-full bg-white border border-primary/15 overflow-hidden">
-                    <div class="h-full rounded-full bg-primary" style={`width: ${quotaPercent}%`} />
-                  </div>
+            <!-- Right (5 Cols): Quiet Ruled Quota & Financial Aid Summary -->
+            <div class="lg:col-span-5 border-t border-line pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10 space-y-5">
+              <div class="space-y-2">
+                <div class="flex items-baseline justify-between text-xs">
+                  <span class="text-ink-muted">Keterisian kuota</span>
+                  <span class="font-mono font-medium text-ink">{unit.quotaFilled} / {unit.quotaTotal} siswa</span>
                 </div>
-
-                <p class="text-xs sm:text-sm text-ink-sub leading-relaxed">
-                  {unit.installmentNote}
-                </p>
-
-                <ul class="border-t border-primary/15 pt-3.5 space-y-2 text-xs text-ink-sub">
-                  <li class="flex items-center gap-2">
-                    <Check class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                    <span>Angsuran DSP / Uang Pangkal hingga 3x</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <Check class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                    <span>Potongan Gelombang Inden s/d Rp 500.000</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <Check class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                    <span>Keringanan alumni, saudara kandung &amp; yatim</span>
-                  </li>
-                </ul>
+                <div class="h-1.5 w-full bg-paper-alt overflow-hidden">
+                  <div class="h-full bg-primary" style={`width: ${quotaPercent}%`} />
+                </div>
               </div>
 
-              <div class="space-y-2">
+              <p class="text-sm text-ink-sub leading-relaxed">
+                {unit.installmentNote}
+              </p>
+
+              <ul class="border-t border-line pt-4 space-y-2 text-xs sm:text-[13px] text-ink-body">
+                <li>&mdash; Angsuran DSP / uang pangkal hingga 3 kali tanpa bunga</li>
+                <li>&mdash; Potongan Gelombang Inden hingga Rp 500.000</li>
+                <li>&mdash; Keringanan alumni MI TPI, saudara kandung &amp; yatim</li>
+              </ul>
+
+              <div class="space-y-3 pt-1">
                 <a
                   href="#daftar-ppdb"
                   data-select-unit={ppdbOptionValue}
                   data-unit-id={unit.unitId}
-                  class="inline-flex w-full items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-primary hover:bg-primary-dark px-5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
+                  class="inline-flex w-full items-center justify-center gap-2 min-h-[48px] rounded-lg bg-primary hover:bg-primary-dark px-5 text-sm font-medium text-white transition-colors"
                 >
-                  <span>Daftar {unit.shortLabel} Sekarang</span>
+                  <span>Daftar {unit.shortLabel}</span>
                   <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
                 <a
                   href="/brosur/rincian-biaya-ypi-alfuad.pdf"
                   download={`Rincian-Biaya-${unit.shortLabel}-Al-Fuad-2027.pdf`}
-                  class="inline-flex w-full items-center justify-center gap-1.5 min-h-[44px] rounded-xl bg-white hover:bg-paper border border-primary/20 px-4 text-xs font-semibold text-primary transition-colors"
+                  class="link-editorial text-xs w-full justify-center py-1"
                 >
-                  <Download class="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Simpan Tabel Biaya PDF</span>
+                  <span>Simpan tabel biaya (PDF)</span>
+                  <ArrowUpRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -221,10 +208,10 @@ const defaultActiveUnitId: UnitId = 'mit';
     feeTabs.forEach((tab) => {
       const isSelected = tab.getAttribute('data-fee-tab') === unitId;
       tab.setAttribute('aria-selected', String(isSelected));
-      tab.classList.toggle('bg-white', isSelected);
+      tab.classList.toggle('border-primary', isSelected);
       tab.classList.toggle('text-primary', isSelected);
       tab.classList.toggle('font-semibold', isSelected);
-      tab.classList.toggle('shadow-xs', isSelected);
+      tab.classList.toggle('border-transparent', !isSelected);
       tab.classList.toggle('text-ink-muted', !isSelected);
       tab.classList.toggle('font-medium', !isSelected);
     });

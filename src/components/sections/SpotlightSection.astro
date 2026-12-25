@@ -5,79 +5,84 @@ import masjidImg from '@/assets/galeri/masjid-at-taqwa.webp';
 import kelasImg from '@/assets/galeri/ruang-kelas-mi.webp';
 import labImg from '@/assets/galeri/lab-komputer-smkit.webp';
 
-interface SpotlightItem {
+interface PhotoFigure {
+  fig: string;
   image: ImageMetadata;
   alt: string;
   caption: string;
-  subcaption: string;
+  spanDesktop: string;
+  aspectDesktop: string;
 }
 
-const spotlightItems: readonly SpotlightItem[] = [
+const figures: readonly PhotoFigure[] = [
   {
+    fig: 'Fig. 01',
     image: wisudaImg,
     alt: 'Wisuda Tahfidz Akbar siswa-siswi MI TPI & YPI Al-Fuad Poris Gaga',
-    caption: 'Wisuda Tahfidz Akbar',
-    subcaption: 'Tasmi’ Juz 30 tahunan',
+    caption: 'Wisuda Tahfidz Juz 30 Akbar bersama wali murid',
+    spanDesktop: 'lg:col-span-7',
+    aspectDesktop: 'aspect-[4/3] lg:aspect-[16/10]',
   },
   {
+    fig: 'Fig. 02',
     image: masjidImg,
     alt: "Masjid Jami' At-Taqwa tempat sholat berjamaah dan setoran hafalan",
-    caption: "Masjid Jami' At-Taqwa",
-    subcaption: 'Sholat berjamaah & halaqah',
+    caption: "Masjid Jami' At-Taqwa untuk sholat berjamaah dan halaqah",
+    spanDesktop: 'lg:col-span-5',
+    aspectDesktop: 'aspect-[4/3] lg:aspect-[11/10]',
   },
   {
+    fig: 'Fig. 03',
     image: kelasImg,
-    alt: 'Ruang kelas kondusif dan terang di MI TPI Al-Fuad Poris Gaga',
-    caption: 'Kelas Ramah Anak',
-    subcaption: 'Nyaman untuk RA & MI TPI',
+    alt: 'Ruang kelas terang dan kondusif di MI TPI Al-Fuad Poris Gaga',
+    caption: 'Ruang kelas terang bagi siswa RA dan MI TPI',
+    spanDesktop: 'lg:col-span-5',
+    aspectDesktop: 'aspect-[4/3] lg:aspect-[11/10]',
   },
   {
+    fig: 'Fig. 04',
     image: labImg,
     alt: 'Praktikum komputer siswa SMK-IT dan SMP-IT Al-Fuad',
-    caption: 'Lab IT & Kejuruan',
-    subcaption: 'Praktikum SMP-IT & SMK-IT',
+    caption: 'Laboratorium komputer praktikum SMP-IT dan SMK-IT',
+    spanDesktop: 'lg:col-span-7',
+    aspectDesktop: 'aspect-[4/3] lg:aspect-[16/10]',
   },
 ] as const;
 ---
 
-<!-- Minimalist Horizontal Photo Stories Strip -->
-<section id="suasana-kampus" class="scroll-mt-20 py-7 sm:py-10 lg:py-12 bg-paper border-y border-line/80">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-4">
-    <div class="flex items-end justify-between gap-3" data-reveal>
-      <div>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
-          Galeri Fasilitas
+<!-- Band 5: Asymmetric Editorial Photo Monograph (Zero Card Frames) -->
+<section id="suasana-kampus" class="scroll-mt-16 lg:scroll-mt-20 py-11 sm:py-16 lg:py-20 bg-paper">
+  <div class="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 space-y-7">
+    <div class="flex items-end justify-between gap-4" data-reveal>
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-terracotta">
+          03 &middot; Dokumentasi Kampus
         </p>
-        <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
-          Suasana Kampus
+        <h2 class="font-display text-2xl sm:text-3xl font-medium text-ink">
+          Suasana belajar &amp; fasilitas sekolah.
         </h2>
       </div>
-      <span class="text-[11px] font-medium text-ink-muted lg:hidden">Geser &rarr;</span>
+      <span class="text-xs text-ink-muted lg:hidden shrink-0">Geser &rarr;</span>
     </div>
 
-    <div
-      id="spotlight-track"
-      class="no-scrollbar flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-3.5 sm:gap-4 pb-1 lg:pb-0 scroll-smooth"
-    >
+    <div class="no-scrollbar flex lg:grid lg:grid-cols-12 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 lg:gap-6 pb-1 lg:pb-0 scroll-smooth">
       {
-        spotlightItems.map((item) => (
-          <figure class="group shrink-0 w-[226px] sm:w-[260px] lg:w-auto snap-start space-y-2">
-            <div class="overflow-hidden rounded-2xl border border-line bg-white aspect-[4/3]">
+        figures.map((item) => (
+          <figure class={`group shrink-0 w-[264px] sm:w-[320px] lg:w-auto snap-start space-y-2.5 ${item.spanDesktop}`}>
+            <div class={`overflow-hidden rounded-[8px] bg-paper-alt border border-line/60 ${item.aspectDesktop}`}>
               <Image
                 src={item.image}
                 alt={item.alt}
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                class="photo-editorial h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <figcaption class="px-0.5">
-              <span class="block font-heading text-xs sm:text-sm font-bold text-ink leading-snug">
-                {item.caption}
+            <figcaption class="flex items-baseline gap-2.5 text-xs text-ink-muted">
+              <span class="font-mono text-[10.5px] font-semibold text-terracotta shrink-0">
+                {item.fig}
               </span>
-              <span class="block text-[11px] sm:text-xs text-ink-muted">
-                {item.subcaption}
-              </span>
+              <span class="text-ink-sub leading-snug">{item.caption}</span>
             </figcaption>
           </figure>
         ))

@@ -1,89 +1,116 @@
 ---
-import { ArrowRight, BookOpenCheck, Sparkles, X } from 'lucide-astro';
+import { ArrowRight, X } from 'lucide-astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
+import { PPDB_ACADEMIC_YEAR } from '@/data/ppdbData';
+
+const facts = [
+  { value: '1990', label: 'Tahun berdiri di Poris Gaga' },
+  { value: '52+', target: 52, suffix: '+', label: 'Guru penghafal Al-Qur’an' },
+  { value: 'Juz 30', label: 'Wajib hafal & paham arti' },
+  { value: '5 Unit', label: 'RA hingga SMK-IT & Pondok' },
+] as const;
 ---
 
-<!-- Compact Minimalist Profile Welcome Card + iOS-Style Visi & Misi Bottom Sheet -->
-<section id="sambutan" class="scroll-mt-16 lg:scroll-mt-20 bg-white pb-6 sm:pb-10 lg:pb-12">
-  <span id="visi-misi" class="scroll-mt-20 sr-only" aria-hidden="true"></span>
+<!-- Band 2: Editorial Pengasuh Statement + Borderless 2x2 Ledger + Quiet Admissions Line (Zero Sparkles / Zero Cards) -->
+<section id="sambutan" class="scroll-mt-16 lg:scroll-mt-20 bg-paper-alt border-y border-line py-10 sm:py-14 lg:py-16">
+  <span id="visi-misi" class="scroll-mt-16 lg:scroll-mt-20 sr-only" aria-hidden="true"></span>
 
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-4">
-    <!-- Slim Noor Mint Admissions Strip -->
-    <a
-      href="/ppdb"
-      class="group flex items-center justify-between gap-3 rounded-2xl bg-primary-surface border border-primary/15 px-4 py-3 text-xs sm:text-sm hover:border-primary/35 transition-colors"
-    >
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white">
-          <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
-        <p class="text-ink-sub truncate">
-          <strong class="font-semibold text-primary-dark">Inden 2027:</strong>{' '}
-          Potongan s/d Rp 500rb<span class="hidden sm:inline"> &bull; Cicilan DSP 3x</span>
+  <div class="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" data-reveal>
+      <!-- Left (7 Cols): Pengasuh Quote Directly on Sand Mist -->
+      <div class="lg:col-span-7 space-y-4">
+        <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+          Catatan Pengasuh
         </p>
-      </div>
-      <ArrowRight class="h-4 w-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-    </a>
 
-    <!-- Minimalist Pengasuh Quote Card (Ultra-Concise on Screen; Full Details in Bottom Sheet) -->
-    <div
-      class="rounded-2xl bg-paper border border-line p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8"
-      data-reveal
-    >
-      <div class="space-y-2 max-w-2xl">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
-          Sambutan Pengasuh &bull; {SITE_CONFIG.chairman}
-        </p>
-        <p class="font-editorial text-[15px] sm:text-lg text-ink leading-relaxed">
-          “Menanamkan adab kepada orang tua, membimbing Ananda mengaji dari nol dengan sabar, dan menumbuhkan cinta Al-Qur'an sejak usia dini.”
-        </p>
+        <blockquote class="font-display text-[1.35rem] sm:text-[1.75rem] lg:text-[1.95rem] italic font-normal text-ink leading-[1.45]">
+          “Pendidikan bukan hanya mengejar nilai di atas kertas. Setiap hari kami menanamkan adab kepada orang tua, membimbing anak mengaji dari huruf pertama, dan menjaga kecintaannya kepada Al-Qur'an.”
+        </blockquote>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p class="text-xs sm:text-sm font-medium text-ink-sub">
+            {SITE_CONFIG.chairman} &middot; <span class="font-normal text-ink-muted">Ketua Yayasan Al-Fuad</span>
+          </p>
+          <button
+            type="button"
+            id="open-visimisi-sheet"
+            aria-haspopup="dialog"
+            aria-controls="visimisi-sheet"
+            class="link-editorial text-xs sm:text-sm text-primary decoration-primary/40"
+          >
+            <span>Baca visi &amp; misi</span>
+            <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
-      <button
-        type="button"
-        id="open-visimisi-sheet"
-        aria-haspopup="dialog"
-        aria-controls="visimisi-sheet"
-        class="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[46px] rounded-xl bg-white hover:bg-primary-surface border border-line hover:border-primary/35 px-4 text-xs sm:text-sm font-semibold text-ink hover:text-primary shrink-0 transition-colors"
-      >
-        <BookOpenCheck class="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-        <span>Visi &amp; Misi</span>
-      </button>
+      <!-- Right (5 Cols): Borderless Hairline 2x2 Institutional Facts Ledger -->
+      <dl class="lg:col-span-5 grid grid-cols-2 border-t border-line lg:border-t-0 lg:border-l lg:pl-10">
+        {
+          facts.map((item, idx) => (
+            <div
+              class={`py-4 sm:py-5 ${
+                idx < 2 ? 'border-b border-line' : ''
+              } ${
+                idx % 2 === 0 ? 'pr-4 sm:pr-6 border-r border-line' : 'pl-4 sm:pl-6'
+              }`}
+            >
+              <dt class="sr-only">{item.label}</dt>
+              <dd
+                class="font-display text-2xl sm:text-3xl font-medium text-primary leading-none tabular-nums"
+                data-counter-target={'target' in item ? item.target : undefined}
+                data-counter-suffix={'suffix' in item ? item.suffix : undefined}
+              >
+                {item.value}
+              </dd>
+              <p class="mt-2 text-xs text-ink-muted leading-snug">
+                {item.label}
+              </p>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <!-- Quiet Single-Line Admissions Note (Zero Sparkles, Zero Pill Box) -->
+    <div class="border-t border-line pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-ink-sub">
+      <p>
+        <span class="font-semibold text-terracotta">PPDB {PPDB_ACADEMIC_YEAR}:</span>{' '}
+        Gelombang Inden menerima potongan uang pangkal hingga Rp 500.000 dengan opsi angsuran 3 kali.
+      </p>
+      <a href="/ppdb" class="link-editorial text-xs sm:text-sm shrink-0 self-start sm:self-auto">
+        <span>Jadwal &amp; kuota</span>
+        <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      </a>
     </div>
   </div>
 </section>
 
-<!-- Native App-Style Bottom Sheet Modal (Mobile Bottom Sheet / Desktop Centered Dialog) -->
+<!-- Quiet Editorial Sheet Dialog for Visi & Misi -->
 <div
   id="visimisi-sheet"
   role="dialog"
   aria-modal="true"
   aria-labelledby="visimisi-sheet-title"
-  class="fixed inset-0 z-[75] hidden items-end sm:items-center justify-center bg-slate-950/45 backdrop-blur-[2px] p-0 sm:p-4"
+  class="fixed inset-0 z-[75] hidden items-end sm:items-center justify-center bg-ink/40 backdrop-blur-[2px] p-0 sm:p-4"
 >
   <div
-    data-sheet-panel
-    class="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-line max-h-[85dvh] overflow-y-auto overscroll-contain safe-bottom"
+    class="w-full sm:max-w-lg rounded-t-2xl sm:rounded-xl bg-paper border border-line shadow-2xl max-h-[85dvh] overflow-y-auto overscroll-contain safe-bottom"
   >
-    <!-- Mobile Drag Handle Indicator -->
-    <div class="flex justify-center pt-3 pb-1 sm:hidden" aria-hidden="true">
-      <span class="h-1 w-10 rounded-full bg-line-strong"></span>
-    </div>
-
-    <div class="px-5 sm:px-6 pt-3 pb-4 border-b border-line flex items-center justify-between gap-3">
+    <div class="px-5 sm:px-6 py-4 border-b border-line flex items-center justify-between gap-3">
       <div>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
-          YPI Tahfidz Qur'an Al-Fuad &bull; Est. {SITE_CONFIG.foundedYear}
+        <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-terracotta">
+          YPI Tahfidz Qur'an Al-Fuad &middot; {SITE_CONFIG.foundedYear}
         </p>
-        <h2 id="visimisi-sheet-title" class="font-heading text-lg font-bold text-ink mt-0.5">
-          Sambutan, Visi &amp; Misi
+        <h2 id="visimisi-sheet-title" class="font-display text-xl font-medium text-ink mt-0.5">
+          Visi &amp; Misi Pendidikan
         </h2>
       </div>
       <button
         type="button"
         data-close-visimisi
         aria-label="Tutup panel Visi dan Misi"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-paper hover:bg-primary-surface text-ink-sub transition-colors"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg hover:bg-paper-alt text-ink-sub transition-colors"
       >
         <X class="h-4 w-4" aria-hidden="true" />
       </button>
@@ -91,30 +118,32 @@ import { SITE_CONFIG } from '@/data/siteConfig';
 
     <div class="p-5 sm:p-6 space-y-5 text-sm text-ink-body leading-relaxed">
       <p>
-        Berdiri sejak {SITE_CONFIG.foundedYear} di Poris Gaga, Kota Tangerang di bawah asuhan <strong class="font-semibold text-ink">{SITE_CONFIG.chairman}</strong>, YPI Al-Fuad menaungi lima satuan pendidikan terpadu yang dibimbing lebih dari 52 asatidz penghafal Al-Qur'an.
+        Sejak tahun {SITE_CONFIG.foundedYear} di Poris Gaga, Kota Tangerang, Yayasan Pendidikan Islam Tahfidz Qur'an Al-Fuad diasuh oleh <strong class="font-semibold text-ink">{SITE_CONFIG.chairman}</strong> bersama lebih dari 52 guru penghafal Al-Qur'an.
       </p>
 
-      <div class="rounded-2xl bg-primary-surface border border-primary/15 p-4 space-y-1">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-primary">Visi Yayasan</h3>
+      <div class="border-t border-line pt-4 space-y-1.5">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Visi</h3>
         <p class="text-ink-sub">
-          Mencetak generasi Qur'ani yang hafal serta memahami makna Al-Qur'an, beradab mulia kepada orang tua dan guru, serta unggul secara akademik.
+          Mencetak generasi Qur'ani yang hafal serta memahami makna Al-Qur'an, beradab mulia kepada orang tua dan guru, serta kuat secara akademik.
         </p>
       </div>
 
-      <div class="rounded-2xl bg-paper border border-line p-4 space-y-1">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-primary">Misi Pendidikan</h3>
+      <div class="border-t border-line pt-4 space-y-1.5">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Misi</h3>
         <p class="text-ink-sub">
-          Membimbing setiap siswa mengaji dari nol tanpa syarat sudah lancar membaca, mewajibkan hafalan serta terjemah Juz 30, dan menjaga lingkungan belajar Islami yang aman.
+          Membimbing setiap siswa mengaji dari nol tanpa mensyaratkan kelancaran membaca saat mendaftar, mewajibkan hafalan serta terjemah Juz 30, dan merawat lingkungan belajar Islami yang terjaga.
         </p>
       </div>
 
-      <button
-        type="button"
-        data-close-visimisi
-        class="w-full min-h-[46px] rounded-xl bg-primary hover:bg-primary-dark text-sm font-semibold text-white transition-colors"
-      >
-        Mengerti
-      </button>
+      <div class="pt-2">
+        <button
+          type="button"
+          data-close-visimisi
+          class="w-full min-h-[44px] rounded-lg bg-primary hover:bg-primary-dark text-sm font-medium text-white transition-colors"
+        >
+          Tutup
+        </button>
+      </div>
     </div>
   </div>
 </div>

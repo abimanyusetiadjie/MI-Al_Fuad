@@ -1,98 +1,95 @@
 ---
-import { ArrowRight, Clock, Download, MapPin, Navigation } from 'lucide-astro';
+import { ArrowRight, ArrowUpRight } from 'lucide-astro';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { PPDB_ACADEMIC_YEAR } from '@/data/ppdbData';
 ---
 
-<!-- Compact Location Card + Bright Airy Noor Light Admissions CTA -->
-<section id="lokasi" class="scroll-mt-16 lg:scroll-mt-20 py-7 sm:py-12 lg:py-14 bg-white">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-12 gap-4 sm:gap-6 items-stretch">
-      <!-- Left (6 Cols): Compact Campus Location & Lazy Map -->
-      <div
-        class="col-span-12 lg:col-span-6 rounded-2xl bg-paper border border-line p-5 sm:p-6 flex flex-col justify-between gap-4"
-        data-reveal
-      >
+<!-- Band 8: Quiet Campus Visit & Admissions Split (Borderless Editorial, Zero SaaS Gradient Box) -->
+<section id="lokasi" class="scroll-mt-16 lg:scroll-mt-20 py-11 sm:py-16 lg:py-20 bg-paper border-t border-line">
+  <div class="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left (7 Cols): Campus Location & On-Demand Map -->
+      <div class="lg:col-span-7 space-y-5" data-reveal>
         <div class="space-y-1.5">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-primary">
-            Lokasi Sekolah
+          <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-terracotta">
+            06 &middot; Kunjungan Sekolah
           </p>
-          <h2 class="font-heading text-lg sm:text-2xl font-extrabold text-ink">
-            Kampus YPI Al-Fuad Poris Gaga
+          <h2 class="font-display text-2xl sm:text-3xl font-medium text-ink">
+            Datang langsung ke kawasan Al-Fuad Poris Gaga.
           </h2>
-          <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
-            {SITE_CONFIG.address.fullAddress}
-          </p>
-          <p class="inline-flex items-center gap-1.5 text-xs text-ink-muted pt-0.5">
-            <Clock class="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-            <span>{SITE_CONFIG.contact.operatingHours}</span>
+          <p class="text-sm text-ink-body leading-relaxed max-w-xl">
+            {SITE_CONFIG.address.fullAddress}. Layanan sekretariat dibuka {SITE_CONFIG.contact.operatingHours.toLowerCase()}.
           </p>
         </div>
 
         <div
           id="campus-map-container"
           data-embed-url={SITE_CONFIG.address.googleMapsEmbedUrl}
-          class="rounded-xl overflow-hidden border border-line bg-white p-4 flex flex-col items-center justify-center text-center gap-3 min-h-[120px]"
+          class="rounded-[8px] border border-line bg-paper-alt px-5 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
-          <div class="grid grid-cols-2 w-full sm:w-auto sm:flex items-center gap-2.5">
+          <div class="space-y-1">
+            <p class="font-display text-base font-medium text-ink">
+              Peta Lokasi Poris Gaga, Batuceper
+            </p>
+            <p class="text-xs text-ink-muted">
+              Akses dekat Stasiun KRL Poris &amp; Perumahan Poris Indah.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 shrink-0">
             <button
               type="button"
               id="load-campus-map-btn"
-              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl bg-primary hover:bg-primary-dark px-3.5 sm:px-5 text-xs font-semibold text-white transition-colors whitespace-nowrap"
+              class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-white hover:bg-paper border border-line-strong px-4 text-xs font-semibold text-ink hover:text-primary transition-colors whitespace-nowrap"
             >
-              <MapPin class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Lihat Peta</span>
+              Tampilkan peta
             </button>
             <a
               href={SITE_CONFIG.address.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl bg-paper hover:bg-primary-surface border border-line hover:border-primary/40 px-3.5 sm:px-5 text-xs font-semibold text-ink hover:text-primary transition-colors whitespace-nowrap"
+              class="link-editorial text-xs whitespace-nowrap"
             >
-              <Navigation class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Rute Maps</span>
+              <span>Buka Google Maps</span>
+              <ArrowUpRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>
-          <p class="text-[11px] text-ink-muted">
-            Dekat Stasiun Poris &amp; Perum Poris Indah, Batuceper
-          </p>
         </div>
       </div>
 
-      <!-- Right (6 Cols): Bright Sunlit Noor Mint Admissions CTA (Zero Dark Heavy Wall) -->
+      <!-- Right (5 Cols): Calm Editorial Admissions Column -->
       <div
-        class="col-span-12 lg:col-span-6 rounded-2xl bg-noor-light border border-primary/15 p-5 sm:p-7 flex flex-col justify-between gap-5"
+        class="lg:col-span-5 border-t border-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10 space-y-5"
         data-reveal
         data-reveal-delay="50"
       >
-        <div class="space-y-2.5">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-white border border-primary/15 px-3 py-1 text-[11px] font-semibold text-primary">
-            PPDB TA {PPDB_ACADEMIC_YEAR}
-          </span>
-          <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-ink leading-snug">
-            Siap Daftarkan Ananda ke MI TPI &amp; YPI Al-Fuad?
-          </h3>
-          <p class="text-xs sm:text-sm text-ink-body leading-relaxed">
-            Cek rincian biaya transparan seluruh 5 unit, potongan Inden s/d Rp 500rb, cicilan DSP 3x, dan kirim formulir langsung ke WA Panitia.
-          </p>
-        </div>
+        <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-primary">
+          Penerimaan Siswa Baru {PPDB_ACADEMIC_YEAR}
+        </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <h3 class="font-display text-2xl sm:text-[1.75rem] font-medium text-ink leading-snug">
+          Jadwalkan silaturahmi atau isi formulir pendaftaran.
+        </h3>
+
+        <p class="text-sm text-ink-body leading-relaxed">
+          Orang tua dapat melihat rincian biaya masuk dan SPP bulanan secara terbuka, memilih skema angsuran uang pangkal hingga tiga kali, lalu mengirim data langsung ke Panitia PPDB.
+        </p>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-3.5 pt-1">
           <a
             href="/ppdb#daftar-ppdb"
-            class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-primary hover:bg-primary-dark px-5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto lg:w-full rounded-lg bg-primary hover:bg-primary-dark px-6 text-sm font-medium text-white transition-colors"
           >
-            <span>Daftar Sekarang</span>
+            <span>Isi formulir pendaftaran</span>
             <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
 
           <a
             href="/brosur/brosur-ppdb-ypi-alfuad-2027.pdf"
             download="Brosur-PPDB-YPI-Al-Fuad-2027-2028.pdf"
-            class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-white hover:bg-paper border border-primary/20 px-4 text-xs sm:text-sm font-semibold text-primary transition-colors"
+            class="link-editorial text-xs sm:text-sm py-1"
           >
-            <Download class="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Unduh Brosur</span>
+            <span>Unduh brosur resmi TA {PPDB_ACADEMIC_YEAR} (PDF)</span>
+            <ArrowUpRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -112,10 +109,10 @@ import { PPDB_ACADEMIC_YEAR } from '@/data/ppdbData';
       const iframe = document.createElement('iframe');
       iframe.src = embedUrl;
       iframe.title = 'Peta Lokasi MI TPI & YPI Tahfidz Qur’an Al-Fuad Poris Gaga';
-      iframe.className = 'w-full h-[210px] sm:h-[240px] border-0';
+      iframe.className = 'w-full h-[220px] sm:h-[260px] border-0';
       iframe.loading = 'lazy';
       iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      container.className = 'rounded-xl overflow-hidden border border-line bg-white';
+      container.className = 'rounded-[8px] overflow-hidden border border-line bg-paper-alt';
       container.innerHTML = '';
       container.appendChild(iframe);
     });
