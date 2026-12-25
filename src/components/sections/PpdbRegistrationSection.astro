@@ -22,6 +22,17 @@ import {
 
 const fallbackQuickWaUrl = buildQuickWhatsAppUrl();
 
+const UNIT_DISPLAY_LABELS: Record<string, string> = {
+  'MI TPI Al-Fuad (Setara SD Islam)': 'MI TPI Al-Fuad (SD Islam)',
+};
+
+const QURAN_LEVEL_DISPLAY_LABELS: Record<string, string> = {
+  'Belum bisa membaca (Dari Nol)': 'Pemula — Mengaji Dari Nol',
+  'Tahap Iqra / Belajar Membaca': 'Tahap Iqra / Belajar Baca',
+  "Sudah Lancar Membaca Qur'an": "Lancar Membaca Al-Qur'an",
+  'Sudah Memiliki Hafalan Juz 30': 'Sudah Hafal Juz 30',
+};
+
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -227,7 +238,7 @@ const faqJsonLd = {
                 {
                   TARGET_UNIT_OPTIONS.map((unitOption) => (
                     <option value={unitOption} selected={unitOption === 'MI TPI Al-Fuad (Setara SD Islam)'}>
-                      {unitOption}
+                      {UNIT_DISPLAY_LABELS[unitOption] ?? unitOption}
                     </option>
                   ))
                 }
@@ -295,7 +306,7 @@ const faqJsonLd = {
               >
                 {
                   QURAN_READING_LEVEL_OPTIONS.map((level) => (
-                    <option value={level}>{level}</option>
+                    <option value={level}>{QURAN_LEVEL_DISPLAY_LABELS[level] ?? level}</option>
                   ))
                 }
               </select>
